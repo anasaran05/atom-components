@@ -1,0 +1,154 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:Tb14,"use client";
+
+import * as React from "react";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { cn } from "@/lib/utils";
+
+function useFinePointer() {
+  const [fine, setFine] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+export interface XRayLensCursorProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** What everyone sees. */
+  base: React.ReactNode;
+  /** What shows inside the lens. Same size and layout as base; keep it non-interactive. */
+  reveal: React.ReactNode;
+  /** Lens radius in px. */
+  radius?: number;
+}
+
+/** A circular lens follows the pointer and shows a second layer underneath, such as a wireframe or before/after. */
+export function XRayLensCursor({ base, reveal, radius = 130, className, ...props }: XRayLensCursorProps) {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const on = fine && !reduce;
+  const [shown, setShown] = React.useState(false);
+
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const x = useSpring(rx, { stiffness: 500, damping: 40, mass: 0.6 });
+  const y = useSpring(ry, { stiffness: 500, damping: 40, mass: 0.6 });
+  const r = useSpring(0, { stiffness: 320, damping: 28 });
+  const clip = useMotionTemplate`circle(${r}px at ${x}px ${y}px)`;
+
+  return (
+    <div
+      onPointerMove={(e) => {
+        if (!on) return;
+        const b = e.currentTarget.getBoundingClientRect();
+        rx.set(e.clientX - b.left);
+        ry.set(e.clientY - b.top);
+        if (!shown) {
+          x.jump(rx.get());
+          y.jump(ry.get());
+          r.set(radius);
+          setShown(true);
+        }
+      }}
+      onPointerLeave={() => {
+        r.set(0);
+        setShown(false);
+      }}
+      className={cn("relative overflow-hidden", on && "cursor-none [&_*]:cursor-none", className)}
+      {...props}
+    >
+      {base}
+      {on && (
+        <>
+          <motion.div aria-hidden style={{ clipPath: clip }} className="pointer-events-none absolute inset-0 z-40">
+            {reveal}
+          </motion.div>
+          <motion.div
+            aria-hidden
+            style={{ x, y, width: radius * 2, height: radius * 2, marginLeft: -radius, marginTop: -radius, scale: shown ? 1 : 0 }}
+            className="pointer-events-none absolute left-0 top-0 z-50 rounded-full border-2 border-white/80 shadow-[0_0_0_1px_rgb(0_0_0/0.2),0_12px_40px_rgb(0_0_0/0.35)]"
+          >
+            <span className="absolute left-1/2 top-1/2 -ml-1 -mt-1 size-2 rounded-full bg-white" />
+          </motion.div>
+        </>
+      )}
+    </div>
+  );
+}
+15:T6d6,import { XRayLensCursor } from "./component";
+
+function Card({ blueprint }: { blueprint?: boolean }) {
+  const box = blueprint ? "border border-dashed border-sky-300/80 bg-transparent" : "";
+  const tag = (t: string) =>
+    blueprint ? (
+      <span className="absolute -top-2.5 left-3 bg-sky-700 px-1.5 font-mono text-[10px] text-sky-100">{t}</span>
+    ) : null;
+  return (
+    <div className={`flex min-h-screen items-center justify-center px-6 ${blueprint ? "bg-sky-700" : "bg-background"}`}>
+      <div className={`relative w-full max-w-sm rounded-3xl p-7 ${blueprint ? "border border-sky-300/80 text-sky-100" : "bg-gradient-to-br from-orange-400 via-rose-500 to-pink-600 text-white shadow-2xl"}`}>
+        {tag("card / radius 24 / pad 28")}
+        <div className={`relative mb-6 flex items-center gap-3 rounded-xl p-2 ${box}`}>
+          {tag("avatar + label")}
+          <span className={`size-10 rounded-full ${blueprint ? "border border-sky-300/80" : "bg-white/25"}`} />
+          <span className="font-medium">Pro plan</span>
+        </div>
+        <div className={`relative mb-6 rounded-xl p-2 ${box}`}>
+          {tag("price / 56px / tabular")}
+          <p className="text-6xl font-semibold tabular-nums tracking-tighter">$29</p>
+          <p className={blueprint ? "text-sky-200" : "text-white/80"}>per seat, billed monthly</p>
+        </div>
+        <div className={`relative flex h-12 items-center justify-center rounded-full font-semibold ${blueprint ? "border border-sky-300/80" : "bg-white text-rose-600"}`}>
+          {tag("button / h48 / pill")}
+          Start free trial
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Demo() {
+  return <XRayLensCursor base={<Card />} reveal={<Card blueprint />} />;
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"xray-lens-cursor","name":"X-Ray Lens Cursor","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"xray-lens-cursor","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

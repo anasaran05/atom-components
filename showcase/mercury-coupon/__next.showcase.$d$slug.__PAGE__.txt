@@ -1,0 +1,629 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T4efe,"use client";
+
+/**
+ * MercuryCoupon: a checkout card where a chrome coupon coin melts into liquid metal and drops into the total.
+ *
+ * Dependencies: motion, lucide-react, and the shadcn `cn` helper (@/lib/utils).
+ * Theming: card, border, muted, primary and ring tokens from the shadcn theme, so light and dark both work.
+ * Motion: honours prefers-reduced-motion (no flight, no wash, instant total).
+ *
+ * @example
+ * <MercuryCoupon
+ *   subtotal={4499}
+ *   offers={[{ code: "ATOM20", percent: 20 }]}
+ *   onCheckout={(total) => pay(total)}
+ * >
+ *   <ProductRow />
+ * </MercuryCoupon>
+ */
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface MercuryOffer {
+  /** Shown under the coin and in the applied pill. Must be unique. */
+  code: string;
+  /** Discount from 0 to 100; values outside are clamped. */
+  percent: number;
+}
+
+export interface MercuryCouponProps {
+  /** Coupons shown as coins. One can be applied at a time. */
+  offers: MercuryOffer[];
+  /** Price before any coupon, in major units (rupees, dollars). */
+  subtotal: number;
+  /** ISO 4217 code. Default "INR". */
+  currency?: string;
+  /** BCP 47 locale for number formatting. Default "en-IN". */
+  locale?: string;
+  /** Seconds the drop takes to reach the total. */
+  duration?: number;
+  /** Fires when a coupon lands (offer + new total) or is removed (null + subtotal). */
+  onApply?: (offer: MercuryOffer | null, total: number) => void;
+  /** Return a promise to hold the confirmation until payment succeeds; reject it to stay on the card. */
+  onCheckout?: (total: number) => void | Promise<unknown>;
+  /** Override any of the built-in text. */
+  labels?: Partial<MercuryLabels>;
+  /** Content above the coins, such as the product row. */
+  children?: ReactNode;
+  /** Classes for the card, e.g. a max width. */
+  className?: string;
+}
+
+const LABELS = {
+  offers: "Offers",
+  total: "You pay",
+  hint: "Tap a coin to melt it in",
+  saves: "saves",
+  checkout: "Checkout",
+  pending: "Processing…",
+  confirmed: "Order confirmed",
+  paid: "You paid",
+  saved: "You saved",
+  done: "Done",
+  apply: "Apply",
+  off: "off",
+  remove: "Remove coupon",
+  applied: "applied",
+};
+
+export type MercuryLabels = typeof LABELS;
+
+type Point = { x: number; y: number };
+type Flight = { offer: MercuryOffer; from: Point; to: Point; width: number };
+
+const RING = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card";
+const RIM = "bg-[conic-gradient(from_210deg,#f8fafc,#8b95a8,#e9d5ff,#f8fafc,#7dd3fc,#94a3b8,#fed7aa,#f8fafc)]";
+const FACE = "bg-[linear-gradient(170deg,#ffffff_0%,#dde3ee_44%,#a9b4c7_60%,#f6f8fc_66%,#c5cddc_100%)] text-zinc-900";
+const TAIL = 16;
+const DROPS = 9;
+
+export function MercuryCoupon({
+  offers,
+  subtotal,
+  currency = "INR",
+  locale = "en-IN",
+  duration = 1.15,
+  onApply,
+  onCheckout,
+  labels,
+  children,
+  className,
+}: MercuryCouponProps) {
+  const text = { ...LABELS, ...labels };
+  const [pending, setPending] = useState(false);
+  const reduce = useReducedMotion();
+  const id = useId();
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const [applied, setApplied] = useState<MercuryOffer | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const price = useRef<HTMLParagraphElement>(null);
+  const path = useRef<SVGPathElement>(null);
+  const blobs = useRef<SVGGElement>(null);
+  const removeButton = useRef<HTMLButtonElement>(null);
+  const checkoutButton = useRef<HTMLButtonElement>(null);
+  /** Set once the order is placed: where the wash starts, and what was paid. */
+  const [order, setOrder] = useState<(Point & { total: number; saving: number }) | null>(null);
+
+  const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(n);
+  const discount = (offer: MercuryOffer) => Math.round(subtotal * Math.min(100, Math.max(0, offer.percent))) / 100;
+  const saving = applied ? discount(applied) : 0;
+  const total = subtotal - saving;
+
+  // The figure the eye sees counts towards the real total.
+  const [shown, setShown] = useState(total);
+  const from = useRef(total);
+  useEffect(() => {
+    const controls = animate(from.current, total, {
+      duration: reduce ? 0 : 0.9,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (value) => {
+        from.current = value;
+        setShown(value);
+      },
+    });
+    return () => controls.stop();
+  }, [total, reduce]);
+
+  const land = (offer: MercuryOffer) => {
+    setApplied(offer);
+    onApply?.(offer, subtotal - discount(offer));
+  };
+  const landRef = useRef(land);
+  useEffect(() => {
+    landRef.current = land;
+  });
+
+  const pick = (offer: MercuryOffer, el: HTMLElement) => {
+    if (flight || applied || pending) return;
+    if (reduce || !root.current || !price.current) return land(offer);
+    const base = root.current.getBoundingClientRect();
+    const centre = (r: DOMRect): Point => ({ x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2 });
+    setFlight({ offer, from: centre(el.getBoundingClientRect()), to: centre(price.current.getBoundingClientRect()), width: base.width });
+  };
+
+  useEffect(() => {
+    const track = path.current;
+    const group = blobs.current;
+    if (!flight || !track || !group) return;
+    const length = track.getTotalLength();
+    const circles = Array.from(group.children) as SVGCircleElement[];
+    const put = (i: number, x: number, y: number, r: number) => {
+      circles[i].setAttribute("cx", String(x));
+      circles[i].setAttribute("cy", String(y));
+      circles[i].setAttribute("r", String(Math.max(0, r)));
+    };
+    let landed = false;
+    const start = performance.now();
+    let frame = requestAnimationFrame(function draw(now) {
+      const time = (now - start) / 1000;
+      for (let i = 0; i < TAIL; i++) {
+        const p = Math.min(1, Math.max(0, (time - i * 0.022) / duration));
+        const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const at = track.getPointAtLength(e * length);
+        const melt = 40 - 22 * Math.min(1, e * 5); // coin-sized at first, then a drop
+        put(i, at.x, at.y, p === 1 ? 0 : melt * (1 - (i / TAIL) * 0.75));
+      }
+      const after = time - duration;
+      if (after >= 0 && !landed) {
+        landed = true;
+        landRef.current(flight.offer);
+      }
+      const s = Math.min(1, Math.max(0, after / 0.55));
+      for (let i = 0; i < DROPS; i++) {
+        const angle = Math.PI * (1 + i / (DROPS - 1)); // fan upwards
+        const reach = 45 + (i % 3) * 22;
+        put(
+          TAIL + i,
+          flight.to.x + Math.cos(angle) * reach * s * 1.6,
+          flight.to.y + Math.sin(angle) * reach * s + 70 * s * s,
+          after < 0 ? 0 : (10 - (i % 3) * 2) * (1 - s),
+        );
+      }
+      if (s < 1) frame = requestAnimationFrame(draw);
+      else setFlight(null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [flight, duration]);
+
+  useEffect(() => {
+    if (applied) removeButton.current?.focus({ preventScroll: true });
+  }, [applied]);
+
+  const checkout = async () => {
+    if (pending || !root.current || !checkoutButton.current) return;
+    setPending(true);
+    try {
+      await onCheckout?.(total);
+    } catch {
+      return; // the caller reports its own payment errors
+    } finally {
+      setPending(false);
+    }
+    if (!root.current || !checkoutButton.current) return;
+    const base = root.current.getBoundingClientRect();
+    const button = checkoutButton.current.getBoundingClientRect();
+    setOrder({ x: button.left - base.left + button.width / 2, y: button.top - base.top + button.height / 2, total, saving });
+  };
+
+  const remove = () => {
+    setApplied(null);
+    onApply?.(null, subtotal);
+  };
+
+  const done = () => {
+    setOrder(null);
+    remove();
+  };
+
+  // Hand focus back once the confirmation closes.
+  const ordered = useRef(false);
+  useEffect(() => {
+    if (ordered.current && !order) checkoutButton.current?.focus({ preventScroll: true });
+    ordered.current = !!order;
+  }, [order]);
+
+  return (
+    <div
+      ref={root}
+      className={cn("relative w-full overflow-hidden rounded-[2.75rem] border border-border bg-card text-card-foreground shadow-2xl", className)}
+    >
+      <div inert={!!order}>
+        <div className="px-7 pt-7">{children}</div>
+
+        <ul aria-label={text.offers} className="flex flex-wrap items-start justify-center gap-x-3 gap-y-4 px-4 sm:gap-x-5 sm:px-6 pb-10 pt-6">
+          {offers.map((offer, i) => {
+            const gone = flight?.offer.code === offer.code || applied?.code === offer.code;
+            // Sit the coins on an arc: the middle one lowest.
+            const dip = Math.round(Math.sin((Math.PI * (i + 0.5)) / offers.length) * 24);
+            return (
+              <li key={offer.code} className="relative" style={{ marginTop: dip }}>
+                <span aria-hidden className="absolute inset-x-0 top-0 aspect-square rounded-full border border-dashed border-border" />
+                <motion.button
+                  type="button"
+                  onClick={(event) => pick(offer, event.currentTarget)}
+                  aria-disabled={!!(flight || applied)}
+                  aria-label={`${text.apply} ${offer.code}, ${offer.percent}% ${text.off}`}
+                  tabIndex={gone ? -1 : 0}
+                  initial={false}
+                  animate={{ scale: gone ? 0.4 : 1, opacity: gone ? 0 : applied ? 0.45 : 1 }}
+                  whileHover={reduce || flight || applied ? undefined : { y: -6, rotate: -6 }}
+                  whileTap={reduce || flight || applied ? undefined : { scale: 0.92 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                  className={cn("relative grid size-20 place-items-center rounded-full p-1 shadow-lg", RIM, RING)}
+                >
+                  <span className={cn("grid size-full place-items-center rounded-full", FACE)}>
+                    <span className="text-2xl font-semibold leading-none tracking-tighter tabular-nums">
+                      {offer.percent}
+                      <span className="text-xs">%</span>
+                    </span>
+                  </span>
+                </motion.button>
+                <span aria-hidden className="mt-2 block text-center text-[11px] font-semibold tracking-[0.18em] text-muted-foreground">
+                  {offer.code}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="relative px-7 pb-7 text-center">
+          {/* The dome: a wide ellipse, so the total sits under one continuous curve. */}
+          <div aria-hidden className="absolute -inset-x-1/4 -top-6 bottom-[-50%] rounded-[50%_50%_0_0/35%_35%_0_0] border-t border-border bg-muted" />
+          <div className="relative">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">{text.total}</p>
+            <p ref={price} className="mt-1 text-4xl font-semibold tracking-tighter tabular-nums">
+              <span aria-hidden>{money(shown)}</span>
+              <span className="sr-only">{money(total)}</span>
+            </p>
+            <div className="mt-2 flex h-8 items-center justify-center">
+              {applied ? (
+                <motion.button
+                  ref={removeButton}
+                  type="button"
+                  onClick={remove}
+                  disabled={pending}
+                  aria-label={`${text.remove} ${applied.code}`}
+                  initial={{ opacity: 0, scale: reduce ? 1 : 0.6 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className={cn("flex items-center gap-2 rounded-full py-1.5 pl-4 pr-2.5 text-xs font-semibold tabular-nums text-zinc-900", "bg-[linear-gradient(110deg,#e9d5ff,#f8fafc_35%,#f8fafc_65%,#bae6fd)]", RING)}
+                >
+                  {applied.code} {text.saves} {money(saving)}
+                  <X aria-hidden className="size-3.5" />
+                </motion.button>
+              ) : (
+                <p className="text-xs text-muted-foreground">{text.hint}</p>
+              )}
+            </div>
+            <button
+              ref={checkoutButton}
+              type="button"
+              onClick={checkout}
+              disabled={!!flight || pending}
+              className={cn("mt-4 w-full rounded-full bg-primary py-4 text-sm font-semibold text-primary-foreground disabled:opacity-60", RING)}
+            >
+              {pending ? text.pending : text.checkout}
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <p role="status" className="sr-only">
+        {order
+          ? `${text.confirmed}. ${text.paid} ${money(order.total)}.`
+          : applied
+            ? `${applied.code} ${text.applied}. ${text.saved} ${money(saving)}. ${text.total} ${money(total)}.`
+            : ""}
+      </p>
+
+      <AnimatePresence>
+        {order && (
+          <Confirmed
+            key="confirmed"
+            origin={order}
+            paid={money(order.total)}
+            saved={order.saving ? money(order.saving) : null}
+            still={!!reduce}
+            text={text}
+            onDone={done}
+          />
+        )}
+      </AnimatePresence>
+
+      {flight && (
+        <svg aria-hidden className="pointer-events-none absolute inset-0 size-full drop-shadow-[0_8px_10px_rgb(0_0_0/0.35)]">
+          <defs>
+            <linearGradient id={`${id}chrome`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="34" y2="58" spreadMethod="reflect">
+              <stop offset="0" stopColor="#f8fafc" />
+              <stop offset="0.28" stopColor="#475569" />
+              <stop offset="0.46" stopColor="#e2e8f0" />
+              <stop offset="0.64" stopColor="#8b5cf6" />
+              <stop offset="0.82" stopColor="#38bdf8" />
+              <stop offset="1" stopColor="#fdba74" />
+            </linearGradient>
+            {/* Blur then harden the alpha to fuse the circles, then light the result as a liquid surface. */}
+            <filter id={`${id}liquid`} filterUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="7" />
+              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+              <feGaussianBlur in="goo" stdDeviation="4" />
+              <feSpecularLighting surfaceScale="7" specularConstant="0.6" specularExponent="30" lightingColor="#fff">
+                <feDistantLight azimuth="235" elevation="45" />
+              </feSpecularLighting>
+              <feComposite in2="goo" operator="in" result="shine" />
+              <feComposite in="goo" in2="shine" operator="arithmetic" k2="1" k3="1" />
+            </filter>
+          </defs>
+          <path ref={path} d={curve(flight)} fill="none" stroke="none" />
+          <g ref={blobs} filter={`url(#${id}liquid)`} fill={`url(#${id}chrome)`}>
+            {Array.from({ length: TAIL + DROPS }, (_, i) => (
+              <circle key={i} r="0" />
+            ))}
+          </g>
+        </svg>
+      )}
+    </div>
+  );
+}
+
+function Confirmed({
+  origin,
+  paid,
+  saved,
+  still,
+  text,
+  onDone,
+}: {
+  origin: Point;
+  paid: string;
+  saved: string | null;
+  still: boolean;
+  text: MercuryLabels;
+  onDone: () => void;
+}) {
+  const button = useRef<HTMLButtonElement>(null);
+  const heading = useId();
+  useEffect(() => button.current?.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    const close = (e: KeyboardEvent) => e.key === "Escape" && onDone();
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [onDone]);
+
+  const wash = (radius: string) => `circle(${radius} at ${origin.x}px ${origin.y}px)`;
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: still ? 0 : 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay: still ? 0 : delay, duration: 0.45, ease: [0.16, 1, 0.3, 1] as const },
+  });
+
+  return (
+    <motion.div
+      initial={still ? { opacity: 0 } : { clipPath: wash("0px") }}
+      animate={still ? { opacity: 1 } : { clipPath: wash("150%") }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: still ? 0.2 : 0.7, ease: [0.65, 0, 0.35, 1] }}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={heading}
+      className="absolute inset-0 flex flex-col items-center justify-center bg-card px-7 text-center"
+    >
+      <div className="relative grid size-32 place-items-center [perspective:600px]">
+        {!still &&
+          [0, 1, 2].map((i) => (
+            <motion.span
+              key={i}
+              aria-hidden
+              className="absolute inset-0 rounded-full border border-violet-400"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 2.2, opacity: [0, 0.7, 0] }}
+              transition={{ delay: 0.85 + i * 0.16, duration: 1.1, ease: "easeOut" }}
+            />
+          ))}
+        {!still &&
+          Array.from({ length: 14 }, (_, i) => {
+            const angle = (i / 14) * Math.PI * 2;
+            const reach = i % 2 ? 118 : 88;
+            return (
+              <motion.span
+                key={i}
+                aria-hidden
+                className={cn("absolute rounded-full", RIM, i % 2 ? "size-2" : "size-3.5")}
+                initial={{ x: 0, y: 0, scale: 0 }}
+                animate={{ x: Math.cos(angle) * reach, y: Math.sin(angle) * reach, scale: [0, 1, 0] }}
+                transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
+              />
+            );
+          })}
+        <motion.div
+          aria-hidden
+          initial={still ? false : { rotateY: -180, scale: 0 }}
+          animate={{ rotateY: 0, scale: 1 }}
+          transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 20 }}
+          className={cn("relative size-32 rounded-full p-1.5 shadow-2xl", RIM)}
+        >
+          <div className={cn("grid size-full place-items-center rounded-full", FACE)}>
+            <svg viewBox="0 0 48 48" className="size-16" fill="none">
+              <motion.path
+                d="M11 25 C15 28 18 32 21 35 C25 26 31 19 38 14"
+                stroke="currentColor"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={still ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ delay: 0.75, duration: 0.45, ease: "easeOut", opacity: { delay: 0.75, duration: 0.01 } }}
+              />
+            </svg>
+          </div>
+        </motion.div>
+      </div>
+
+      <motion.h2 id={heading} {...rise(1)} className="mt-8 text-3xl font-semibold tracking-tighter">
+        {text.confirmed}
+      </motion.h2>
+      <motion.p {...rise(1.08)} className="mt-2 text-sm text-muted-foreground tabular-nums">
+        {text.paid} {paid}
+      </motion.p>
+      {saved && (
+        <motion.p
+          {...rise(1.16)}
+          className="mt-4 rounded-full bg-[linear-gradient(110deg,#e9d5ff,#f8fafc_35%,#f8fafc_65%,#bae6fd)] px-4 py-1.5 text-xs font-semibold tabular-nums text-zinc-900"
+        >
+          {text.saved} {saved}
+        </motion.p>
+      )}
+      <motion.div {...rise(1.24)} className="mt-10 w-full">
+        <button
+          ref={button}
+          type="button"
+          onClick={onDone}
+          className={cn("w-full rounded-full bg-primary py-4 text-sm font-semibold text-primary-foreground", RING)}
+        >
+          {text.done}
+        </button>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/** Out to the right, round in one full loop, then a dive into the total. */
+function curve({ from, to, width }: Flight) {
+  const mid = (from.y + to.y) / 2;
+  return [
+    `M ${from.x} ${from.y}`,
+    `C ${Math.min(width - 24, from.x + 130)} ${from.y} ${width - 16} ${mid + 30} ${width * 0.55} ${mid + 34}`,
+    `C ${width * 0.12} ${mid + 36} ${width * 0.2} ${mid - 62} ${width * 0.52} ${mid - 34}`,
+    `C ${width * 0.9} ${mid - 6} ${to.x + 50} ${to.y - 70} ${to.x} ${to.y}`,
+  ].join(" ");
+}
+15:Tf66,import { MercuryCoupon } from "./component";
+
+export default function Demo() {
+  return (
+    <div className="flex min-h-screen items-center justify-center p-4 sm:p-8">
+      <MercuryCoupon
+        className="max-w-sm"
+        subtotal={4499}
+        labels={{ hint: "Tap a coin to melt it into your total" }}
+        // Stands in for your payment call: the confirmation waits for it.
+        onCheckout={() => new Promise((resolve) => setTimeout(resolve, 900))}
+        offers={[
+          { code: "ATOM20", percent: 20 },
+          { code: "ATOM60", percent: 60 },
+          { code: "ATOM40", percent: 40 },
+        ]}
+      >
+        <div className="flex items-center gap-4">
+          <Lamp />
+          <div className="flex-1">
+            <h2 className="text-base font-semibold tracking-tight">Halo desk lamp</h2>
+            <p className="text-xs text-muted-foreground">Polished steel · 1 item</p>
+          </div>
+          <p className="text-sm font-medium tabular-nums">₹4,499</p>
+        </div>
+      </MercuryCoupon>
+    </div>
+  );
+}
+
+/** A polished steel dome lamp, lit from the upper left, with its bulb on. */
+function Lamp() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 96 112"
+      className="h-28 w-24 shrink-0 rounded-3xl bg-[radial-gradient(120%_90%_at_55%_35%,#4a4540,#17161a_75%)]"
+    >
+      <defs>
+        <linearGradient id="lamp-dome" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#3f434b" />
+          <stop offset="0.18" stopColor="#c9ced6" />
+          <stop offset="0.3" stopColor="#ffffff" />
+          <stop offset="0.46" stopColor="#8a909b" />
+          <stop offset="0.72" stopColor="#2e3138" />
+          <stop offset="0.9" stopColor="#a7adb8" />
+          <stop offset="1" stopColor="#4b4f58" />
+        </linearGradient>
+        <linearGradient id="lamp-rod" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#f4f6f8" />
+          <stop offset="0.5" stopColor="#7c828d" />
+          <stop offset="1" stopColor="#d5d9df" />
+        </linearGradient>
+        <linearGradient id="lamp-beam" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#ffd9a0" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#ffd9a0" stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id="lamp-pool">
+          <stop offset="0" stopColor="#ffdca8" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#ffdca8" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="lamp-shadow">
+          <stop offset="0" stopColor="#000" stopOpacity="0.8" />
+          <stop offset="1" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* light first, so the metal sits in front of it */}
+      <path d="M20 47 L58 47 L70 98 L6 98 Z" fill="url(#lamp-beam)" />
+      <ellipse cx="38" cy="98" rx="34" ry="8" fill="url(#lamp-pool)" />
+
+      {/* base */}
+      <ellipse cx="68" cy="99" rx="24" ry="6" fill="url(#lamp-shadow)" />
+      <path d="M52 93 v3 a16 4.5 0 0 0 32 0 v-3 Z" fill="url(#lamp-dome)" />
+      <ellipse cx="68" cy="93" rx="16" ry="4.5" fill="url(#lamp-rod)" />
+
+      {/* arm */}
+      <path d="M68 93 V40 C68 14 39 12 39 27" fill="none" stroke="url(#lamp-rod)" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M67.2 90 V40 C67.2 16 45 13 41 21" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="0.7" />
+
+      {/* shade: collar, dome, open underside, bulb */}
+      <rect x="35" y="23" width="8" height="6" rx="1.5" fill="url(#lamp-dome)" />
+      <path d="M17 47 C17 34 26 28 39 28 C52 28 61 34 61 47 Z" fill="url(#lamp-dome)" />
+      <path d="M23 43 C24 36 29 32 35 31" fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.4" strokeLinecap="round" />
+      <ellipse cx="39" cy="47" rx="22" ry="4.6" fill="#ffe3b5" stroke="url(#lamp-rod)" strokeWidth="1.2" />
+      <ellipse cx="39" cy="48" rx="9" ry="2.6" fill="#fffaf0" />
+    </svg>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"mercury-coupon","name":"Mercury Coupon","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"mercury-coupon","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

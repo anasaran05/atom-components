@@ -1,0 +1,401 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1c:"ViewportBoundary"
+1d:I[97367,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$4"],"$1e"]
+20:"$Sreact.suspense"
+21:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T3046,"use client";
+
+import * as React from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export interface TextFighterProps extends React.ComponentProps<"div"> {
+  /** Ink colour of the pellets and splats. */
+  ink?: string;
+  /** Shots per second while firing. */
+  fireRate?: number;
+  /** Radius in px around a hit that also shakes letters loose. */
+  blast?: number;
+}
+
+interface Letter {
+  ch: string;
+  font: string;
+  color: string;
+  hx: number;
+  hy: number;
+  w: number;
+  h: number;
+  baseline: number; // from the centre of the box
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  a: number;
+  va: number;
+  state: "home" | "falling" | "resting";
+  from?: { x: number; y: number; a: number }; // where the flight home starts
+}
+
+interface Dot {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  life: number;
+}
+
+const RISE = 2.2; // seconds each letter takes to fly home
+const STAGGER = 1.4; // seconds between the first and last letter leaving
+const FLOOR = 200; // px under the text: the gap between it and the dart, which flies along the bottom
+const BIN = 12;
+
+/** One entry per visible character, measured where the browser actually laid it out. */
+function measure(content: HTMLElement, origin: DOMRect, ctx: CanvasRenderingContext2D) {
+  const letters: Letter[] = [];
+  const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+    const cs = getComputedStyle(node.parentElement!);
+    const font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    ctx.font = font;
+    let i = 0;
+    for (const raw of node.data) {
+      range.setStart(node, i);
+      i += raw.length;
+      range.setEnd(node, i);
+      const r = range.getBoundingClientRect();
+      if (!raw.trim() || !r.width) continue;
+      const ch = cs.textTransform === "uppercase" ? raw.toUpperCase() : raw;
+      const m = ctx.measureText(ch);
+      const hx = r.left - origin.left + r.width / 2;
+      const hy = r.top - origin.top + r.height / 2;
+      const baseline = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+      letters.push({ ch, font, color: cs.color, hx, hy, w: r.width, h: r.height, baseline, x: hx, y: hy, vx: 0, vy: 0, a: 0, va: 0, state: "home" });
+    }
+  }
+  return letters;
+}
+
+export function TextFighter({
+  ink = "#e5484d",
+  fireRate = 8,
+  blast = 16,
+  className,
+  children,
+  ...props
+}: TextFighterProps) {
+  const [size, setSize] = React.useState(0); // bumps on resize so letters are measured again
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const contentRef = React.useRef<HTMLDivElement>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const game = React.useRef({ aim: 0, steer: 0, steeredAt: -1e9, paused: false });
+  const reduce = useReducedMotion();
+  const inView = useInView(rootRef);
+  const inViewRef = React.useRef(inView);
+  inViewRef.current = inView;
+  // With reduced motion the text is simply text.
+  const active = !reduce;
+
+  React.useEffect(() => {
+    if (!active) return;
+    const arena = rootRef.current!;
+    const canvas = canvasRef.current!;
+    const ctx = canvas.getContext("2d")!;
+    let W = 0;
+    let H = 0;
+    let letters: Letter[] = [];
+    const g = game.current;
+    let x = 0;
+    let target: Letter | undefined;
+    let rising = -1; // seconds into the flight home, or -1
+    let wait = 0.8; // seconds before the dart opens fire
+    let cleared = 0; // seconds since the last letter fell
+    let stopped = false;
+
+    const fg = getComputedStyle(arena).color;
+    let pile: number[] = [];
+    const shots: Dot[] = [];
+    const drops: Dot[] = [];
+    let cooldown = 0;
+    let last = performance.now();
+    let raf = 0;
+
+    const knock = (l: Letter, fromX: number, power: number) => {
+      l.state = "falling";
+      l.vx = (l.x - fromX) * 9 + (Math.random() - 0.5) * 90;
+      l.vy = -(60 + Math.random() * 130) * power;
+      l.va = (Math.random() - 0.5) * 14 * power;
+    };
+
+    const hit = (struck: Letter, x: number) => {
+      knock(struck, x, 1);
+      for (const l of letters) {
+        if (l.state === "home" && Math.hypot(l.x - struck.x, l.y - struck.y) < blast) knock(l, x, 0.5);
+      }
+      for (let i = 0; i < 9; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const s = 40 + Math.random() * 190;
+        drops.push({ x, y: struck.y, vx: Math.cos(t) * s, vy: Math.sin(t) * s, r: 1 + Math.random() * 2.4, life: 0.7 });
+      }
+    };
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      if (!inViewRef.current || g.paused) return;
+
+      // The dart picks the nearest standing letter, unless someone is steering it.
+      if (now - g.steeredAt > 1500) {
+        if (target?.state !== "home") {
+          target = undefined;
+          for (const l of letters) {
+            if (l.state === "home" && (!target || Math.abs(l.x - x) < Math.abs(target.x - x))) target = l;
+          }
+        }
+        if (target) g.aim += Math.max(-420 * dt, Math.min(420 * dt, target.x - g.aim));
+      }
+      g.aim = Math.max(6, Math.min(W - 6, g.aim + g.steer * 520 * dt));
+      const prev = x;
+      x += (g.aim - x) * Math.min(1, dt * 14);
+      wait -= dt;
+
+      cooldown -= dt;
+      if (wait <= 0 && rising < 0 && !cleared && cooldown <= 0) {
+        cooldown = 1 / fireRate;
+        shots.push({ x, y: H - 40, vx: 0, vy: -780, r: 3.2, life: 2 });
+      }
+
+      for (let i = shots.length - 1; i >= 0; i--) {
+        const s = shots[i];
+        const from = s.y;
+        s.y += s.vy * dt;
+        // Lowest letter the pellet crossed this frame, so fast shots never skip a line.
+        let struck: Letter | undefined;
+        for (const l of letters) {
+          if (l.state !== "home" || Math.abs(l.x - s.x) > l.w / 2 + s.r) continue;
+          if (l.y + l.h / 2 < s.y || l.y - l.h / 2 > from) continue;
+          if (!struck || l.y > struck.y) struck = l;
+        }
+        if (struck) hit(struck, s.x);
+        if (struck || s.y < -10) shots.splice(i, 1);
+      }
+
+      let homeCount = 0;
+      for (const l of letters) {
+        if (rising >= 0) continue;
+        if (l.state === "home") homeCount++;
+        if (l.state !== "falling") continue;
+        l.vy += 1100 * dt;
+        l.x += l.vx * dt;
+        l.y += l.vy * dt;
+        l.a += l.va * dt;
+        if (l.x < 8 || l.x > W - 8) {
+          l.x = Math.max(8, Math.min(W - 8, l.x));
+          l.vx *= -0.5;
+        }
+        const bin = Math.floor(l.x / BIN);
+        const ground = H - 6 - (pile[bin] ?? 0) - l.w / 3;
+        if (l.y >= ground && l.vy > 0) {
+          l.y = ground;
+          if (l.vy > 180) {
+            l.vy *= -0.32;
+            l.vx *= 0.6;
+            l.va *= 0.5;
+          } else {
+            l.state = "resting";
+            pile[bin] = Math.min(44, (pile[bin] ?? 0) + 4);
+          }
+        }
+      }
+
+      // Everything down: let the pile settle, then float the text back up, first letter first.
+      if (rising < 0 && letters.length && !homeCount) {
+        cleared += dt;
+        if (cleared > 1.4) {
+          rising = 0;
+          shots.length = 0;
+          for (const l of letters) l.from = { x: l.x, y: l.y, a: Math.atan2(Math.sin(l.a), Math.cos(l.a)) };
+        }
+      }
+      if (rising >= 0) {
+        rising += dt;
+        letters.forEach((l, i) => {
+          const t = Math.max(0, Math.min(1, (rising - (i / letters.length) * STAGGER) / RISE));
+          const e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; // slow out, slow in
+          l.x = l.from!.x + (l.hx - l.from!.x) * e;
+          l.y = l.from!.y + (l.hy - l.from!.y) * e;
+          l.a = l.from!.a * (1 - e);
+        });
+        if (rising >= RISE + STAGGER) {
+          for (const l of letters) l.state = "home";
+          pile.fill(0);
+          rising = -1;
+          cleared = 0;
+          wait = 1.8;
+        }
+      }
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      for (const l of letters) {
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.rotate(l.a);
+        ctx.font = l.font;
+        ctx.fillStyle = l.color;
+        ctx.fillText(l.ch, 0, l.baseline);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = ink;
+      for (const s of shots) {
+        ctx.beginPath();
+        ctx.ellipse(s.x, s.y, s.r, s.r * 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        d.life -= dt;
+        d.vy += 700 * dt;
+        d.x += d.vx * dt;
+        d.y += d.vy * dt;
+        if (d.life <= 0) {
+          drops.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.min(1, d.life * 2);
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // The paper dart: two folded wings, one side in shade, banking into its turns.
+      ctx.save();
+      ctx.translate(x, H - 24);
+      ctx.rotate(Math.max(-0.45, Math.min(0.45, (x - prev) * 0.045)));
+      ctx.fillStyle = fg;
+      for (const side of [-1, 1]) {
+        ctx.globalAlpha = side < 0 ? 1 : 0.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -18);
+        ctx.lineTo(side * 17, 14);
+        ctx.lineTo(side * 2, 7);
+        ctx.lineTo(0, 12);
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    // Measured once the web font is in, or the letters would land in the wrong places.
+    document.fonts.ready.then(() => {
+      if (stopped) return;
+      const box = arena.getBoundingClientRect();
+      W = box.width;
+      H = box.height;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+      // shortcut: underlines, backgrounds, images and link clicks inside children are lost; draw them if a use needs it.
+      letters = measure(contentRef.current!, box, ctx);
+      pile = new Array<number>(Math.ceil(W / BIN) + 1).fill(0);
+      x = g.aim = W / 2;
+      raf = requestAnimationFrame(frame);
+    });
+
+    const ro = new ResizeObserver(([entry]) => {
+      if (W && Math.abs(entry.contentRect.width - W) > 1) setSize((n) => n + 1);
+    });
+    ro.observe(arena);
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [active, size, blast, fireRate, ink]);
+
+  const steer = (e: React.PointerEvent) => {
+    game.current.aim = e.clientX - e.currentTarget.getBoundingClientRect().left;
+    game.current.steeredAt = performance.now();
+  };
+
+  const key = (e: React.KeyboardEvent, down: boolean) => {
+    const g = game.current;
+    if (!active || e.target !== e.currentTarget) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      g.steer = down ? (e.key === "ArrowLeft" ? -1 : 1) : 0;
+      g.steeredAt = performance.now();
+    } else if (e.key === " ") {
+      if (down && !e.repeat) g.paused = !g.paused;
+    } else return;
+    e.preventDefault();
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      tabIndex={active ? 0 : undefined}
+      role="group"
+      aria-label={active ? "Text fighter. Space or a click pauses, arrow keys steer." : undefined}
+      className={cn(
+        "relative w-full rounded-lg text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        active && "cursor-crosshair select-none",
+        className,
+      )}
+      style={{ paddingBottom: active ? FLOOR : 0 }}
+      onPointerMove={steer}
+      // A click or tap pauses: the only off switch for something that moves by itself.
+      onClick={() => (game.current.paused = !game.current.paused)}
+      onKeyDown={(e) => key(e, true)}
+      onKeyUp={(e) => key(e, false)}
+      onBlur={() => (game.current.steer = 0)}
+      {...props}
+    >
+      {/* The real text stays in the page for screen readers and search; the canvas draws its double. */}
+      <div ref={contentRef} className={cn(active && "opacity-0")}>
+        {children}
+      </div>
+      <canvas ref={canvasRef} aria-hidden className={cn("pointer-events-none absolute inset-0 size-full", !active && "hidden")} />
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"text-fighter","name":"Text Fighter","theme":"dark","component":"$14","demo":"import { TextFighter } from \"./component\";\n\nexport default function Demo() {\n  return (\n    <div className=\"flex min-h-screen items-center justify-center bg-background p-8\">\n      <TextFighter className=\"max-w-xl\">\n        <article className=\"space-y-5\">\n          <h2 className=\"text-4xl font-semibold tracking-tight\">We are ending the Monday status meeting.</h2>\n          <p className=\"text-lg leading-relaxed text-muted-foreground\">\n            It cost us <strong className=\"font-semibold text-foreground\">eleven hours a week</strong> to hear what the board\n            already said. From next week, write your update when the work moves, not when the calendar says so.\n          </p>\n          <p className=\"text-lg leading-relaxed text-muted-foreground\">\n            If you disagree, you know what to do. The whole memo is yours to take apart.\n          </p>\n        </article>\n      </TextFighter>\n    </div>\n  );\n}\n","assets":[]}],["$L15","$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"text-fighter","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+24:I[97367,["$4"],"OutletBoundary"]
+15:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+16:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+17:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+18:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+19:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+23:true
+9:300
+25:null
+9:C
+7:"$undefined"
+22:"$undefined"
+1b:"$undefined"

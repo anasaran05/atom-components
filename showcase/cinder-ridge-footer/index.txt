@@ -1,0 +1,1022 @@
+1:"$Sreact.fragment"
+2:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+7:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+8:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+9:I[96405,["$2","$6","$7","$8"],"Theme"]
+2e:"ViewportBoundary"
+2f:I[97367,["$2"],"$2e"]
+31:"MetadataBoundary"
+32:I[97367,["$2"],"$31"]
+33:"$Sreact.suspense"
+35:I[68027,["$2"],"default",1]
+:HL["/atom-components/_next/static/chunks/361w87mea3yxc.css","style"]
+:HL["/atom-components/_next/static/chunks/3qw2muafostnr.css","style"]
+:HL["/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","style"]
+:HL["/atom-components/_next/static/chunks/1xvra5t27-izw.css","style"]
+:HL["/atom-components/_next/static/chunks/295jc_9502ual.css","style"]
+:HL["/atom-components/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/atom-components/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2b:X
+2c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L2d","p":false,"v":null}}]]
+29:[["children",{"s":{"n":"slug","t":"d","k":"cinder-ridge-footer","s":[]},"h":512,"d":{"r":"$L2a","p":false,"v":"$2b"},"c":"$Q2c"}]]
+5:[["children",{"s":"showcase","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/1xvra5t27-izw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/295jc_9502ual.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/2ow1-2pjraibc.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/35snl_o4rmee2.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/0m78hedm_iv3z.js","async":true,"nonce":"$undefined"}]],["$","$L9",null,{"theme":{"name":"neutral","__built":true,"tokens":{"--font-size-4xs":"0.375rem","--font-size-3xs":"0.4375rem","--font-size-2xs":"0.5rem","--font-size-xs":"0.625rem","--font-size-sm":"0.75rem","--font-size-base":"0.875rem","--font-size-lg":"1.0625rem","--font-size-xl":"1.25rem","--font-size-2xl":"1.5rem","--font-size-3xl":"1.8125rem","--font-size-4xl":"2.1875rem","--font-size-5xl":"2.625rem","--text-heading-1-size":"var(--font-size-2xl)","--text-heading-1-weight":"var(--font-weight-semibold)","--text-heading-1-leading":"1.3333","--text-heading-2-size":"var(--font-size-xl)","--text-heading-2-weight":"var(--font-weight-semibold)","--text-heading-2-leading":"1.4","--text-heading-3-size":"var(--font-size-lg)","--text-heading-3-weight":"var(--font-weight-bold)","--text-heading-3-leading":"1.4118","--text-heading-4-size":"var(--font-size-base)","--text-heading-4-weight":"var(--font-weight-bold)","--text-heading-4-leading":"1.4286","--text-heading-5-size":"var(--font-size-sm)","--text-heading-5-weight":"var(--font-weight-semibold)","--text-heading-5-leading":"1.6667","--text-heading-6-size":"var(--font-size-xs)","--text-heading-6-weight":"var(--font-weight-semibold)","--text-heading-6-leading":"1.6","--text-body-size":"var(--font-size-base)","--text-body-weight":"var(--font-weight-normal)","--text-body-leading":"1.4286","--text-large-size":"var(--font-size-lg)","--text-large-weight":"var(--font-weight-semibold)","--text-large-leading":"1.4118","--text-label-size":"var(--font-size-base)","--text-label-weight":"var(--font-weight-medium)","--text-label-leading":"1.4286","--text-code-size":"var(--font-size-base)","--text-code-weight":"var(--font-weight-normal)","--text-code-leading":"1.4286","--text-supporting-size":"var(--font-size-sm)","--text-supporting-weight":"var(--font-weight-normal)","--text-supporting-leading":"1.6667","--text-display-1-size":"var(--font-size-5xl)","--text-display-1-weight":"var(--font-weight-normal)","--text-display-1-leading":"1.2381","--text-display-2-size":"var(--font-size-4xl)","--text-display-2-weight":"var(--font-weight-normal)","--text-display-2-leading":"1.2571","--text-display-3-size":"var(--font-size-3xl)","--text-display-3-weight":"var(--font-weight-normal)","--text-display-3-leading":"1.3793","--duration-fast-min":"95ms","--duration-fast":"125ms","--duration-fast-max":"165ms","--duration-medium-min":"225ms","--duration-medium":"300ms","--duration-medium-max":"400ms","--duration-slow-min":"525ms","--duration-slow":"700ms","--duration-slow-max":"935ms","--_astryx-pre-tempo-duration-fast-min":"95ms","--_astryx-pre-tempo-duration-fast":"125ms","--_astryx-pre-tempo-duration-fast-max":"165ms","--_astryx-pre-tempo-duration-medium-min":"225ms","--_astryx-pre-tempo-duration-medium":"300ms","--_astryx-pre-tempo-duration-medium-max":"400ms","--_astryx-pre-tempo-duration-slow-min":"525ms","--_astryx-pre-tempo-duration-slow":"700ms","--_astryx-pre-tempo-duration-slow-max":"935ms","--_astryx-motion-tempo":"1","--font-family-body":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-heading":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-code":"ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace","--color-syntax-keyword":"light-dark(#6b187c, #efa8ff)","--color-syntax-string":"light-dark(#0b5615, #a4d6a3)","--color-syntax-comment":"light-dark(#525252, #b9b9b9)","--color-syntax-number":"light-dark(#733100, #ffb37e)","--color-syntax-function":"light-dark(#00458c, #a1caff)","--color-syntax-type":"light-dark(#6b187c, #efa8ff)","--color-syntax-variable":"light-dark(#111111, #e2e2e2)","--color-syntax-operator":"light-dark(#525252, #b9b9b9)","--color-syntax-constant":"light-dark(#733100, #ffb37e)","--color-syntax-tag":"light-dark(#8a0011, #ffaea7)","--color-syntax-attribute":"light-dark(#584400, #eec448)","--color-syntax-property":"light-dark(#005348, #90d7c8)","--color-syntax-punctuation":"light-dark(#525252, #b9b9b9)","--color-syntax-background":"light-dark(#ffffff, #111111)","--color-syntax-added":"color-mix(in srgb, var(--color-success-muted) 25%, transparent)","--color-syntax-removed":"color-mix(in srgb, var(--color-error-muted) 25%, transparent)","--color-syntax-diff-header":"transparent","--color-syntax-added-marker":"var(--color-syntax-punctuation)","--color-syntax-removed-marker":"var(--color-syntax-punctuation)","--color-data-categorical-blue":"light-dark(#1e81f0, #5aa0f8)","--color-data-categorical-orange":"light-dark(#d97000, #eb9352)","--color-data-categorical-purple":"light-dark(#9f3cb5, #b870c9)","--color-data-categorical-green":"light-dark(#4a984c, #85bb85)","--color-data-categorical-pink":"light-dark(#e25796, #fd92bd)","--color-data-categorical-cyan":"light-dark(#00859d, #35a0b7)","--color-data-categorical-red":"light-dark(#ed5753, #ee736c)","--color-data-categorical-teal":"light-dark(#009986, #4fb1a0)","--color-data-categorical-brown":"light-dark(#9e5500, #c67e35)","--color-data-categorical-indigo":"light-dark(#7b80fa, #a8b2ff)","--color-data-neutral":"light-dark(#848484, #9e9e9e)","--color-data-blue-1":"light-dark(#d0e5ff, #d0e5ff)","--color-data-blue-2":"light-dark(#88bcff, #88bcff)","--color-data-blue-3":"light-dark(#348ffd, #4a92eb)","--color-data-blue-4":"light-dark(#0067ce, #346bb1)","--color-data-blue-5":"light-dark(#00458c, #2b486c)","--color-data-shamrock-1":"light-dark(#cbeeca, #ceecce)","--color-data-shamrock-2":"light-dark(#90ca90, #97c897)","--color-data-shamrock-3":"light-dark(#59a55b, #65a266)","--color-data-shamrock-4":"light-dark(#2f7d33, #497849)","--color-data-shamrock-5":"light-dark(#0b5615, #344e34)","--color-data-orange-1":"light-dark(#ffdac2, #ffdac2)","--color-data-orange-2":"light-dark(#ff9e55, #f7a266)","--color-data-orange-3":"light-dark(#d97000, #d1762b)","--color-data-orange-4":"light-dark(#a54f00, #9b5627)","--color-data-orange-5":"light-dark(#733100, #603d2a)","--color-data-pink-1":"light-dark(#ffd5e4, #ffd5e4)","--color-data-pink-2":"light-dark(#ff90bd, #fd92bd)","--color-data-pink-3":"light-dark(#e25796, #d76395)","--color-data-pink-4":"light-dark(#b52970, #a1476e)","--color-data-pink-5":"light-dark(#83004b, #663449)","--color-data-purple-1":"light-dark(#f7d5ff, #f7d5ff)","--color-data-purple-2":"light-dark(#e496f6, #de9ced)","--color-data-purple-3":"light-dark(#bb5fd1, #b870c9)","--color-data-purple-4":"light-dark(#9130a7, #895196)","--color-data-purple-5":"light-dark(#6b187c, #58395f)","--color-data-red-1":"light-dark(#ffd8d4, #ffd8d4)","--color-data-red-2":"light-dark(#ff9890, #ff9890)","--color-data-red-3":"light-dark(#ed5753, #e1645e)","--color-data-red-4":"light-dark(#c0262c, #a84743)","--color-data-red-5":"light-dark(#8a0011, #6b3431)","--color-data-teal-1":"light-dark(#c1eee4, #c6ece3)","--color-data-teal-2":"light-dark(#74ccbb, #81c9bb)","--color-data-teal-3":"light-dark(#01a894, #39a593)","--color-data-teal-4":"light-dark(#007c6d, #2d796c)","--color-data-teal-5":"light-dark(#005348, #2f4e48)","--color-data-yellow-1":"light-dark(#ffe193, #fae19e)","--color-data-yellow-2":"light-dark(#e2b623, #d7b554)","--color-data-yellow-3":"light-dark(#b18c00, #b18c00)","--color-data-yellow-4":"light-dark(#836700, #80681f)","--color-data-yellow-5":"light-dark(#584400, #524521)","--color-data-gray-1":"light-dark(#e2e2e2, #e2e2e2)","--color-data-gray-2":"light-dark(#b9b9b9, #b9b9b9)","--color-data-gray-3":"light-dark(#919191, #919191)","--color-data-gray-4":"light-dark(#6a6a6a, #6a6a6a)","--color-data-gray-5":"light-dark(#474747, #474747)","--color-background-surface":"light-dark(#ffffff, #262626)","--color-background-body":"light-dark(#f1f1f1, #1b1b1b)","--color-background-card":"light-dark(#ffffff, #1b1b1b)","--color-background-popover":"light-dark(#ffffff, #1b1b1b)","--color-background-muted":"light-dark(#f1f1f1, #1b1b1b)","--color-background-inverted":"light-dark(#1b1b1b, #ffffff)","--color-background-error-inverted":"light-dark(#af1320, #be4e49)","--color-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-accent-muted":"light-dark(#0000000e, #ffffff0c)","--color-neutral":"light-dark(#0000000F, #ffffff1A)","--color-overlay":"light-dark(#00000080, #000000CC)","--color-overlay-hover":"light-dark(#0000000D, #ffffff0D)","--color-overlay-pressed":"light-dark(#0000001A, #ffffff1A)","--color-text-primary":"light-dark(#000000, #ffffff)","--color-text-secondary":"light-dark(#474747, #9e9e9e)","--color-text-disabled":"light-dark(#919191, #525252)","--color-text-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-on-dark":"#ffffff","--color-on-light":"#111111","--color-on-accent":"light-dark(#ffffff, #111111)","--color-on-success":"light-dark(#ffffff, #111111)","--color-on-error":"light-dark(#ffffff, #111111)","--color-on-warning":"#111111","--color-info":"light-dark(#0074e2, #6d9cfe)","--color-info-muted":"light-dark(#b9d7ff, #88bcff3D)","--color-on-info":"light-dark(#ffffff, #111111)","--color-text-info":"light-dark(#0067ce, #a1caff)","--color-text-success":"light-dark(#2f7d33, #90ca90)","--color-text-warning":"light-dark(#836700, #eec448)","--color-text-error":"light-dark(#c0262c, #ffaea7)","--color-on-info-muted":"light-dark(#003978, #a1caff)","--color-on-success-muted":"light-dark(#00490b, #90ca90)","--color-on-warning-muted":"light-dark(#4b3900, #eec448)","--color-on-error-muted":"light-dark(#76000c, #ffaea7)","--color-icon-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-icon-primary":"light-dark(#000000, #ffffff)","--color-icon-secondary":"light-dark(#6a6a6a, #9e9e9e)","--color-icon-disabled":"light-dark(#919191, #525252)","--color-success":"light-dark(#198100, #64af4c)","--color-warning":"#ffce2f","--color-error":"light-dark(#c9303a, #ff705d)","--color-success-muted":"light-dark(#bce0bb, #90ca903D)","--color-error-muted":"light-dark(#ffc4be, #ff98903D)","--color-warning-muted":"light-dark(#fae19e, #e2b6233D)","--color-border":"light-dark(#00000014, #ffffff1A)","--color-border-emphasized":"light-dark(#d4d4d4, #525252)","--color-border-control":"light-dark(#d4d4d4, #525252)","--color-skeleton":"light-dark(#d4d4d4, #525252)","--color-track":"light-dark(#c6c6c6, #5e5e5e)","--color-shadow":"light-dark(#0000001A, #0000004D)","--color-tint-hover":"light-dark(#000000, #ffffff)","--color-background-red":"light-dark(#ffc4be, #5b2b28)","--color-border-red":"light-dark(#ffaea7, #fa6762)","--color-icon-red":"light-dark(#76000c, #ff9890)","--color-text-red":"light-dark(#76000c, #ffaea7)","--color-background-orange":"light-dark(#ffc7a1, #503424)","--color-border-orange":"light-dark(#ffc7a1, #df843f)","--color-icon-orange":"light-dark(#622700, #ff9e55)","--color-text-orange":"light-dark(#622700, #ffb37e)","--color-background-yellow":"light-dark(#fae19e, #453a1c)","--color-border-yellow":"light-dark(#e3c36c, #c29900)","--color-icon-yellow":"light-dark(#4b3900, #e2b623)","--color-text-yellow":"light-dark(#4b3900, #eec448)","--color-background-green":"light-dark(#bce0bb, #2b422b)","--color-border-green":"light-dark(#aad4a9, #6ab26b)","--color-icon-green":"light-dark(#00490b, #90ca90)","--color-text-green":"light-dark(#00490b, #90ca90)","--color-background-teal":"light-dark(#a9e2d6, #28413c)","--color-border-teal":"light-dark(#90d7c8, #4fb1a0)","--color-icon-teal":"light-dark(#00463d, #81c9bb)","--color-text-teal":"light-dark(#00463d, #90d7c8)","--color-background-cyan":"light-dark(#9ae2f4, #274046)","--color-border-cyan":"light-dark(#85d5e9, #49adc4)","--color-icon-cyan":"light-dark(#004351, #71c7dd)","--color-text-cyan":"light-dark(#004351, #85d5e9)","--color-background-blue":"light-dark(#b9d7ff, #253c5a)","--color-border-blue":"light-dark(#a1caff, #5aa0f8)","--color-icon-blue":"light-dark(#003978, #88bcff)","--color-text-blue":"light-dark(#003978, #a1caff)","--color-background-purple":"light-dark(#f7d5ff, #4a2f51)","--color-border-purple":"light-dark(#f3bfff, #d885eb)","--color-icon-purple":"light-dark(#5c0e6c, #e496f6)","--color-text-purple":"light-dark(#5c0e6c, #eaacf8)","--color-background-pink":"light-dark(#ffc0d7, #572b3d)","--color-border-pink":"light-dark(#ffc0d7, #fc78b1)","--color-icon-pink":"light-dark(#70003f, #fd92bd)","--color-text-pink":"light-dark(#70003f, #ffa9ca)","--color-background-gray":"light-dark(#e2e2e2, #303030)","--color-border-gray":"light-dark(#d4d4d4, #262626)","--color-icon-gray":"light-dark(#474747, #9e9e9e)","--color-text-gray":"light-dark(#1b1b1b, #d4d4d4)","--radius-none":"0px","--radius-inner":"0.375rem","--radius-element":"0.625rem","--radius-container":"0.75rem","--radius-page":"1.75rem","--radius-chat":"28px","--radius-full":"9999px","--shadow-low":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))","--shadow-med":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%))","--shadow-high":"0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%))","--shadow-inset-hover":"inset 0px 0px 0px 2px #0074e24D","--shadow-inset-selected":"inset 0px 0px 0px 2px #0074e280","--shadow-inset-success":"inset 0px 0px 0px 2px #2f7d334D","--shadow-inset-warning":"inset 0px 0px 0px 2px #f8d36a4D","--shadow-inset-error":"inset 0px 0px 0px 2px #de47454D"},"localTokens":{"--astryx-theme-neutral-color-status-fill-accent":"light-dark(#0074e2, #6d9cfe)"},"__localTokenOwners":{"--astryx-theme-neutral-color-status-fill-accent":"neutral"},"__localTokenLineage":["neutral"],"components":{"heading":{"level:1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-1-size)","fontWeight":"var(--text-heading-1-weight)","lineHeight":"var(--text-heading-1-leading)"},"level:2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-2-size)","fontWeight":"var(--text-heading-2-weight)","lineHeight":"var(--text-heading-2-leading)"},"level:3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-3-size)","fontWeight":"var(--text-heading-3-weight)","lineHeight":"var(--text-heading-3-leading)"},"level:4":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-4-size)","fontWeight":"var(--text-heading-4-weight)","lineHeight":"var(--text-heading-4-leading)"},"level:5":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-5-size)","fontWeight":"var(--text-heading-5-weight)","lineHeight":"var(--text-heading-5-leading)"},"level:6":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-6-size)","fontWeight":"var(--text-heading-6-weight)","lineHeight":"var(--text-heading-6-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"text":{"type:body":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-body-size)","lineHeight":"var(--text-body-leading)"},"type:large":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-large-size)","lineHeight":"var(--text-large-leading)"},"type:label":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-label-size)","lineHeight":"var(--text-label-leading)"},"type:code":{"fontFamily":"var(--font-family-code)","fontSize":"var(--text-code-size)","lineHeight":"var(--text-code-leading)"},"type:supporting":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-supporting-size)","lineHeight":"var(--text-supporting-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)",":where(:not(.astryx-checkbox-list-item, .astryx-radio-list-item))":{"fontWeight":"var(--font-weight-semibold)"}}},"command-palette-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item-label":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"file-input":{"mode:dropzone":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"citation":{"variant:number":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"button":{"variant:destructive":{"backgroundColor":"var(--color-error-muted)","color":"var(--color-on-error-muted)"}},"badge":{"variant:neutral":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"},"variant:red":{"backgroundColor":"var(--color-background-red)","color":"var(--color-text-red)"},"variant:orange":{"backgroundColor":"var(--color-background-orange)","color":"var(--color-text-orange)"},"variant:yellow":{"backgroundColor":"var(--color-background-yellow)","color":"var(--color-text-yellow)"},"variant:green":{"backgroundColor":"var(--color-background-green)","color":"var(--color-text-green)"},"variant:teal":{"backgroundColor":"var(--color-background-teal)","color":"var(--color-text-teal)"},"variant:cyan":{"backgroundColor":"var(--color-background-cyan)","color":"var(--color-text-cyan)"},"variant:blue":{"backgroundColor":"var(--color-background-blue)","color":"var(--color-text-blue)"},"variant:purple":{"backgroundColor":"var(--color-background-purple)","color":"var(--color-text-purple)"},"variant:pink":{"backgroundColor":"var(--color-background-pink)","color":"var(--color-text-pink)"},"variant:gray":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"}},"segmented-control":{"base":{"padding":"var(--spacing-1)"}},"segmented-control-item":{"base":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"},"size:sm":{"height":"max(calc(var(--size-element-sm) - 8px), 1lh)"},"size:md":{"height":"max(calc(var(--size-element-md) - 8px), 1lh)"},"size:lg":{"height":"max(calc(var(--size-element-lg) - 8px), 1lh)"},"selected":{"boxShadow":"none"}},"pagination-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"switch":{"base":{"--color-background-gray":"var(--color-border-emphasized)"}},"progress-bar":{"base":{"--color-background-muted":"var(--color-border-emphasized)"}},"progress-bar-fill":{"variant:neutral":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"},"variant:disabled":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"}},"card":{"base":{"padding":"var(--spacing-3)"},"variant:blue":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:cyan":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:green":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:orange":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:pink":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:purple":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:red":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:teal":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:yellow":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"}},"calendar-day":{"base":{":where(:not(:disabled, [aria-disabled=\"true\"], [data-in-range=\"in-range\"], [data-selected=\"selected\"]))":{"color":"var(--color-text-secondary)"},":hover:where(:not([data-selected=\"selected\"]))":{"color":"var(--color-text-primary)","fontWeight":"var(--font-weight-semibold)"}},"in-range":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}}},"date-range-input-preset":{"base":{"fontWeight":"var(--font-weight-normal)",":hover":{"color":"var(--color-text-primary)","textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}}},"section":{"base":{"padding":"var(--spacing-3)"}}},"__onDark":{"tokens":{"color-scheme":"dark","--color-text-primary":"var(--color-on-dark)","--color-icon-primary":"var(--color-on-dark)","--color-accent":"var(--color-on-dark)"}},"__onLight":{"tokens":{"color-scheme":"light","--color-text-primary":"var(--color-on-light)","--color-icon-primary":"var(--color-on-light)","--color-accent":"var(--color-on-light)"}},"__adaptations":{"widthBreakpoints":{"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536},"rules":[{"when":{"pointer":"coarse","width":{"below":"lg"}},"value":{"typography":{"scale":{"base":16,"ratio":1.1736}}}}]},"__axes":{"typography":{"scale":{"base":14,"ratio":1.2},"body":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"},"heading":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","weights":{"3":"bold","4":"bold"}},"code":{"family":"ui-monospace","fallbacks":"\"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"}},"motion":{"fast":125,"medium":300,"slow":700,"ratio":0.75}},"icons":{"close":"$La","chevronDown":"$Lb","chevronLeft":"$Lc","chevronRight":"$Ld","chevronsLeft":"$Le","chevronsRight":"$Lf","check":"$L10","success":"$L11","error":"$L12","warning":"$L13","info":"$L14","calendar":"$L15","clock":"$L16","externalLink":"$L17","menu":"$L18","moreHorizontal":"$L19","search":"$L1a","upload":"$L1b","arrowUp":"$L1c","arrowDown":"$L1d","arrowsUpDown":"$L1e","funnel":"$L1f","eyeSlash":"$L20","viewColumns":"$L21","copy":"$L22","checkDouble":"$L23","wrench":"$L24","stop":"$L25","microphone":"$L26","drag":"$L27"}},"mode":"light","children":"$L28"}]]}],"p":false,"v":null},"c":"$Q29"}]]
+0:{"P":null,"c":["","showcase","cinder-ridge-footer",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"T19VSG_variable _8Li5zG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L2f",null,{"children":"$L30"}],["$","$L32",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$33",null,{"name":"Next.Metadata","children":"$L34"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$35",[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+36:I[5014,["$2","$6","$7","$8"],"default"]
+38:I[97367,["$2"],"OutletBoundary"]
+a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"x","size":24,"node":[["path",{"d":"M18 6 6 18","key":"1bl5f8"}],["path",{"d":"m6 6 12 12","key":"d8bk6v"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-left","size":24,"node":[["path",{"d":"m15 18-6-6 6-6","key":"1wnfg3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-right","size":24,"node":[["path",{"d":"m9 18 6-6-6-6","key":"mthhwq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-left","size":24,"node":[["path",{"d":"m11 17-5-5 5-5","key":"13zhaf"}],["path",{"d":"m18 17-5-5 5-5","key":"h8a8et"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-right","size":24,"node":[["path",{"d":"m6 17 5-5-5-5","key":"xnjwq"}],["path",{"d":"m13 17 5-5-5-5","key":"17xmmf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+10:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check","size":24,"node":[["path",{"d":"M20 6 9 17l-5-5","key":"1gmf2c"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+11:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-check-big","size":24,"node":[["path",{"d":"M21.801 10A10 10 0 1 1 17 3.335","key":"yps3ct"}],["path",{"d":"m9 11 3 3L22 4","key":"1pflzl"}]],"aliases":["check-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+12:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-x","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m15 9-6 6","key":"1uzhvr"}],["path",{"d":"m9 9 6 6","key":"z0biqf"}]],"aliases":["x-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+13:["$","$L36",null,{"ref":"$undefined","icon":{"name":"triangle-exclamation-point","size":24,"node":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3","key":"wmoenq"}],["path",{"d":"M12 9v4","key":"juzpu7"}],["path",{"d":"M12 17h.01","key":"p32p05"}]],"aliases":["alert-triangle","triangle-alert"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+14:["$","$L36",null,{"ref":"$undefined","icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+15:["$","$L36",null,{"ref":"$undefined","icon":{"name":"calendar","size":24,"node":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+16:["$","$L36",null,{"ref":"$undefined","icon":{"name":"clock","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+17:["$","$L36",null,{"ref":"$undefined","icon":{"name":"external-link","size":24,"node":[["path",{"d":"M15 3h6v6","key":"1q9fwt"}],["path",{"d":"M10 14 21 3","key":"gplh6r"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6","key":"a6xqqp"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+18:["$","$L36",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+19:["$","$L36",null,{"ref":"$undefined","icon":{"name":"ellipsis","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"1","key":"41hilf"}],["circle",{"cx":"19","cy":"12","r":"1","key":"1wjl8i"}],["circle",{"cx":"5","cy":"12","r":"1","key":"1pcz8c"}]],"aliases":["more-horizontal"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"search","size":24,"node":[["path",{"d":"m21 21-4.34-4.34","key":"14j7rj"}],["circle",{"cx":"11","cy":"11","r":"8","key":"4ej97u"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"upload","size":24,"node":[["path",{"d":"M12 3v12","key":"1x0j5s"}],["path",{"d":"m17 8-5-5-5 5","key":"7q97r8"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","key":"ih7n3h"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up","size":24,"node":[["path",{"d":"m5 12 7-7 7 7","key":"hav0vg"}],["path",{"d":"M12 19V5","key":"x0mq9r"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-down","size":24,"node":[["path",{"d":"M12 5v14","key":"s699le"}],["path",{"d":"m19 12-7 7-7-7","key":"1idqje"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up-down","size":24,"node":[["path",{"d":"m21 16-4 4-4-4","key":"f6ql7i"}],["path",{"d":"M17 20V4","key":"1ejh1v"}],["path",{"d":"m3 8 4-4 4 4","key":"11wl7u"}],["path",{"d":"M7 4v16","key":"1glfcx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"funnel","size":24,"node":[["path",{"d":"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z","key":"sc7q7i"}]],"aliases":["filter"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+20:["$","$L36",null,{"ref":"$undefined","icon":{"name":"eye-off","size":24,"node":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49","key":"sschsj"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242","key":"151rxh"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143","key":"13bj9a"}],["path",{"d":"m2 2 20 20","key":"1ooewy"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+21:["$","$L36",null,{"ref":"$undefined","icon":{"name":"columns-2","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}],["path",{"d":"M12 3v18","key":"108xh3"}]],"aliases":["columns"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+22:["$","$L36",null,{"ref":"$undefined","icon":{"name":"copy","size":24,"node":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2","key":"17jyea"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2","key":"zix9uf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+23:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check-check","size":24,"node":[["path",{"d":"M18 6 7 17l-5-5","key":"116fxf"}],["path",{"d":"m22 10-7.5 7.5L13 16","key":"ke71qq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+24:["$","$L36",null,{"ref":"$undefined","icon":{"name":"wrench","size":24,"node":[["path",{"d":"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z","key":"1ngwbx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+25:["$","$L36",null,{"ref":"$undefined","icon":{"name":"square","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+26:["$","$L36",null,{"ref":"$undefined","icon":{"name":"mic","size":24,"node":[["path",{"d":"M12 19v3","key":"npa21l"}],["path",{"d":"M19 10v2a7 7 0 0 1-14 0v-2","key":"1vc78b"}],["rect",{"x":"9","y":"2","width":"6","height":"13","rx":"3","key":"s6n7sd"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+27:["$","$L36",null,{"ref":"$undefined","icon":{"name":"grip-vertical","size":24,"node":[["circle",{"cx":"9","cy":"12","r":"1","key":"1vctgf"}],["circle",{"cx":"9","cy":"5","r":"1","key":"hp0tcf"}],["circle",{"cx":"9","cy":"19","r":"1","key":"fkjjf6"}],["circle",{"cx":"15","cy":"12","r":"1","key":"1tmaij"}],["circle",{"cx":"15","cy":"5","r":"1","key":"19l28e"}],["circle",{"cx":"15","cy":"19","r":"1","key":"f4zoj3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+28:["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]
+2a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+2d:["$","$1","c",{"children":["$L37",[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true,"nonce":"$undefined"}]],["$","$L38",null,{"children":["$","$33",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]]}]
+3a:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+3b:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+3c:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+3d:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+3e:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+3f:I[77340,["$2","$6","$7","$8","$3a","$3b","$3c","$3d","$3e"],"Viewer"]
+2b:C
+40:T8cb4,"use client"
+
+// Cinder Ridge Footer — a site footer over a range of volcanic ridges printed in
+// ordered dither. Each ridge is generated from ridged noise, recedes into mist,
+// and the range dissolves upward into the paper behind the copyright line.
+//
+// On first view the hairline guides draw down, the columns rise out of a blur,
+// and the range develops back to front as each ridge's dither threshold sweeps
+// from paper to full tone. Afterwards the mist drifts; the pointer parts it,
+// tilts the ridges in parallax and reads the altitude of the crest beneath it.
+// A click sends a gust through the mist.
+//
+// One file, React only. A pixel-scaled 2D canvas, real anchors for every link,
+// a scoped <style> where every rule is .cdf- prefixed, nothing fetched.
+
+import * as React from "react"
+
+export interface CinderPalette {
+  /** Footer background, and the colour the mist dissolves into. */
+  paper: string
+  /** Body text and the logo. */
+  ink: string
+  /** Headings and the copyright line. */
+  muted: string
+  /** Hairlines. */
+  line: string
+  /** The heart in the credit line. */
+  heart: string
+  /** Dither tones from mist to deepest ridge. The first should be the paper. */
+  tones: string[]
+}
+
+export type CinderTheme = "ember" | "coal"
+export type CinderPreset = "auto" | CinderTheme
+
+export interface CinderLink {
+  label: string
+  href?: string
+  /** A small pill after the label. */
+  badge?: string
+}
+
+export interface CinderColumn {
+  title: string
+  links: CinderLink[]
+}
+
+export type CinderSocialIcon = "x" | "instagram" | "linkedin" | "github" | "youtube"
+
+export interface CinderSocial {
+  icon: CinderSocialIcon
+  href?: string
+  /** Accessible name. Defaults to the network's name. */
+  label?: string
+}
+
+export interface CinderRidgeFooterProps {
+  name?: string
+  brandHref?: string
+  /** Replace the built-in ridge mark. */
+  logo?: React.ReactNode
+  tagline?: string
+  columns?: CinderColumn[]
+  socials?: CinderSocial[]
+  /** Bottom-left line. Defaults to "© <year> <name>. All rights reserved." */
+  copyright?: string
+  /** "Made with ♥ by …" on the right. Pass null to hide it. */
+  credit?: { label: string; href?: string } | null
+  /** "auto" is ember, or coal under a .dark ancestor. */
+  preset?: CinderPreset
+  /** Colour overrides, merged over the preset. */
+  palette?: Partial<CinderPalette>
+  /** Which range to generate. Any integer. */
+  seed?: number
+  /** How many ridges recede into the mist, 2–9. Defaults to 6. */
+  ridges?: number
+  /** Size of one dither pixel in CSS px. Defaults to 2. */
+  pixel?: number
+  /** Mist thickness, 0–1. Defaults to 0.8. */
+  mist?: number
+  /** Mist drift speed. 0 holds it still. Defaults to 1. */
+  drift?: number
+  /** Radius in CSS px of the clearing the pointer makes. Defaults to 130. */
+  radius?: number
+  /** Pointer parallax, mist clearing and the click gust. Defaults to true. */
+  interactive?: boolean
+  /** Read out the altitude of the crest under the pointer. Defaults to true. */
+  altimeter?: boolean
+  /** Unit shown after the altitude. Defaults to "masl". */
+  altitudeUnit?: string
+  maxWidth?: string
+  fontFamily?: string
+  monoFamily?: string
+  /** Root min-height. A definite length, never a percentage. */
+  height?: string
+  /** The least height the range itself gets. Defaults to "260px". */
+  sceneMinHeight?: string
+  className?: string
+}
+
+const PRESETS: CinderPresetMap = {
+  ember: {
+    paper: "#fbf4ee",
+    ink: "#2a1710",
+    muted: "#85695a",
+    line: "#f0e0d3",
+    heart: "#d6452f",
+    tones: ["#fbf4ee", "#f6dccb", "#eeb391", "#dd7f55", "#b8502f", "#7c2f1c", "#401810"],
+  },
+  coal: {
+    paper: "#120b08",
+    ink: "#f3e6dc",
+    muted: "#a38b7c",
+    line: "#2a1b14",
+    heart: "#ff7a6b",
+    tones: ["#120b08", "#1f130d", "#3a2013", "#7a4120", "#d0783c", "#e29a5e", "#f2bd85"],
+  },
+}
+
+const DEFAULT_COLUMNS: CinderColumn[] = [
+  { title: "Shop", links: [{ label: "Single origins" }, { label: "Blends" }, { label: "Subscriptions" }] },
+  { title: "Roastery", links: [{ label: "Our story" }, { label: "Visit", badge: "Open" }, { label: "Contact" }] },
+  { title: "Legal", links: [{ label: "Privacy" }, { label: "Terms" }, { label: "Shipping policy" }] },
+]
+
+const DEFAULT_SOCIALS: CinderSocial[] = [
+  { icon: "instagram", href: "https://instagram.com" },
+  { icon: "x", href: "https://x.com" },
+]
+
+const SOCIAL_NAMES: CinderSocialNameMap = {
+  x: "X",
+  instagram: "Instagram",
+  linkedin: "LinkedIn",
+  github: "GitHub",
+  youtube: "YouTube",
+}
+
+const SANS_STACK = '"Inter", "Inter Variable", "Geist", "Helvetica Neue", Arial, system-ui, sans-serif'
+const MONO_STACK = '"JetBrains Mono", "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace'
+
+// ---- pure helpers ---------------------------------------------------------
+
+export function cdfHex(hex: string) {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((hex || "").trim())
+  if (!m) return null
+  const h = m[1].length === 3 ? m[1].split("").map((c) => c + c).join("") : m[1]
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]
+}
+
+/** [r, g, b] → one opaque pixel for a little-endian Uint32 view of ImageData. */
+export function cdfPack(rgb: number[]) {
+  return ((255 << 24) | (rgb[2] << 16) | (rgb[1] << 8) | rgb[0]) >>> 0
+}
+
+/** The classic 8×8 Bayer matrix as thresholds in (0, 1). */
+export const CDF_BAYER = [
+  0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26,
+  12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22,
+  3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25,
+  15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21,
+].map((v) => (v + 0.5) / 64)
+
+/** Palette index for a tone in [0, 1] across `n` colours at Bayer threshold `b`. */
+export function cdfDither(tone: number, n: number, b: number) {
+  const t = tone < 0 ? 0 : tone > 1 ? 1 : tone
+  const v = Math.floor(t * (n - 1) + b)
+  return v > n - 1 ? n - 1 : v
+}
+
+/** Integer lattice hash → [0, 1). */
+export function cdfHash(x: number, y: number, seed: number) {
+  let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(seed | 0, 1442695041)
+  h = Math.imul(h ^ (h >>> 13), 1274126177)
+  h ^= h >>> 16
+  return (h >>> 0) / 4294967296
+}
+
+/** Smooth value noise in [0, 1). */
+export function cdfNoise(x: number, y: number, seed: number) {
+  const xi = Math.floor(x)
+  const yi = Math.floor(y)
+  const xf = x - xi
+  const yf = y - yi
+  const u = xf * xf * (3 - 2 * xf)
+  const v = yf * yf * (3 - 2 * yf)
+  const a = cdfHash(xi, yi, seed)
+  const b = cdfHash(xi + 1, yi, seed)
+  const c = cdfHash(xi, yi + 1, seed)
+  const d = cdfHash(xi + 1, yi + 1, seed)
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v
+}
+
+/** Fractal value noise, normalised back into [0, 1). */
+export function cdfFbm(x: number, y: number, seed: number, octaves: number) {
+  let sum = 0
+  let amp = 0.5
+  let norm = 0
+  for (let o = 0; o < octaves; o++) {
+    sum += cdfNoise(x, y, seed + o * 31) * amp
+    norm += amp
+    x *= 2.03
+    y *= 2.03
+    amp *= 0.5
+  }
+  return norm > 0 ? sum / norm : 0
+}
+
+export function cdfSmooth(e0: number, e1: number, x: number) {
+  const t = e1 === e0 ? (x < e0 ? 0 : 1) : Math.min(1, Math.max(0, (x - e0) / (e1 - e0)))
+  return t * t * (3 - 2 * t)
+}
+
+/** Ease-out cubic over a progress that may run outside [0, 1]. */
+export function cdfEase(t: number) {
+  const c = t < 0 ? 0 : t > 1 ? 1 : t
+  return 1 - Math.pow(1 - c, 3)
+}
+
+/**
+ * Crest row of ridge `i` of `layers` (0 is the farthest) for every column of a
+ * `cols` × `rows` grid, plus `margin` columns either side for parallax.
+ */
+export function cdfRidgeline(cols: number, rows: number, i: number, layers: number, seed: number, margin: number) {
+  const k = layers > 1 ? i / (layers - 1) : 1
+  const n = cols + margin * 2
+  const out = new Float32Array(n)
+  const base = rows * (0.38 + 0.66 * Math.pow(k, 1.4))
+  const amp = rows * (0.2 + 0.24 * k)
+  const freq = 6 - 3.8 * k
+  const flankL = rows * 0.5 * k * k * k * (0.55 + 0.6 * cdfHash(i, 11, seed))
+  const flankR = rows * 0.5 * k * k * k * (0.55 + 0.6 * cdfHash(i, 13, seed))
+  const ceil = rows * 0.17
+  const tilt = (cdfHash(i, 7, seed) - 0.5) * rows * 0.34 * (0.4 + k)
+  const s = (seed | 0) * 13 + i * 101
+  for (let x = 0; x < n; x++) {
+    const u = (x - margin) / cols
+    const r1 = 1 - Math.abs(cdfNoise(u * freq + i * 3.7, 0.5, s) * 2 - 1)
+    const r2 = 1 - Math.abs(cdfNoise(u * freq * 2.3, 3.5, s + 1) * 2 - 1)
+    const f = cdfFbm(u * freq * 4.1, 9.5, s + 2, 3)
+    const h = r1 * r1 * 0.62 + r2 * 0.24 + f * 0.14
+    const e = Math.min(1.2, Math.abs(u * 2 - 1))
+    const y = base - h * amp + tilt * (u - 0.5) * 2 - (u < 0.5 ? flankL : flankR) * e * e * Math.sqrt(e)
+    out[x] = y < ceil ? ceil - (ceil - y) * 0.25 : y
+  }
+  return out
+}
+
+/** Altitude in metres shown for a crest at `crest` rows down a `rows`-tall range. */
+export function cdfElevation(crest: number, rows: number, layer: number, layers: number) {
+  const up = rows > 0 ? 1 - Math.min(1, Math.max(0, crest / rows)) : 0
+  return Math.round(420 + up * 2600 + (layers - 1 - layer) * 140)
+}
+
+const CDF_CSS = `
+.cdf-root {
+  position: relative; display: grid; width: 100%; overflow: hidden; isolation: isolate;
+  background: var(--cdf-paper); color: var(--cdf-ink); font-family: var(--cdf-sans);
+  -webkit-font-smoothing: antialiased; --cdf-pad: clamp(20px, 3.2vw, 30px);
+}
+.cdf-frame {
+  position: relative; display: grid; grid-template-rows: auto auto minmax(var(--cdf-scene-min), 1fr);
+  width: 100%; max-width: var(--cdf-max); margin: 0 auto;
+}
+.cdf-frame::before, .cdf-frame::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1px; z-index: 3; pointer-events: none;
+  background: var(--cdf-line); transform: scaleY(0); transform-origin: 50% 0;
+  transition: transform 1.4s cubic-bezier(.2,.7,.1,1);
+}
+.cdf-frame::before { left: 0; }
+.cdf-frame::after { right: 0; transition-delay: .08s; }
+.cdf-in .cdf-frame::before, .cdf-in .cdf-frame::after { transform: scaleY(1); }
+
+.cdf-r {
+  opacity: 0; transform: translateY(12px); filter: blur(5px);
+  transition: opacity .9s cubic-bezier(.2,.7,.1,1), transform 1s cubic-bezier(.2,.7,.1,1), filter .9s ease;
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.cdf-in .cdf-r { opacity: 1; transform: none; filter: none; }
+
+.cdf-top {
+  position: relative; z-index: 2; display: grid;
+  grid-template-columns: minmax(0, 1.9fr) repeat(var(--cdf-n), minmax(0, 1fr));
+  gap: 28px; padding: clamp(44px, 6.4vw, 80px) var(--cdf-pad) clamp(30px, 4vw, 52px);
+}
+.cdf-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.cdf-logo {
+  display: inline-flex; align-items: center; gap: 10px; color: var(--cdf-ink); text-decoration: none;
+  font-size: 23px; font-weight: 500; letter-spacing: -.035em; line-height: 1;
+}
+.cdf-mark { width: 30px; height: 21px; display: block; overflow: visible; }
+.cdf-mark rect { fill: var(--cdf-paper); transition: transform .7s cubic-bezier(.2,.7,.1,1); }
+.cdf-logo:hover .cdf-mist-a { transform: translateX(4px); }
+.cdf-logo:hover .cdf-mist-b { transform: translateX(-5px); }
+.cdf-tag { margin: 0; max-width: 30ch; font-size: 13.5px; line-height: 1.55; color: var(--cdf-muted); text-wrap: pretty; }
+.cdf-social { display: flex; gap: 6px; margin: 2px 0 0 -7px; padding: 0; list-style: none; }
+.cdf-social a {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--cdf-muted);
+  transition: color .3s ease, background-color .3s ease, transform .45s cubic-bezier(.2,.7,.1,1);
+}
+.cdf-social a:hover { color: var(--cdf-ink); background: color-mix(in srgb, var(--cdf-deep) 8%, transparent); transform: translateY(-2px); }
+.cdf-social svg { width: 15px; height: 15px; display: block; }
+
+.cdf-col h3 {
+  margin: 4px 0 18px; font: 500 10.5px/1 var(--cdf-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cdf-muted);
+}
+.cdf-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.cdf-link {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  color: var(--cdf-ink); text-decoration: none; font-size: 14px; line-height: 1.35; letter-spacing: -.005em;
+  transition: color .3s ease, transform .5s cubic-bezier(.2,.7,.1,1);
+}
+.cdf-link::before {
+  content: ""; position: absolute; left: -12px; top: 50%; width: 7px; height: 1px; background: var(--cdf-accent);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.2,.7,.1,1);
+}
+.cdf-link:hover { color: var(--cdf-accent); transform: translateX(7px); }
+.cdf-link:hover::before { transform: scaleX(1); }
+.cdf-badge {
+  font: 500 9px/1 var(--cdf-mono); letter-spacing: .1em; text-transform: uppercase; padding: 4px 6px 3px; border-radius: 99px;
+  color: var(--cdf-accent); background: color-mix(in srgb, var(--cdf-accent) 11%, transparent);
+}
+.cdf-link:focus-visible, .cdf-logo:focus-visible, .cdf-social a:focus-visible, .cdf-credit:focus-visible {
+  outline: 1px solid var(--cdf-accent); outline-offset: 4px; border-radius: 3px;
+}
+
+.cdf-bar {
+  position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 0 var(--cdf-pad); font-size: 12px; color: var(--cdf-muted);
+}
+.cdf-bar p { margin: 0; }
+.cdf-credit {
+  color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cdf-muted) 55%, transparent);
+  text-underline-offset: 3px; transition: color .3s ease, text-decoration-color .3s ease;
+}
+.cdf-credit:hover { color: var(--cdf-ink); text-decoration-color: currentColor; }
+.cdf-heart { display: inline-block; width: 11px; height: 11px; margin: 0 3px; vertical-align: -1px; color: var(--cdf-heart); }
+.cdf-credit:hover .cdf-heart { animation: cdf-beat 1s ease-in-out infinite; }
+@keyframes cdf-beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 32% { transform: scale(.95); } 45% { transform: scale(1.15); } }
+
+.cdf-scene { position: relative; z-index: 1; margin-top: -64px; overflow: hidden; }
+.cdf-scene canvas {
+  position: absolute; left: 0; bottom: 0; display: block; max-width: none;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.cdf-alt {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0;
+  transition: opacity .35s ease; font: 500 10px/1 var(--cdf-mono); letter-spacing: .08em; color: var(--cdf-ink);
+}
+.cdf-alt i {
+  position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--cdf-paper); box-shadow: 0 0 0 1.5px var(--cdf-ink);
+}
+.cdf-alt b { position: absolute; left: -.5px; bottom: 6px; width: 1px; height: 26px; background: var(--cdf-ink); opacity: .55; }
+.cdf-alt span {
+  position: absolute; left: 0; bottom: 34px; transform: translateX(-50%); white-space: nowrap; padding: 5px 7px 4px;
+  border-radius: 5px; background: color-mix(in srgb, var(--cdf-paper) 88%, transparent); box-shadow: 0 0 0 1px var(--cdf-line);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.cdf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .cdf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 36px; }
+  .cdf-brand { grid-column: 1 / -1; }
+  .cdf-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .cdf-scene { margin-top: -40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cdf-r, .cdf-frame::before, .cdf-frame::after, .cdf-link, .cdf-link::before, .cdf-social a, .cdf-mark rect { transition: none; }
+  .cdf-r { filter: none; }
+  .cdf-credit:hover .cdf-heart { animation: none; }
+}
+`
+
+export default function CinderRidgeFooter({
+  name = "Calder Coffee",
+  brandHref = "#",
+  logo,
+  tagline,
+  columns = DEFAULT_COLUMNS,
+  socials = DEFAULT_SOCIALS,
+  copyright,
+  credit = null,
+  preset = "auto",
+  palette,
+  seed = 41,
+  ridges = 6,
+  pixel = 2,
+  mist = 0.8,
+  drift = 1,
+  radius = 130,
+  interactive = true,
+  altimeter = true,
+  altitudeUnit = "masl",
+  maxWidth = "1120px",
+  fontFamily = SANS_STACK,
+  monoFamily = MONO_STACK,
+  height = "680px",
+  sceneMinHeight = "260px",
+  className = "",
+}: CinderRidgeFooterProps) {
+  const rootRef = React.useRef(null as HTMLElement | null)
+  const sceneRef = React.useRef(null as HTMLDivElement | null)
+  const canvasRef = React.useRef(null as HTMLCanvasElement | null)
+  const altRef = React.useRef(null as HTMLDivElement | null)
+  const altTextRef = React.useRef(null as HTMLSpanElement | null)
+  // When the reveal began (performance.now()), shared by the CSS and the canvas
+  // so a re-layout never replays it. null until the footer is first seen.
+  const revealAt = React.useRef(null as number | null)
+  const [inView, setInView] = React.useState(false)
+  const [dark, setDark] = React.useState(false)
+
+  const base = preset === "auto" ? (dark ? PRESETS.coal : PRESETS.ember) : PRESETS[preset] || PRESETS.ember
+  const colors = { ...base, ...(palette || {}) }
+  const tones = colors.tones && colors.tones.length >= 2 ? colors.tones : base.tones
+  const deep = tones[Math.max(1, tones.length - 2)]
+  const layers = Math.max(2, Math.min(9, Math.round(ridges)))
+
+  const opts = React.useRef({ mist, drift, radius, interactive, altimeter, altitudeUnit })
+  opts.current = { mist, drift, radius, interactive, altimeter, altitudeUnit }
+  const key = [seed, layers, pixel, tones.join(",")].join("|")
+
+  // "auto" follows a .dark class on the page, the way shadcn themes.
+  React.useEffect(() => {
+    if (preset !== "auto") return
+    const read = () => {
+      const root = rootRef.current
+      setDark(document.documentElement.classList.contains("dark") || !!(root && root.closest(".dark")))
+    }
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    return () => mo.disconnect()
+  }, [preset])
+
+  // The reveal starts once, the first time a fifth of the footer is on screen.
+  React.useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
+        if (revealAt.current === null) revealAt.current = reduced ? -Infinity : performance.now()
+        setInView(true)
+        io.disconnect()
+      },
+      { threshold: 0.2 },
+    )
+    io.observe(root)
+    return () => io.disconnect()
+  }, [])
+
+  React.useEffect(() => {
+    const root = rootRef.current
+    const scene = sceneRef.current
+    const canvas = canvasRef.current
+    if (!root || !scene || !canvas) return
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const pal = new Uint32Array(tones.map((t) => cdfPack(cdfHex(t) || [128, 128, 128])))
+    const nTones = pal.length
+
+    let p = 2
+    let cols = 1
+    let rows = 1
+    let margin = 2
+    let img = null as ImageData | null
+    let buf = new Uint32Array(0)
+    let tops = [] as Float32Array[]
+    // Per layer, how deep the mist reaches under the crest, along its length.
+    let pools = [] as Float32Array[]
+    // Per frame, per layer per column: crest row, slope and mist depth.
+    let colTop = new Float32Array(0)
+    let colSlope = new Float32Array(0)
+    let colPool = new Float32Array(0)
+    let fog = new Float32Array(0)
+    let fw = 1
+    let fh = 1
+    let ceil = 0
+    let fadeTo = 1
+
+    let raf = 0
+    let visible = true
+    let awake = true
+    let lastDraw = 0
+    let lastTick = performance.now()
+    // Pointer, in grid cells: target and eased.
+    let tx = 0
+    let ty = 0
+    let ex = 0
+    let ey = 0
+    let inside = false
+    let clear = 0
+    // Parallax in -1..1, target and eased.
+    let pt = 0
+    let pe = 0
+    let windV = 0
+    let windX = 0
+    let altShown = false
+    let altLabel = ""
+
+    const layout = () => {
+      const rect = scene.getBoundingClientRect()
+      p = Math.max(1, Math.round(pixel))
+      cols = Math.max(8, Math.ceil(rect.width / p))
+      rows = Math.max(8, Math.ceil(rect.height / p))
+      canvas.width = cols
+      canvas.height = rows
+      canvas.style.width = cols * p + "px"
+      canvas.style.height = rows * p + "px"
+      img = ctx.createImageData(cols, rows)
+      buf = new Uint32Array(img.data.buffer)
+      margin = Math.ceil(cols * 0.045) + 3
+      ceil = Math.max(rows * 0.17, 92 / p)
+      fadeTo = Math.max(rows * 0.3, 128 / p)
+      tops = []
+      pools = []
+      for (let i = 0; i < layers; i++) {
+        const t = cdfRidgeline(cols, rows, i, layers, seed, margin)
+        // Keep every crest clear of the copyright line, which overlaps the top of the range.
+        for (let x = 0; x < t.length; x++) if (t[x] < ceil) t[x] = ceil - (ceil - t[x]) * 0.2
+        const pool = new Float32Array(t.length)
+        for (let x = 0; x < t.length; x++) pool[x] = 0.45 + 1.1 * cdfFbm(((x - margin) / cols) * 4, i * 5.3, seed + 9, 2)
+        tops.push(t)
+        pools.push(pool)
+      }
+      colTop = new Float32Array(layers * cols)
+      colSlope = new Float32Array(layers * cols)
+      colPool = new Float32Array(layers * cols)
+      fw = (cols >> 1) + 2
+      fh = (rows >> 1) + 2
+      fog = new Float32Array(fw * fh)
+      awake = true
+    }
+
+    const draw = (now: number) => {
+      if (!img) return
+      const o = opts.current
+      const dt = Math.min(64, now - lastTick)
+      lastTick = now
+      const live = o.interactive && !reduced
+      const age = revealAt.current === null ? -1 : now - revealAt.current
+
+      // Ease the pointer, the clearing and the parallax toward their targets.
+      const ease = 1 - Math.pow(0.82, dt / 16.7)
+      const slow = 1 - Math.pow(0.93, dt / 16.7)
+      ex += (tx - ex) * ease
+      ey += (ty - ey) * ease
+      clear += ((inside && o.interactive ? 1 : 0) - clear) * slow
+      pe += ((live ? pt : 0) - pe) * slow
+      windV *= Math.pow(0.965, dt / 16.7)
+      windX += (windV * dt) / 1000
+      const fogT = (reduced ? 0 : (now / 1000) * 0.045 * Math.max(0, o.drift)) + windX
+
+      // The mist: a wide, slow fractal field at half resolution.
+      const sx = 9 / cols
+      const sy = 4.4 / rows
+      for (let gy = 0; gy < fh; gy++) {
+        const ny = gy * sy
+        for (let gx = 0; gx < fw; gx++) {
+          const nx = gx * sx + fogT
+          const warp = cdfNoise(nx * 0.45 - fogT * 0.6, ny * 0.8, 77) * 0.6
+          const v = cdfFbm(nx + warp, ny + warp * 0.4, 31, 3)
+          fog[gy * fw + gx] = cdfSmooth(0.3, 0.74, v)
+        }
+      }
+
+      // Each ridge's reveal, back to front, and where its crest sits this frame.
+      const rev = new Float32Array(layers)
+      const k = new Float32Array(layers)
+      const toneBase = new Float32Array(layers)
+      const fogDepth = new Float32Array(layers)
+      for (let i = 0; i < layers; i++) {
+        k[i] = i / (layers - 1)
+        rev[i] = age < 0 ? 0 : cdfEase((age - 380 - i * 170) / 1300)
+        toneBase[i] = 0.16 + 0.76 * Math.pow(k[i], 1.6)
+        fogDepth[i] = rows * (0.08 + 0.42 * k[i])
+        const rise = (1 - rev[i]) * rows * 0.09
+        const shift = Math.round(pe * (0.25 + k[i]) * 0.75 * (margin - 3))
+        const t = tops[i]
+        const last = t.length - 1
+        for (let x = 0; x < cols; x++) {
+          const at = x + margin + shift
+          colTop[i * cols + x] = t[at] + rise
+          colSlope[i * cols + x] = t[Math.min(last, at + 2)] - t[Math.max(0, at - 2)]
+          colPool[i * cols + x] = fogDepth[i] * pools[i][at]
+        }
+      }
+      const lift = age < 0 ? 1 : 1 - cdfEase((age - 900) / 1800)
+      const mistK = Math.max(0, Math.min(1, o.mist))
+      const r = Math.max(1, o.radius / p)
+      const r2 = r * r
+
+      for (let y = 0; y < rows; y++) {
+        const fade = cdfSmooth(0, fadeTo, y)
+        const frow = (y >> 1) * fw
+        const by = (y & 7) * 8
+        const dyc = (y - ey) * 1.5
+        for (let x = 0; x < cols; x++) {
+          let L = -1
+          for (let i = layers - 1; i >= 0; i--) {
+            if (y >= colTop[i * cols + x]) {
+              L = i
+              break
+            }
+          }
+          let tone = 0
+          let mk = 0.3
+          if (L >= 0) {
+            const kk = k[L]
+            const d = y - colTop[L * cols + x]
+            const depth = colPool[L * cols + x]
+            const crest = 1 - cdfSmooth(0, depth, d) * (0.88 - 0.45 * kk)
+            tone = toneBase[L] * crest
+            const sl = colSlope[L * cols + x] * 0.06
+            tone += (sl < -0.2 ? -0.2 : sl > 0.2 ? 0.2 : sl) * (1 - cdfSmooth(0, depth * 0.5, d))
+            tone += (cdfHash(x + Math.round(colTop[L * cols + x] * 7), d | 0, L) - 0.5) * 0.07 * kk
+            tone *= rev[L]
+            mk = 0.95 - 0.5 * kk
+          } else {
+            tone = 0.05 * cdfSmooth(rows * 0.15, rows * 0.6, y)
+          }
+
+          let m = fog[frow + (x >> 1)] * mistK * mk
+          if (clear > 0.01) {
+            const dx = x - ex
+            const q = (dx * dx + dyc * dyc) / r2
+            if (q < 4) {
+              const c = clear * Math.exp(-q)
+              m *= 1 - c * 0.92
+              if (L >= 0) tone += c * 0.16 * rev[L]
+            }
+          }
+          // Just under full tone, so even the deepest slope keeps its texture.
+          if (tone > 0.93) tone = 0.93
+          m += lift * 0.55
+          if (m > 1) m = 1
+          tone = (tone * (1 - m) + 0.09 * m * (1 - lift)) * fade
+
+          buf[y * cols + x] = pal[cdfDither(tone, nTones, CDF_BAYER[by + (x & 7)])]
+        }
+      }
+      ctx.putImageData(img, 0, 0)
+
+      // The altimeter rides the crest of the ridge under the pointer.
+      const alt = altRef.current
+      const label = altTextRef.current
+      let show = false
+      if (alt && label && o.altimeter && inside && age > 1600) {
+        const x = Math.max(0, Math.min(cols - 1, Math.round(ex)))
+        for (let i = layers - 1; i >= 0; i--) {
+          const crest = colTop[i * cols + x]
+          if (ey >= crest - 6) {
+            show = true
+            alt.style.transform = "translate(" + (x * p).toFixed(1) + "px," + (crest * p).toFixed(1) + "px)"
+            const text = cdfElevation(crest, rows, i, layers).toLocaleString("en-US") + " " + o.altitudeUnit
+            if (text !== altLabel) {
+              altLabel = text
+              label.textContent = text
+            }
+            break
+          }
+        }
+      }
+      if (alt && show !== altShown) {
+        altShown = show
+        alt.style.opacity = show ? "1" : "0"
+      }
+
+      const settling =
+        Math.abs(tx - ex) + Math.abs(ty - ey) > 0.05 ||
+        Math.abs((inside && o.interactive ? 1 : 0) - clear) > 0.005 ||
+        Math.abs((live ? pt : 0) - pe) > 0.001 ||
+        Math.abs(windV) > 0.002
+      awake = (age >= 0 && age < 3400) || age < 0 || settling || (!reduced && o.drift > 0)
+    }
+
+    const busy = () => {
+      const age = revealAt.current === null ? -1 : performance.now() - revealAt.current
+      return (age >= 0 && age < 3400) || inside || Math.abs(windV) > 0.002 || Math.abs(pt - pe) > 0.001
+    }
+
+    const loop = (now: number) => {
+      raf = 0
+      if (!visible) return
+      // Nothing to show until the reveal starts; just wait for it.
+      if (revealAt.current === null) {
+        raf = requestAnimationFrame(loop)
+        return
+      }
+      // Full rate while revealing or under the pointer; idle drift is slow
+      // enough that every other frame reads the same.
+      if (busy() || now - lastDraw > 32) {
+        draw(now)
+        lastDraw = now
+      }
+      if (awake) raf = requestAnimationFrame(loop)
+    }
+    const wake = () => {
+      awake = true
+      if (!raf && visible) raf = requestAnimationFrame(loop)
+    }
+
+    const onMove = (e: PointerEvent) => {
+      const o = opts.current
+      if (!o.interactive && !o.altimeter) return
+      const b = root.getBoundingClientRect()
+      pt = b.width > 0 ? ((e.clientX - b.left) / b.width) * 2 - 1 : 0
+      const s = scene.getBoundingClientRect()
+      const lx = (e.clientX - s.left) / p
+      const ly = (e.clientY - s.top) / p
+      const was = inside
+      inside = lx >= 0 && ly >= 0 && lx < cols && ly < rows
+      tx = lx
+      ty = ly
+      if (inside && !was) {
+        ex = tx
+        ey = ty
+      }
+      wake()
+    }
+    const onLeave = () => {
+      pt = 0
+      inside = false
+      wake()
+    }
+    const onDown = (e: PointerEvent) => {
+      if (!opts.current.interactive || reduced || !inside) return
+      if ((e.target as HTMLElement).closest("a,button")) return
+      // A gust blows the mist away from whichever side was clicked.
+      windV += tx < cols / 2 ? 1.4 : -1.4
+      wake()
+    }
+
+    layout()
+    draw(performance.now())
+    wake()
+
+    root.addEventListener("pointermove", onMove)
+    root.addEventListener("pointerleave", onLeave)
+    root.addEventListener("pointerdown", onDown)
+    const ro = new ResizeObserver(() => {
+      layout()
+      draw(performance.now())
+      wake()
+    })
+    ro.observe(scene)
+    const io = new IntersectionObserver((entries) => {
+      visible = entries[0] ? entries[0].isIntersecting : true
+      if (visible) {
+        lastTick = performance.now()
+        wake()
+      }
+    })
+    io.observe(root)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      io.disconnect()
+      root.removeEventListener("pointermove", onMove)
+      root.removeEventListener("pointerleave", onLeave)
+      root.removeEventListener("pointerdown", onDown)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key])
+
+  const line = copyright ?? "© " + new Date().getFullYear() + " " + name + ". All rights reserved."
+  const d = (ms: number) => ({ "--d": ms }) as React.CSSProperties
+
+  return (
+    <footer
+      ref={rootRef}
+      className={"cdf-root" + (inView ? " cdf-in" : "") + (className ? " " + className : "")}
+      style={
+        {
+          minHeight: height,
+          "--cdf-scene-min": sceneMinHeight,
+          "--cdf-paper": colors.paper,
+          "--cdf-ink": colors.ink,
+          "--cdf-muted": colors.muted,
+          "--cdf-line": colors.line,
+          "--cdf-heart": colors.heart,
+          "--cdf-deep": deep,
+          "--cdf-accent": tones[Math.max(1, tones.length - 3)],
+          "--cdf-n": columns.length,
+          "--cdf-max": maxWidth,
+          "--cdf-sans": fontFamily,
+          "--cdf-mono": monoFamily,
+        } as React.CSSProperties
+      }
+    >
+      <style>{CDF_CSS}</style>
+      <div className="cdf-frame">
+        <div className="cdf-top">
+          <div className="cdf-brand">
+            <a className="cdf-logo cdf-r" style={d(140)} href={brandHref}>
+              {logo ?? <PeakMark />}
+              <span>{name}</span>
+            </a>
+            {tagline !== "" ? (
+              <p className="cdf-tag cdf-r" style={d(230)}>
+                {tagline ?? "Small-lot coffee from high ground, roasted to order."}
+              </p>
+            ) : null}
+            {socials.length ? (
+              <ul className="cdf-social">
+                {socials.map((s, i) => (
+                  <li key={s.icon + i} className="cdf-r" style={d(320 + i * 60)}>
+                    <a href={s.href || "#"} aria-label={s.label || SOCIAL_NAMES[s.icon]}>
+                      <SocialIcon icon={s.icon} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+          {columns.map((col, ci) => (
+            <nav className="cdf-col" key={col.title} aria-label={col.title}>
+              <h3 className="cdf-r" style={d(260 + ci * 110)}>
+                {col.title}
+              </h3>
+              <ul>
+                {col.links.map((l, li) => (
+                  <li key={l.label} className="cdf-r" style={d(330 + ci * 110 + li * 55)}>
+                    <a className="cdf-link" href={l.href || "#"}>
+                      {l.label}
+                      {l.badge ? <span className="cdf-badge">{l.badge}</span> : null}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="cdf-bar cdf-r" style={d(1250)}>
+          <p>{line}</p>
+          {credit ? (
+            <a className="cdf-credit" href={credit.href || "#"}>
+              Made with
+              <svg className="cdf-heart" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"
+                />
+              </svg>
+              <span className="cdf-sr">love</span>
+              by {credit.label}
+            </a>
+          ) : null}
+        </div>
+        <div ref={sceneRef} className="cdf-scene">
+          <canvas ref={canvasRef} aria-hidden="true" />
+          <div ref={altRef} className="cdf-alt" aria-hidden="true">
+            <b />
+            <i />
+            <span ref={altTextRef} />
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+/** A cone with a ribbon of mist through it. The bands slide apart on hover. */
+function PeakMark() {
+  return (
+    <svg className="cdf-mark" viewBox="0 0 30 21" aria-hidden="true">
+      <path fill="currentColor" d="M0 21 L9 9 L12 11.5 L17 1.5 L21 9 L24 7 L30 21 Z" />
+      <rect className="cdf-mist-a" x="-2" y="12.6" width="19" height="1.7" />
+      <rect className="cdf-mist-b" x="13" y="16.4" width="19" height="1.7" />
+    </svg>
+  )
+}
+
+function SocialIcon({ icon }: { icon: CinderSocialIcon }) {
+  if (icon === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4.2" />
+        <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+  if (icon === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="3" y="9" width="3.6" height="12" />
+        <circle cx="4.8" cy="4.8" r="2.1" />
+        <path d="M10 9h3.4v1.7c.6-1 1.9-2 3.9-2 3.3 0 4.3 2.1 4.3 5.3V21h-3.6v-6.2c0-1.5-.3-2.9-2.1-2.9s-2.3 1.3-2.3 2.8V21H10z" />
+      </svg>
+    )
+  }
+  if (icon === "github") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.1 10.1 0 0 0 22 12.23C22 6.58 17.52 2 12 2z" />
+      </svg>
+    )
+  }
+  if (icon === "youtube") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.9C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.4a2.6 2.6 0 0 0-1.8 1.9C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.9c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.9c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15.1V8.9l5.2 3.1L10 15.1z" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2z" />
+    </svg>
+  )
+}
+
+// Declared after the JSX: the 21st CLI tokenizer hangs on mapped types before it.
+type CinderPresetMap = { [K in CinderTheme]: CinderPalette }
+type CinderSocialNameMap = { [K in CinderSocialIcon]: string }
+41:T479,"use client"
+
+import CinderRidgeFooter from "./component"
+
+export default function Demo() {
+  return (
+    <div className="w-full">
+      <CinderRidgeFooter
+        seed={41}
+        ridges={7}
+        name="Calder Coffee"
+        tagline="Small-lot beans from volcanic highlands, roasted to order in Bristol and posted the same week."
+        columns={[
+          { title: "Shop", links: [{ label: "Single origins" }, { label: "Blends" }, { label: "Subscriptions", badge: "Save 15%" }, { label: "Gift cards" }] },
+          { title: "Origins", links: [{ label: "Guatemala" }, { label: "Ethiopia" }, { label: "Java", badge: "New" }] },
+          { title: "Help", links: [{ label: "Brew guides" }, { label: "Shipping" }, { label: "Wholesale" }, { label: "Contact" }] },
+        ]}
+        socials={[
+          { icon: "instagram", href: "https://instagram.com" },
+          { icon: "youtube", href: "https://youtube.com" },
+          { icon: "x", href: "https://x.com" },
+        ]}
+        copyright="© 2026 Calder Coffee Roasters Ltd. Roasted in small batches."
+        credit={{ label: "Hearth Studio", href: "#" }}
+      />
+    </div>
+  )
+}
+37:["$","$L3f",null,{"slug":"cinder-ridge-footer","name":"Cinder Ridge Footer","theme":"dark","component":"$40","demo":"$41","assets":[]}]
+30:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+42:I[27201,["$2"],"IconMark"]
+34:[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L42","3",{}]]
+39:null

@@ -1,0 +1,604 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T5b6b,"use client";
+
+import * as React from "react";
+import { useAnimationFrame, useInView, useReducedMotion } from "motion/react";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface MarbleStation {
+  label: string;
+  detail: string;
+  /** Name of this station's object in the `src` model. */
+  model: string;
+  /** Marbles take this colour after rolling past. */
+  color: string;
+}
+
+export interface MarbleWorksHeroProps extends React.ComponentProps<"section"> {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  primaryCta?: { label: string; href: string };
+  /** Up to six, in visiting order. Keep the array stable: a new one rebuilds the scene. */
+  stations: MarbleStation[];
+  /** GLB with one object per `station.model` and an optional "gear". */
+  src: string;
+  /** Seconds for a marble to go once round the machine. */
+  lap?: number;
+}
+
+// Where each station stands. The track snakes under them: right, then left, then right.
+const SPOTS: [number, number][] = [[-4, 6.8], [4, 6.8], [4, 0], [-4, 0], [-4, -6.8], [4, -6.8]];
+// Track and gear heights are stretched by this to clear the stations.
+const TALL = 1.14;
+const SIZE = 1.7;
+// Marble path. The last points are the lift and the return run, set back behind the machines.
+const TRACK: [number, number, number][] = [
+  [-7.6, 3.3, 1.3], [-4.2, 3.08, 1.3], [0, 2.98, 1.3], [4.2, 2.88, 1.3], [7.4, 2.5, 1.3], [8.4, 0, 1.3],
+  [7.2, -2.6, 1.3], [4.2, -2.9, 1.3], [0, -3, 1.3], [-4.2, -3.08, 1.3], [-7.4, -3.5, 1.3], [-8.4, -6, 1.3],
+  [-7.2, -8.6, 1.3], [-4.2, -8.9, 1.3], [0, -8.98, 1.3], [4.2, -9.08, 1.3], [8, -9.3, 1.1],
+  [9.8, -7.5, -1.2], [10, 0, -1.8], [9.8, 7, -1.8], [7.5, 9.6, -1.8], [0, 10, -1.8], [-7.5, 9.4, -1.8],
+  [-9.6, 7, -1], [-9.4, 4.8, 0.8],
+];
+const GEARS: [number, number, number, number, number][] = [
+  // x, y, z, scale, turn direction
+  [9.9, -7.4, -2.6, 0.9, 1], [9.9, 7.2, -2.6, 0.9, 1], [-9.9, 7, -2.6, 0.9, 1], [-7.6, 3.3, 2.15, 0.36, 2.5],
+];
+const MARBLES = 34;
+// Which way the marbles travel past each spot.
+const EXITS = [1, 1, -1, -1, 1, 1];
+const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
+
+/** A texture painted on a 2D canvas, so the cabinet needs no image files. */
+function paint(width: number, height: number, draw: (g: CanvasRenderingContext2D) => void) {
+  const sheet = document.createElement("canvas");
+  sheet.width = width;
+  sheet.height = height;
+  const g = sheet.getContext("2d");
+  if (g) draw(g);
+  const texture = new THREE.CanvasTexture(sheet);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+const walnutGrain = (g: CanvasRenderingContext2D) => {
+  g.fillStyle = "#4d2c18";
+  g.fillRect(0, 0, 1024, 128);
+  for (let i = 0; i < 90; i++) {
+    const y = (i * 37) % 128;
+    g.strokeStyle = i % 3 ? "rgba(20,8,2,0.38)" : "rgba(196,132,78,0.22)";
+    g.lineWidth = 1 + (i % 4) * 0.7;
+    g.beginPath();
+    for (let x = 0; x <= 1024; x += 32) g.lineTo(x, y + Math.sin(x / (70 + (i % 5) * 23) + i) * 4);
+    g.stroke();
+  }
+};
+
+/** Woven lining, lit from a lamp at the top. */
+const lining = (g: CanvasRenderingContext2D) => {
+  const light = g.createRadialGradient(256, 40, 20, 256, 120, 420);
+  light.addColorStop(0, "#f0dfb6");
+  light.addColorStop(0.45, "#c2a677");
+  light.addColorStop(1, "#5d472c");
+  g.fillStyle = light;
+  g.fillRect(0, 0, 512, 448);
+  g.fillStyle = "rgba(60,40,18,0.09)";
+  for (let y = 0; y < 448; y += 4) g.fillRect(0, y, 512, 1);
+  for (let x = 0; x < 512; x += 4) g.fillRect(x, 0, 1, 448);
+};
+
+const nameplate = (text: string) => (g: CanvasRenderingContext2D) => {
+  const metal = g.createLinearGradient(0, 0, 0, 96);
+  metal.addColorStop(0, "#f1d796");
+  metal.addColorStop(0.5, "#c59c4e");
+  metal.addColorStop(1, "#9a7434");
+  g.fillStyle = metal;
+  g.fillRect(0, 0, 512, 96);
+  g.strokeStyle = "#5c431a";
+  g.lineWidth = 3;
+  g.strokeRect(11, 11, 490, 74);
+  g.font = "600 48px Georgia, 'Times New Roman', serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = "rgba(255,240,200,0.7)";
+  g.fillText(text, 256, 52, 450);
+  g.fillStyle = "#33240c";
+  g.fillText(text, 256, 50, 450);
+};
+
+type Draw = (seconds: number, delta: number, picked: number | null, still: boolean) => void;
+
+export function MarbleWorksHero({
+  eyebrow,
+  title,
+  description,
+  primaryCta,
+  stations,
+  src,
+  lap = 40,
+  className,
+  ...props
+}: MarbleWorksHeroProps) {
+  const reduce = useReducedMotion();
+  const canvas = React.useRef<HTMLCanvasElement>(null);
+  const inView = useInView(canvas);
+  const draw = React.useRef<Draw | null>(null);
+  const pick = React.useRef<((x: number, y: number) => number | null) | null>(null);
+  const pointer = React.useRef({ x: 0, y: 0 });
+  const [picked, setPicked] = React.useState<number | null>(null);
+  const [failed, setFailed] = React.useState(false);
+  const shown = picked === null ? null : stations[picked];
+
+  React.useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: el, alpha: true, antialias: true });
+    } catch {
+      setFailed(true);
+      return;
+    }
+    let dead = false;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const env = pmrem.fromScene(room, 0.04);
+    scene.environment = env.texture;
+    scene.environmentIntensity = 0.65;
+    const sun = new THREE.DirectionalLight(0xfff1dd, 2.4);
+    sun.position.set(-12, 16, 22);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, far: 80 });
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
+    const camera = new THREE.PerspectiveCamera(22, 1, 1, 400);
+
+    const shade = (mesh: THREE.Mesh) => {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    };
+    const brass = new THREE.MeshStandardMaterial({ color: 0xc69a45, metalness: 0.9, roughness: 0.28 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0x45464c, metalness: 0.8, roughness: 0.38 });
+
+    // Wall that only shows shadows, so the machine has depth on light and dark pages.
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.13 }));
+    wall.position.z = -3.4;
+    wall.receiveShadow = true;
+    scene.add(wall);
+
+    // Track: two rails with cross ties.
+    const v = ([x, y, z]: [number, number, number]) => new THREE.Vector3(x, y * TALL, z);
+    const path = new THREE.CatmullRomCurve3(TRACK.map(v), true, "centripetal");
+    const samples = path.getSpacedPoints(500).slice(0, -1);
+    for (const side of [-0.3, 0.3]) {
+      const rail = new THREE.CatmullRomCurve3(
+        samples.map((p) => new THREE.Vector3(p.x, p.y - 0.4, p.z + side)),
+        true,
+      );
+      scene.add(shade(new THREE.Mesh(new THREE.TubeGeometry(rail, 700, 0.085, 10, true), brass)));
+    }
+    const ties = Math.floor(path.getLength() / 0.6);
+    const tie = shade(new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.09, 0.8), steel, ties)) as THREE.InstancedMesh;
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < ties; i++) {
+      const p = path.getPointAt(i / ties);
+      tie.setMatrixAt(i, m.makeTranslation(p.x, p.y - 0.48, p.z));
+    }
+    scene.add(tie);
+    const add = <T extends THREE.Mesh>(mesh: T, x: number, y: number, z: number, parent: THREE.Object3D = scene) => {
+      shade(mesh).position.set(x, y, z);
+      parent.add(mesh);
+      return mesh;
+    };
+    const box = (w: number, h: number, d: number) => new THREE.BoxGeometry(w, h, d);
+    const rod = (r: number, length: number) => new THREE.CylinderGeometry(r, r, length, 12);
+
+    // The cabinet: walnut rails with brass beading round six lined niches.
+    const walnut = new THREE.MeshStandardMaterial({ map: paint(1024, 128, walnutGrain), roughness: 0.42 });
+    const cloth = new THREE.MeshStandardMaterial({ map: paint(512, 448, lining), roughness: 0.95 });
+    const glow = new THREE.MeshBasicMaterial({ color: 0xffe2ac });
+    const rail = (length: number, x: number, y: number, upright: boolean) => {
+      const group = new THREE.Group();
+      group.position.set(x, y, 0);
+      if (upright) group.rotation.z = Math.PI / 2;
+      scene.add(group);
+      add(new THREE.Mesh(box(length, 0.46, 2.3), walnut), 0, 0, upright ? -2.14 : -2.15, group);
+      for (const side of [-0.17, 0.17]) add(new THREE.Mesh(box(length, 0.05, 0.05), brass), 0, side, -0.98, group);
+    };
+    for (const y of [-10.2, -3.4, 3.4, 10.2]) rail(16.46, 0, y, false);
+    for (const x of [-8, 0, 8]) {
+      rail(20.86, x, 0, true);
+      for (const y of [-10.2, -3.4, 3.4, 10.2]) add(new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), brass), x, y, -0.95);
+    }
+    SPOTS.forEach(([x, y], i) => {
+      add(new THREE.Mesh(box(7.7, 6.5, 0.1), cloth), x, y, -3.25);
+      const station = stations[i];
+      if (!station) return;
+      const face = new THREE.MeshStandardMaterial({
+        map: paint(512, 96, nameplate(`${NUMERALS[i]}  ·  ${station.label.toUpperCase()}`)),
+        metalness: 0.25,
+        roughness: 0.35,
+      });
+      add(new THREE.Mesh(box(7.6, 0.16, 4.4), walnut), x, y - 2.42, -1);
+      add(new THREE.Mesh(box(3, 0.52, 0.1), [brass, brass, brass, brass, face, brass]), x, y - 2.68, 1.27);
+      add(new THREE.Mesh(rod(0.14, 3).rotateZ(Math.PI / 2), brass), x, y + 3.3, -0.85);
+      const bulb = new THREE.Mesh(box(2.8, 0.04, 0.12), glow);
+      bulb.position.set(x, y + 3.16, -0.82);
+      scene.add(bulb);
+    });
+
+    // Drum where marbles come out cream again.
+    const start = v(TRACK[0]);
+    add(new THREE.Mesh(rod(0.85, 1.5).rotateX(Math.PI / 2), steel), start.x, start.y, start.z);
+    for (const z of [-0.65, 0.65]) add(new THREE.Mesh(new THREE.TorusGeometry(0.87, 0.1, 10, 40), brass), start.x, start.y, start.z + z);
+
+    // Drive chain between the two gears on the right.
+    // Half a turn round each gear, joined by straight runs.
+    const wrap = new THREE.Path().absarc(9.9, 7.2 * TALL, 1.55, 0, Math.PI, false).absarc(9.9, -7.4 * TALL, 1.55, Math.PI, Math.PI * 2, false);
+    wrap.closePath();
+    const loop = new THREE.CatmullRomCurve3(
+      wrap.getSpacedPoints(160).slice(0, -1).map((p) => new THREE.Vector3(p.x, p.y, -2.6)),
+      true,
+      "centripetal",
+    );
+    // Roller chain: light outer and dark inner plates alternate, pinned through brass rollers.
+    const links = 2 * Math.round(loop.getLength());
+    const pitch = loop.getLength() / links;
+    const outline = new THREE.Shape()
+      .absarc(0, pitch / 2, 0.17, 0, Math.PI, false)
+      .absarc(0, -pitch / 2, 0.17, Math.PI, Math.PI * 2, false);
+    const plate = new THREE.ExtrudeGeometry(outline, { depth: 0.07, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }).center();
+    const dark = new THREE.MeshStandardMaterial({ color: 0x747a88, metalness: 0.75, roughness: 0.4 });
+    const bright = new THREE.MeshStandardMaterial({ color: 0xd5d9e2, metalness: 0.85, roughness: 0.25 });
+    const instances = (geometry: THREE.BufferGeometry, material: THREE.Material, count: number) => {
+      const mesh = new THREE.InstancedMesh(geometry, material, count);
+      mesh.frustumCulled = false;
+      shade(mesh);
+      scene.add(mesh);
+      return mesh;
+    };
+    const outer = instances(plate, bright, links);
+    const inner = instances(plate, dark, links);
+    const rollers = instances(rod(0.1, 0.56).rotateX(Math.PI / 2), brass, links);
+    const up = new THREE.Vector3(0, 1, 0);
+    const link = new THREE.Object3D();
+
+    const marbles = shade(
+      new THREE.InstancedMesh(
+        new THREE.SphereGeometry(0.42, 32, 20),
+        new THREE.MeshPhysicalMaterial({ roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.06 }),
+        MARBLES,
+      ),
+    ) as THREE.InstancedMesh;
+    marbles.frustumCulled = false;
+    scene.add(marbles);
+
+    // Where along the path each station is passed.
+    const marks = stations.slice(0, SPOTS.length).map((station, i) => {
+      // Just past the station, on the side the marbles leave by.
+      const under = new THREE.Vector3(SPOTS[i][0] + EXITS[i] * 2.9, SPOTS[i][1] - 3.4, 1.3);
+      let best = 0;
+      for (let k = 1; k < 500; k++) {
+        if (samples[k].distanceTo(under) < samples[best].distanceTo(under)) best = k;
+      }
+      // A gate over the track in the station colour: marbles change as they roll through it.
+      const jewel = new THREE.MeshStandardMaterial({ color: station.color, emissive: station.color, metalness: 0.3, roughness: 0.15 });
+      const gate = new THREE.Group();
+      gate.position.copy(samples[best]);
+      gate.lookAt(samples[best].clone().add(path.getTangentAt(best / 500)));
+      gate.rotateY(0.6);
+      scene.add(gate);
+      add(new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.075, 12, 40), brass), 0, 0, 0, gate);
+      add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 20, 14), jewel), 0, 0.86, 0, gate);
+      return { at: best / 500, color: new THREE.Color(station.color), jewel };
+    });
+    const cream = new THREE.Color("#efe6d0");
+
+    const machines: (THREE.Object3D | undefined)[] = [];
+    const gears: { wheel: THREE.Object3D; rate: number }[] = [];
+    let model: THREE.Group | null = null;
+    new GLTFLoader().load(
+      src,
+      (gltf) => {
+        model = gltf.scene;
+        if (dead) return release(model);
+        model.traverse((o) => o instanceof THREE.Mesh && shade(o));
+        stations.slice(0, SPOTS.length).forEach((station, i) => {
+          const machine = model!.getObjectByName(station.model);
+          if (!machine) return;
+          machine.position.set(SPOTS[i][0], SPOTS[i][1] + 0.45, 0);
+          machine.userData.station = i;
+          machines[i] = machine;
+          scene.add(machine);
+        });
+        const gear = model.getObjectByName("gear");
+        if (gear) {
+          GEARS.forEach(([x, y, z, scale, rate]) => {
+            const wheel = gear.clone();
+            wheel.position.set(x, y * TALL, z);
+            wheel.scale.setScalar(scale);
+            gears.push({ wheel, rate });
+            scene.add(wheel);
+          });
+        }
+      },
+      undefined,
+      () => !dead && setFailed(true),
+    );
+
+    function release(root: THREE.Object3D) {
+      root.traverse((o) => {
+        if (!(o instanceof THREE.Mesh)) return;
+        o.geometry.dispose();
+        (Array.isArray(o.material) ? o.material : [o.material]).forEach((mat) => mat.dispose());
+      });
+    }
+
+    const resize = new ResizeObserver(() => {
+      renderer.setSize(el.clientWidth, el.clientHeight, false);
+      camera.aspect = el.clientWidth / Math.max(el.clientHeight, 1);
+      camera.updateProjectionMatrix();
+    });
+    resize.observe(el);
+
+    const ray = new THREE.Raycaster();
+    pick.current = (x, y) => {
+      ray.setFromCamera(new THREE.Vector2(x, y), camera);
+      let hit: THREE.Object3D | null | undefined = ray.intersectObjects(
+        machines.filter((o): o is THREE.Object3D => !!o),
+      )[0]?.object;
+      while (hit && hit.userData.station === undefined) hit = hit.parent;
+      return hit ? (hit.userData.station as number) : null;
+    };
+
+    const target = new THREE.Vector3();
+    const from = new THREE.Vector3();
+    const eye = new THREE.Vector3(0, 0, 0);
+    const look = new THREE.Vector3();
+    const aim = { distance: 0, x: 0, y: 0 };
+    const spot = new THREE.Object3D();
+    let travel = 0.08;
+    let first = true;
+
+    draw.current = (seconds, delta, chosen, still) => {
+      const dt = Math.min(delta, 50) / 1000;
+      // Slow right down while a station is being looked at.
+      if (!still) travel = (travel + (dt / lap) * (chosen === null ? 1 : 0.3)) % 1;
+
+      const near = marks.map(() => 0);
+      for (let i = 0; i < MARBLES; i++) {
+        const u = (i / MARBLES + travel) % 1;
+        path.getPointAt(u, spot.position);
+        spot.updateMatrix();
+        marbles.setMatrixAt(i, spot.matrix);
+        let color = cream;
+        marks.forEach((mark, k) => {
+          if (u >= mark.at) color = mark.color;
+          near[k] = Math.max(near[k], 1 - Math.abs(u - mark.at) / 0.012);
+        });
+        marbles.setColorAt(i, color);
+      }
+      marbles.instanceMatrix.needsUpdate = true;
+      if (marbles.instanceColor) marbles.instanceColor.needsUpdate = true;
+
+      machines.forEach((machine, i) => {
+        if (!machine) return;
+        const hop = still ? 0 : near[i];
+        const base = chosen === i ? SIZE * 1.08 : SIZE;
+        machine.scale.set(base * (1 + hop * 0.025), base * (1 - hop * 0.035), base);
+        machine.rotation.y = still || chosen === i ? 0 : Math.sin(seconds * 0.5 + i * 1.9) * 0.07;
+      });
+      marks.forEach((mark, i) => (mark.jewel.emissiveIntensity = 0.08 + Math.max(near[i], 0) * 0.9));
+      for (let i = 0; i < links; i++) {
+        // Same surface speed as the cogwheels (0.5 rad/s at radius 1.55).
+        const u = (i / links + (still ? 0 : (seconds * 0.775) / (pitch * links))) % 1;
+        const next = (u + 1 / links) % 1;
+        loop.getPointAt(u, link.position);
+        link.quaternion.identity();
+        link.updateMatrix();
+        rollers.setMatrixAt(i, link.matrix);
+        link.position.add(loop.getPointAt(next, target)).multiplyScalar(0.5);
+        link.quaternion.setFromUnitVectors(up, target.sub(loop.getPointAt(u, from)).normalize());
+        const [mesh, gap] = i % 2 ? [inner, 0.12] : [outer, 0.22];
+        [-gap, gap].forEach((z, side) => {
+          link.position.z = -2.6 + z;
+          link.updateMatrix();
+          mesh.setMatrixAt((i >> 1) * 2 + side, link.matrix);
+        });
+      }
+      [outer, inner, rollers].forEach((mesh) => (mesh.instanceMatrix.needsUpdate = true));
+      if (!still) gears.forEach((g) => (g.wheel.rotation.z = seconds * 0.5 * g.rate));
+
+      // Frame the whole machine, or one station.
+      const [width, height] = chosen === null ? [23, 25] : [8.6, 8.6];
+      const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const distance = Math.max(height / 2 / half, width / 2 / (half * camera.aspect));
+      const [x, y] = chosen === null ? [0.2, 0.2] : [SPOTS[chosen][0], SPOTS[chosen][1] - 0.3];
+      const ease = still || first ? 1 : 1 - Math.exp(-dt * 4);
+      first = false;
+      aim.distance += (distance - aim.distance) * ease;
+      aim.x += ((still ? 0 : pointer.current.x) - aim.x) * ease;
+      aim.y += ((still ? 0 : pointer.current.y) - aim.y) * ease;
+      look.lerp(target.set(x, y, 0), ease);
+      eye.set(Math.sin(0.16 + aim.x * 0.22), 0.08 + aim.y * 0.12, 1).normalize().multiplyScalar(aim.distance);
+      camera.position.copy(look).add(eye);
+      camera.lookAt(look);
+      renderer.render(scene, camera);
+    };
+
+    return () => {
+      dead = true;
+      draw.current = null;
+      pick.current = null;
+      resize.disconnect();
+      scene.traverse((o) => {
+        if (o instanceof THREE.Mesh) [o.material].flat().forEach((mat) => mat.map?.dispose());
+      });
+      release(scene);
+      scene.traverse((o) => o instanceof THREE.InstancedMesh && o.dispose());
+      if (model) release(model);
+      release(room);
+      brass.dispose();
+      steel.dispose();
+      sun.shadow.dispose();
+      env.dispose();
+      pmrem.dispose();
+      renderer.dispose();
+    };
+  }, [src, stations, lap]);
+
+  useAnimationFrame((time, delta) => {
+    if (inView) draw.current?.(time / 1000, delta, picked, !!reduce);
+  });
+
+  const at = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: 1 - ((e.clientY - r.top) / r.height) * 2 };
+  };
+
+  return (
+    <section
+      onKeyDown={(e) => e.key === "Escape" && setPicked(null)}
+      className={cn(
+        "relative flex min-h-screen w-full items-center overflow-hidden bg-background px-6 py-12 text-foreground sm:px-10 lg:py-2",
+        className,
+      )}
+      {...props}
+    >
+      <div className="mx-auto grid w-full max-w-[90rem] items-center gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)]">
+        <div>
+          {eyebrow && <p className="mb-4 text-sm font-medium text-muted-foreground">{eyebrow}</p>}
+          <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{description}</p>
+          )}
+          {primaryCta && (
+            <a
+              href={primaryCta.href}
+              className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {primaryCta.label}
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          )}
+
+          <ol className="mt-10 grid max-w-md grid-cols-2 gap-x-6">
+            {stations.slice(0, SPOTS.length).map((station, i) => (
+              <li key={station.model}>
+                <button
+                  type="button"
+                  aria-pressed={picked === i}
+                  onClick={() => setPicked(picked === i ? null : i)}
+                  className="flex w-full cursor-pointer items-center gap-3 border-t border-border py-3 text-left text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-pressed:text-foreground"
+                >
+                  <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ backgroundColor: station.color }} />
+                  <span className="tabular-nums">{i + 1}.</span>
+                  {station.label}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <p aria-live="polite" className="mt-3 min-h-10 max-w-md text-sm text-muted-foreground">
+            {shown ? shown.detail : "Pick a station to step closer. Pick it again to step back."}
+          </p>
+        </div>
+
+        {!failed && (
+          <canvas
+            ref={canvas}
+            role="img"
+            aria-label="A marble machine carrying each job through every station"
+            onPointerMove={(e) => {
+              pointer.current = at(e);
+              e.currentTarget.style.cursor = pick.current?.(pointer.current.x, pointer.current.y) == null ? "" : "pointer";
+            }}
+            onPointerLeave={() => (pointer.current = { x: 0, y: 0 })}
+            onClick={(e) => {
+              const p = at(e);
+              const hit = pick.current?.(p.x, p.y) ?? null;
+              setPicked(hit === picked ? null : hit);
+            }}
+            className="block aspect-square w-full lg:aspect-auto lg:h-[calc(100vh-1rem)]"
+          />
+        )}
+      </div>
+    </section>
+  );
+}
+15:T4e6,import { MarbleWorksHero } from "./component";
+
+const stations = [
+  { label: "Booked", model: "calendar", color: "#9e3b2f", detail: "A client picks a time and it lands on your calendar." },
+  { label: "Invoiced", model: "invoice", color: "#2f4a7a", detail: "The invoice prints itself when the job is marked done." },
+  { label: "Told", model: "message", color: "#2f7d6c", detail: "Your client hears about it in the thread they already use." },
+  { label: "Paid", model: "payment", color: "#bd8526", detail: "Card or transfer, matched to the right invoice." },
+  { label: "Filed", model: "files", color: "#6f2e57", detail: "Contract, photos and receipt go in the client's drawer." },
+  { label: "Counted", model: "report", color: "#55702f", detail: "The week's takings add up without a spreadsheet." },
+];
+
+export default function Demo() {
+  return (
+    <MarbleWorksHero
+      eyebrow="For studios and small teams"
+      title="Set a job rolling. Watch it finish."
+      description="Each booking travels through invoicing, payment and filing on its own, so you can get back to the work."
+      primaryCta={{ label: "Start free", href: "#" }}
+      stations={stations}
+      src="/atom-components/library-file/marble-works-hero/model.glb"
+    />
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"marble-works-hero","name":"Marble Works Hero","theme":"dark","component":"$14","demo":"$15","assets":["model.glb","model.png"]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"marble-works-hero","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

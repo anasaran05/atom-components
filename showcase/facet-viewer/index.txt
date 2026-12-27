@@ -1,0 +1,770 @@
+1:"$Sreact.fragment"
+2:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+7:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+8:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+9:I[96405,["$2","$6","$7","$8"],"Theme"]
+2e:"ViewportBoundary"
+2f:I[97367,["$2"],"$2e"]
+31:"MetadataBoundary"
+32:I[97367,["$2"],"$31"]
+33:"$Sreact.suspense"
+35:I[68027,["$2"],"default",1]
+:HL["/atom-components/_next/static/chunks/361w87mea3yxc.css","style"]
+:HL["/atom-components/_next/static/chunks/3qw2muafostnr.css","style"]
+:HL["/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","style"]
+:HL["/atom-components/_next/static/chunks/1xvra5t27-izw.css","style"]
+:HL["/atom-components/_next/static/chunks/295jc_9502ual.css","style"]
+:HL["/atom-components/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/atom-components/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2b:X
+2c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L2d","p":false,"v":null}}]]
+29:[["children",{"s":{"n":"slug","t":"d","k":"facet-viewer","s":[]},"h":512,"d":{"r":"$L2a","p":false,"v":"$2b"},"c":"$Q2c"}]]
+5:[["children",{"s":"showcase","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/1xvra5t27-izw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/295jc_9502ual.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/2ow1-2pjraibc.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/35snl_o4rmee2.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/0m78hedm_iv3z.js","async":true,"nonce":"$undefined"}]],["$","$L9",null,{"theme":{"name":"neutral","__built":true,"tokens":{"--font-size-4xs":"0.375rem","--font-size-3xs":"0.4375rem","--font-size-2xs":"0.5rem","--font-size-xs":"0.625rem","--font-size-sm":"0.75rem","--font-size-base":"0.875rem","--font-size-lg":"1.0625rem","--font-size-xl":"1.25rem","--font-size-2xl":"1.5rem","--font-size-3xl":"1.8125rem","--font-size-4xl":"2.1875rem","--font-size-5xl":"2.625rem","--text-heading-1-size":"var(--font-size-2xl)","--text-heading-1-weight":"var(--font-weight-semibold)","--text-heading-1-leading":"1.3333","--text-heading-2-size":"var(--font-size-xl)","--text-heading-2-weight":"var(--font-weight-semibold)","--text-heading-2-leading":"1.4","--text-heading-3-size":"var(--font-size-lg)","--text-heading-3-weight":"var(--font-weight-bold)","--text-heading-3-leading":"1.4118","--text-heading-4-size":"var(--font-size-base)","--text-heading-4-weight":"var(--font-weight-bold)","--text-heading-4-leading":"1.4286","--text-heading-5-size":"var(--font-size-sm)","--text-heading-5-weight":"var(--font-weight-semibold)","--text-heading-5-leading":"1.6667","--text-heading-6-size":"var(--font-size-xs)","--text-heading-6-weight":"var(--font-weight-semibold)","--text-heading-6-leading":"1.6","--text-body-size":"var(--font-size-base)","--text-body-weight":"var(--font-weight-normal)","--text-body-leading":"1.4286","--text-large-size":"var(--font-size-lg)","--text-large-weight":"var(--font-weight-semibold)","--text-large-leading":"1.4118","--text-label-size":"var(--font-size-base)","--text-label-weight":"var(--font-weight-medium)","--text-label-leading":"1.4286","--text-code-size":"var(--font-size-base)","--text-code-weight":"var(--font-weight-normal)","--text-code-leading":"1.4286","--text-supporting-size":"var(--font-size-sm)","--text-supporting-weight":"var(--font-weight-normal)","--text-supporting-leading":"1.6667","--text-display-1-size":"var(--font-size-5xl)","--text-display-1-weight":"var(--font-weight-normal)","--text-display-1-leading":"1.2381","--text-display-2-size":"var(--font-size-4xl)","--text-display-2-weight":"var(--font-weight-normal)","--text-display-2-leading":"1.2571","--text-display-3-size":"var(--font-size-3xl)","--text-display-3-weight":"var(--font-weight-normal)","--text-display-3-leading":"1.3793","--duration-fast-min":"95ms","--duration-fast":"125ms","--duration-fast-max":"165ms","--duration-medium-min":"225ms","--duration-medium":"300ms","--duration-medium-max":"400ms","--duration-slow-min":"525ms","--duration-slow":"700ms","--duration-slow-max":"935ms","--_astryx-pre-tempo-duration-fast-min":"95ms","--_astryx-pre-tempo-duration-fast":"125ms","--_astryx-pre-tempo-duration-fast-max":"165ms","--_astryx-pre-tempo-duration-medium-min":"225ms","--_astryx-pre-tempo-duration-medium":"300ms","--_astryx-pre-tempo-duration-medium-max":"400ms","--_astryx-pre-tempo-duration-slow-min":"525ms","--_astryx-pre-tempo-duration-slow":"700ms","--_astryx-pre-tempo-duration-slow-max":"935ms","--_astryx-motion-tempo":"1","--font-family-body":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-heading":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-code":"ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace","--color-syntax-keyword":"light-dark(#6b187c, #efa8ff)","--color-syntax-string":"light-dark(#0b5615, #a4d6a3)","--color-syntax-comment":"light-dark(#525252, #b9b9b9)","--color-syntax-number":"light-dark(#733100, #ffb37e)","--color-syntax-function":"light-dark(#00458c, #a1caff)","--color-syntax-type":"light-dark(#6b187c, #efa8ff)","--color-syntax-variable":"light-dark(#111111, #e2e2e2)","--color-syntax-operator":"light-dark(#525252, #b9b9b9)","--color-syntax-constant":"light-dark(#733100, #ffb37e)","--color-syntax-tag":"light-dark(#8a0011, #ffaea7)","--color-syntax-attribute":"light-dark(#584400, #eec448)","--color-syntax-property":"light-dark(#005348, #90d7c8)","--color-syntax-punctuation":"light-dark(#525252, #b9b9b9)","--color-syntax-background":"light-dark(#ffffff, #111111)","--color-syntax-added":"color-mix(in srgb, var(--color-success-muted) 25%, transparent)","--color-syntax-removed":"color-mix(in srgb, var(--color-error-muted) 25%, transparent)","--color-syntax-diff-header":"transparent","--color-syntax-added-marker":"var(--color-syntax-punctuation)","--color-syntax-removed-marker":"var(--color-syntax-punctuation)","--color-data-categorical-blue":"light-dark(#1e81f0, #5aa0f8)","--color-data-categorical-orange":"light-dark(#d97000, #eb9352)","--color-data-categorical-purple":"light-dark(#9f3cb5, #b870c9)","--color-data-categorical-green":"light-dark(#4a984c, #85bb85)","--color-data-categorical-pink":"light-dark(#e25796, #fd92bd)","--color-data-categorical-cyan":"light-dark(#00859d, #35a0b7)","--color-data-categorical-red":"light-dark(#ed5753, #ee736c)","--color-data-categorical-teal":"light-dark(#009986, #4fb1a0)","--color-data-categorical-brown":"light-dark(#9e5500, #c67e35)","--color-data-categorical-indigo":"light-dark(#7b80fa, #a8b2ff)","--color-data-neutral":"light-dark(#848484, #9e9e9e)","--color-data-blue-1":"light-dark(#d0e5ff, #d0e5ff)","--color-data-blue-2":"light-dark(#88bcff, #88bcff)","--color-data-blue-3":"light-dark(#348ffd, #4a92eb)","--color-data-blue-4":"light-dark(#0067ce, #346bb1)","--color-data-blue-5":"light-dark(#00458c, #2b486c)","--color-data-shamrock-1":"light-dark(#cbeeca, #ceecce)","--color-data-shamrock-2":"light-dark(#90ca90, #97c897)","--color-data-shamrock-3":"light-dark(#59a55b, #65a266)","--color-data-shamrock-4":"light-dark(#2f7d33, #497849)","--color-data-shamrock-5":"light-dark(#0b5615, #344e34)","--color-data-orange-1":"light-dark(#ffdac2, #ffdac2)","--color-data-orange-2":"light-dark(#ff9e55, #f7a266)","--color-data-orange-3":"light-dark(#d97000, #d1762b)","--color-data-orange-4":"light-dark(#a54f00, #9b5627)","--color-data-orange-5":"light-dark(#733100, #603d2a)","--color-data-pink-1":"light-dark(#ffd5e4, #ffd5e4)","--color-data-pink-2":"light-dark(#ff90bd, #fd92bd)","--color-data-pink-3":"light-dark(#e25796, #d76395)","--color-data-pink-4":"light-dark(#b52970, #a1476e)","--color-data-pink-5":"light-dark(#83004b, #663449)","--color-data-purple-1":"light-dark(#f7d5ff, #f7d5ff)","--color-data-purple-2":"light-dark(#e496f6, #de9ced)","--color-data-purple-3":"light-dark(#bb5fd1, #b870c9)","--color-data-purple-4":"light-dark(#9130a7, #895196)","--color-data-purple-5":"light-dark(#6b187c, #58395f)","--color-data-red-1":"light-dark(#ffd8d4, #ffd8d4)","--color-data-red-2":"light-dark(#ff9890, #ff9890)","--color-data-red-3":"light-dark(#ed5753, #e1645e)","--color-data-red-4":"light-dark(#c0262c, #a84743)","--color-data-red-5":"light-dark(#8a0011, #6b3431)","--color-data-teal-1":"light-dark(#c1eee4, #c6ece3)","--color-data-teal-2":"light-dark(#74ccbb, #81c9bb)","--color-data-teal-3":"light-dark(#01a894, #39a593)","--color-data-teal-4":"light-dark(#007c6d, #2d796c)","--color-data-teal-5":"light-dark(#005348, #2f4e48)","--color-data-yellow-1":"light-dark(#ffe193, #fae19e)","--color-data-yellow-2":"light-dark(#e2b623, #d7b554)","--color-data-yellow-3":"light-dark(#b18c00, #b18c00)","--color-data-yellow-4":"light-dark(#836700, #80681f)","--color-data-yellow-5":"light-dark(#584400, #524521)","--color-data-gray-1":"light-dark(#e2e2e2, #e2e2e2)","--color-data-gray-2":"light-dark(#b9b9b9, #b9b9b9)","--color-data-gray-3":"light-dark(#919191, #919191)","--color-data-gray-4":"light-dark(#6a6a6a, #6a6a6a)","--color-data-gray-5":"light-dark(#474747, #474747)","--color-background-surface":"light-dark(#ffffff, #262626)","--color-background-body":"light-dark(#f1f1f1, #1b1b1b)","--color-background-card":"light-dark(#ffffff, #1b1b1b)","--color-background-popover":"light-dark(#ffffff, #1b1b1b)","--color-background-muted":"light-dark(#f1f1f1, #1b1b1b)","--color-background-inverted":"light-dark(#1b1b1b, #ffffff)","--color-background-error-inverted":"light-dark(#af1320, #be4e49)","--color-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-accent-muted":"light-dark(#0000000e, #ffffff0c)","--color-neutral":"light-dark(#0000000F, #ffffff1A)","--color-overlay":"light-dark(#00000080, #000000CC)","--color-overlay-hover":"light-dark(#0000000D, #ffffff0D)","--color-overlay-pressed":"light-dark(#0000001A, #ffffff1A)","--color-text-primary":"light-dark(#000000, #ffffff)","--color-text-secondary":"light-dark(#474747, #9e9e9e)","--color-text-disabled":"light-dark(#919191, #525252)","--color-text-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-on-dark":"#ffffff","--color-on-light":"#111111","--color-on-accent":"light-dark(#ffffff, #111111)","--color-on-success":"light-dark(#ffffff, #111111)","--color-on-error":"light-dark(#ffffff, #111111)","--color-on-warning":"#111111","--color-info":"light-dark(#0074e2, #6d9cfe)","--color-info-muted":"light-dark(#b9d7ff, #88bcff3D)","--color-on-info":"light-dark(#ffffff, #111111)","--color-text-info":"light-dark(#0067ce, #a1caff)","--color-text-success":"light-dark(#2f7d33, #90ca90)","--color-text-warning":"light-dark(#836700, #eec448)","--color-text-error":"light-dark(#c0262c, #ffaea7)","--color-on-info-muted":"light-dark(#003978, #a1caff)","--color-on-success-muted":"light-dark(#00490b, #90ca90)","--color-on-warning-muted":"light-dark(#4b3900, #eec448)","--color-on-error-muted":"light-dark(#76000c, #ffaea7)","--color-icon-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-icon-primary":"light-dark(#000000, #ffffff)","--color-icon-secondary":"light-dark(#6a6a6a, #9e9e9e)","--color-icon-disabled":"light-dark(#919191, #525252)","--color-success":"light-dark(#198100, #64af4c)","--color-warning":"#ffce2f","--color-error":"light-dark(#c9303a, #ff705d)","--color-success-muted":"light-dark(#bce0bb, #90ca903D)","--color-error-muted":"light-dark(#ffc4be, #ff98903D)","--color-warning-muted":"light-dark(#fae19e, #e2b6233D)","--color-border":"light-dark(#00000014, #ffffff1A)","--color-border-emphasized":"light-dark(#d4d4d4, #525252)","--color-border-control":"light-dark(#d4d4d4, #525252)","--color-skeleton":"light-dark(#d4d4d4, #525252)","--color-track":"light-dark(#c6c6c6, #5e5e5e)","--color-shadow":"light-dark(#0000001A, #0000004D)","--color-tint-hover":"light-dark(#000000, #ffffff)","--color-background-red":"light-dark(#ffc4be, #5b2b28)","--color-border-red":"light-dark(#ffaea7, #fa6762)","--color-icon-red":"light-dark(#76000c, #ff9890)","--color-text-red":"light-dark(#76000c, #ffaea7)","--color-background-orange":"light-dark(#ffc7a1, #503424)","--color-border-orange":"light-dark(#ffc7a1, #df843f)","--color-icon-orange":"light-dark(#622700, #ff9e55)","--color-text-orange":"light-dark(#622700, #ffb37e)","--color-background-yellow":"light-dark(#fae19e, #453a1c)","--color-border-yellow":"light-dark(#e3c36c, #c29900)","--color-icon-yellow":"light-dark(#4b3900, #e2b623)","--color-text-yellow":"light-dark(#4b3900, #eec448)","--color-background-green":"light-dark(#bce0bb, #2b422b)","--color-border-green":"light-dark(#aad4a9, #6ab26b)","--color-icon-green":"light-dark(#00490b, #90ca90)","--color-text-green":"light-dark(#00490b, #90ca90)","--color-background-teal":"light-dark(#a9e2d6, #28413c)","--color-border-teal":"light-dark(#90d7c8, #4fb1a0)","--color-icon-teal":"light-dark(#00463d, #81c9bb)","--color-text-teal":"light-dark(#00463d, #90d7c8)","--color-background-cyan":"light-dark(#9ae2f4, #274046)","--color-border-cyan":"light-dark(#85d5e9, #49adc4)","--color-icon-cyan":"light-dark(#004351, #71c7dd)","--color-text-cyan":"light-dark(#004351, #85d5e9)","--color-background-blue":"light-dark(#b9d7ff, #253c5a)","--color-border-blue":"light-dark(#a1caff, #5aa0f8)","--color-icon-blue":"light-dark(#003978, #88bcff)","--color-text-blue":"light-dark(#003978, #a1caff)","--color-background-purple":"light-dark(#f7d5ff, #4a2f51)","--color-border-purple":"light-dark(#f3bfff, #d885eb)","--color-icon-purple":"light-dark(#5c0e6c, #e496f6)","--color-text-purple":"light-dark(#5c0e6c, #eaacf8)","--color-background-pink":"light-dark(#ffc0d7, #572b3d)","--color-border-pink":"light-dark(#ffc0d7, #fc78b1)","--color-icon-pink":"light-dark(#70003f, #fd92bd)","--color-text-pink":"light-dark(#70003f, #ffa9ca)","--color-background-gray":"light-dark(#e2e2e2, #303030)","--color-border-gray":"light-dark(#d4d4d4, #262626)","--color-icon-gray":"light-dark(#474747, #9e9e9e)","--color-text-gray":"light-dark(#1b1b1b, #d4d4d4)","--radius-none":"0px","--radius-inner":"0.375rem","--radius-element":"0.625rem","--radius-container":"0.75rem","--radius-page":"1.75rem","--radius-chat":"28px","--radius-full":"9999px","--shadow-low":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))","--shadow-med":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%))","--shadow-high":"0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%))","--shadow-inset-hover":"inset 0px 0px 0px 2px #0074e24D","--shadow-inset-selected":"inset 0px 0px 0px 2px #0074e280","--shadow-inset-success":"inset 0px 0px 0px 2px #2f7d334D","--shadow-inset-warning":"inset 0px 0px 0px 2px #f8d36a4D","--shadow-inset-error":"inset 0px 0px 0px 2px #de47454D"},"localTokens":{"--astryx-theme-neutral-color-status-fill-accent":"light-dark(#0074e2, #6d9cfe)"},"__localTokenOwners":{"--astryx-theme-neutral-color-status-fill-accent":"neutral"},"__localTokenLineage":["neutral"],"components":{"heading":{"level:1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-1-size)","fontWeight":"var(--text-heading-1-weight)","lineHeight":"var(--text-heading-1-leading)"},"level:2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-2-size)","fontWeight":"var(--text-heading-2-weight)","lineHeight":"var(--text-heading-2-leading)"},"level:3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-3-size)","fontWeight":"var(--text-heading-3-weight)","lineHeight":"var(--text-heading-3-leading)"},"level:4":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-4-size)","fontWeight":"var(--text-heading-4-weight)","lineHeight":"var(--text-heading-4-leading)"},"level:5":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-5-size)","fontWeight":"var(--text-heading-5-weight)","lineHeight":"var(--text-heading-5-leading)"},"level:6":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-6-size)","fontWeight":"var(--text-heading-6-weight)","lineHeight":"var(--text-heading-6-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"text":{"type:body":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-body-size)","lineHeight":"var(--text-body-leading)"},"type:large":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-large-size)","lineHeight":"var(--text-large-leading)"},"type:label":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-label-size)","lineHeight":"var(--text-label-leading)"},"type:code":{"fontFamily":"var(--font-family-code)","fontSize":"var(--text-code-size)","lineHeight":"var(--text-code-leading)"},"type:supporting":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-supporting-size)","lineHeight":"var(--text-supporting-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)",":where(:not(.astryx-checkbox-list-item, .astryx-radio-list-item))":{"fontWeight":"var(--font-weight-semibold)"}}},"command-palette-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item-label":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"file-input":{"mode:dropzone":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"citation":{"variant:number":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"button":{"variant:destructive":{"backgroundColor":"var(--color-error-muted)","color":"var(--color-on-error-muted)"}},"badge":{"variant:neutral":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"},"variant:red":{"backgroundColor":"var(--color-background-red)","color":"var(--color-text-red)"},"variant:orange":{"backgroundColor":"var(--color-background-orange)","color":"var(--color-text-orange)"},"variant:yellow":{"backgroundColor":"var(--color-background-yellow)","color":"var(--color-text-yellow)"},"variant:green":{"backgroundColor":"var(--color-background-green)","color":"var(--color-text-green)"},"variant:teal":{"backgroundColor":"var(--color-background-teal)","color":"var(--color-text-teal)"},"variant:cyan":{"backgroundColor":"var(--color-background-cyan)","color":"var(--color-text-cyan)"},"variant:blue":{"backgroundColor":"var(--color-background-blue)","color":"var(--color-text-blue)"},"variant:purple":{"backgroundColor":"var(--color-background-purple)","color":"var(--color-text-purple)"},"variant:pink":{"backgroundColor":"var(--color-background-pink)","color":"var(--color-text-pink)"},"variant:gray":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"}},"segmented-control":{"base":{"padding":"var(--spacing-1)"}},"segmented-control-item":{"base":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"},"size:sm":{"height":"max(calc(var(--size-element-sm) - 8px), 1lh)"},"size:md":{"height":"max(calc(var(--size-element-md) - 8px), 1lh)"},"size:lg":{"height":"max(calc(var(--size-element-lg) - 8px), 1lh)"},"selected":{"boxShadow":"none"}},"pagination-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"switch":{"base":{"--color-background-gray":"var(--color-border-emphasized)"}},"progress-bar":{"base":{"--color-background-muted":"var(--color-border-emphasized)"}},"progress-bar-fill":{"variant:neutral":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"},"variant:disabled":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"}},"card":{"base":{"padding":"var(--spacing-3)"},"variant:blue":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:cyan":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:green":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:orange":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:pink":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:purple":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:red":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:teal":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:yellow":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"}},"calendar-day":{"base":{":where(:not(:disabled, [aria-disabled=\"true\"], [data-in-range=\"in-range\"], [data-selected=\"selected\"]))":{"color":"var(--color-text-secondary)"},":hover:where(:not([data-selected=\"selected\"]))":{"color":"var(--color-text-primary)","fontWeight":"var(--font-weight-semibold)"}},"in-range":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}}},"date-range-input-preset":{"base":{"fontWeight":"var(--font-weight-normal)",":hover":{"color":"var(--color-text-primary)","textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}}},"section":{"base":{"padding":"var(--spacing-3)"}}},"__onDark":{"tokens":{"color-scheme":"dark","--color-text-primary":"var(--color-on-dark)","--color-icon-primary":"var(--color-on-dark)","--color-accent":"var(--color-on-dark)"}},"__onLight":{"tokens":{"color-scheme":"light","--color-text-primary":"var(--color-on-light)","--color-icon-primary":"var(--color-on-light)","--color-accent":"var(--color-on-light)"}},"__adaptations":{"widthBreakpoints":{"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536},"rules":[{"when":{"pointer":"coarse","width":{"below":"lg"}},"value":{"typography":{"scale":{"base":16,"ratio":1.1736}}}}]},"__axes":{"typography":{"scale":{"base":14,"ratio":1.2},"body":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"},"heading":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","weights":{"3":"bold","4":"bold"}},"code":{"family":"ui-monospace","fallbacks":"\"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"}},"motion":{"fast":125,"medium":300,"slow":700,"ratio":0.75}},"icons":{"close":"$La","chevronDown":"$Lb","chevronLeft":"$Lc","chevronRight":"$Ld","chevronsLeft":"$Le","chevronsRight":"$Lf","check":"$L10","success":"$L11","error":"$L12","warning":"$L13","info":"$L14","calendar":"$L15","clock":"$L16","externalLink":"$L17","menu":"$L18","moreHorizontal":"$L19","search":"$L1a","upload":"$L1b","arrowUp":"$L1c","arrowDown":"$L1d","arrowsUpDown":"$L1e","funnel":"$L1f","eyeSlash":"$L20","viewColumns":"$L21","copy":"$L22","checkDouble":"$L23","wrench":"$L24","stop":"$L25","microphone":"$L26","drag":"$L27"}},"mode":"light","children":"$L28"}]]}],"p":false,"v":null},"c":"$Q29"}]]
+0:{"P":null,"c":["","showcase","facet-viewer",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"T19VSG_variable _8Li5zG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L2f",null,{"children":"$L30"}],["$","$L32",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$33",null,{"name":"Next.Metadata","children":"$L34"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$35",[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+36:I[5014,["$2","$6","$7","$8"],"default"]
+38:I[97367,["$2"],"OutletBoundary"]
+a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"x","size":24,"node":[["path",{"d":"M18 6 6 18","key":"1bl5f8"}],["path",{"d":"m6 6 12 12","key":"d8bk6v"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-left","size":24,"node":[["path",{"d":"m15 18-6-6 6-6","key":"1wnfg3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-right","size":24,"node":[["path",{"d":"m9 18 6-6-6-6","key":"mthhwq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-left","size":24,"node":[["path",{"d":"m11 17-5-5 5-5","key":"13zhaf"}],["path",{"d":"m18 17-5-5 5-5","key":"h8a8et"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-right","size":24,"node":[["path",{"d":"m6 17 5-5-5-5","key":"xnjwq"}],["path",{"d":"m13 17 5-5-5-5","key":"17xmmf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+10:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check","size":24,"node":[["path",{"d":"M20 6 9 17l-5-5","key":"1gmf2c"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+11:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-check-big","size":24,"node":[["path",{"d":"M21.801 10A10 10 0 1 1 17 3.335","key":"yps3ct"}],["path",{"d":"m9 11 3 3L22 4","key":"1pflzl"}]],"aliases":["check-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+12:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-x","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m15 9-6 6","key":"1uzhvr"}],["path",{"d":"m9 9 6 6","key":"z0biqf"}]],"aliases":["x-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+13:["$","$L36",null,{"ref":"$undefined","icon":{"name":"triangle-exclamation-point","size":24,"node":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3","key":"wmoenq"}],["path",{"d":"M12 9v4","key":"juzpu7"}],["path",{"d":"M12 17h.01","key":"p32p05"}]],"aliases":["alert-triangle","triangle-alert"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+14:["$","$L36",null,{"ref":"$undefined","icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+15:["$","$L36",null,{"ref":"$undefined","icon":{"name":"calendar","size":24,"node":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+16:["$","$L36",null,{"ref":"$undefined","icon":{"name":"clock","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+17:["$","$L36",null,{"ref":"$undefined","icon":{"name":"external-link","size":24,"node":[["path",{"d":"M15 3h6v6","key":"1q9fwt"}],["path",{"d":"M10 14 21 3","key":"gplh6r"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6","key":"a6xqqp"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+18:["$","$L36",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+19:["$","$L36",null,{"ref":"$undefined","icon":{"name":"ellipsis","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"1","key":"41hilf"}],["circle",{"cx":"19","cy":"12","r":"1","key":"1wjl8i"}],["circle",{"cx":"5","cy":"12","r":"1","key":"1pcz8c"}]],"aliases":["more-horizontal"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"search","size":24,"node":[["path",{"d":"m21 21-4.34-4.34","key":"14j7rj"}],["circle",{"cx":"11","cy":"11","r":"8","key":"4ej97u"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"upload","size":24,"node":[["path",{"d":"M12 3v12","key":"1x0j5s"}],["path",{"d":"m17 8-5-5-5 5","key":"7q97r8"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","key":"ih7n3h"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up","size":24,"node":[["path",{"d":"m5 12 7-7 7 7","key":"hav0vg"}],["path",{"d":"M12 19V5","key":"x0mq9r"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-down","size":24,"node":[["path",{"d":"M12 5v14","key":"s699le"}],["path",{"d":"m19 12-7 7-7-7","key":"1idqje"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up-down","size":24,"node":[["path",{"d":"m21 16-4 4-4-4","key":"f6ql7i"}],["path",{"d":"M17 20V4","key":"1ejh1v"}],["path",{"d":"m3 8 4-4 4 4","key":"11wl7u"}],["path",{"d":"M7 4v16","key":"1glfcx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"funnel","size":24,"node":[["path",{"d":"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z","key":"sc7q7i"}]],"aliases":["filter"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+20:["$","$L36",null,{"ref":"$undefined","icon":{"name":"eye-off","size":24,"node":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49","key":"sschsj"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242","key":"151rxh"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143","key":"13bj9a"}],["path",{"d":"m2 2 20 20","key":"1ooewy"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+21:["$","$L36",null,{"ref":"$undefined","icon":{"name":"columns-2","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}],["path",{"d":"M12 3v18","key":"108xh3"}]],"aliases":["columns"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+22:["$","$L36",null,{"ref":"$undefined","icon":{"name":"copy","size":24,"node":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2","key":"17jyea"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2","key":"zix9uf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+23:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check-check","size":24,"node":[["path",{"d":"M18 6 7 17l-5-5","key":"116fxf"}],["path",{"d":"m22 10-7.5 7.5L13 16","key":"ke71qq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+24:["$","$L36",null,{"ref":"$undefined","icon":{"name":"wrench","size":24,"node":[["path",{"d":"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z","key":"1ngwbx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+25:["$","$L36",null,{"ref":"$undefined","icon":{"name":"square","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+26:["$","$L36",null,{"ref":"$undefined","icon":{"name":"mic","size":24,"node":[["path",{"d":"M12 19v3","key":"npa21l"}],["path",{"d":"M19 10v2a7 7 0 0 1-14 0v-2","key":"1vc78b"}],["rect",{"x":"9","y":"2","width":"6","height":"13","rx":"3","key":"s6n7sd"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+27:["$","$L36",null,{"ref":"$undefined","icon":{"name":"grip-vertical","size":24,"node":[["circle",{"cx":"9","cy":"12","r":"1","key":"1vctgf"}],["circle",{"cx":"9","cy":"5","r":"1","key":"hp0tcf"}],["circle",{"cx":"9","cy":"19","r":"1","key":"fkjjf6"}],["circle",{"cx":"15","cy":"12","r":"1","key":"1tmaij"}],["circle",{"cx":"15","cy":"5","r":"1","key":"19l28e"}],["circle",{"cx":"15","cy":"19","r":"1","key":"f4zoj3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+28:["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]
+2a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+2d:["$","$1","c",{"children":["$L37",[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true,"nonce":"$undefined"}]],["$","$L38",null,{"children":["$","$33",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]]}]
+3a:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+3b:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+3c:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+3d:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+3e:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+3f:I[77340,["$2","$6","$7","$8","$3a","$3b","$3c","$3d","$3e"],"Viewer"]
+2b:C
+40:T855f,"use client";
+
+import * as React from "react";
+import { MoveHorizontal } from "lucide-react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export type FacetCut = "rough" | "brilliant" | "pear";
+
+export type FacetChapter = {
+  cut: FacetCut;
+  title: string;
+  description?: string;
+  /** Short label in the chapter list. Defaults to the title. */
+  label?: string;
+};
+
+export type FacetViewerProps = Omit<React.HTMLAttributes<HTMLElement>, "onChange"> & {
+  chapters: FacetChapter[];
+  /** Small line above the chapter number, e.g. a brand or collection. */
+  eyebrow?: string;
+  /** Shown until the visitor first interacts. Empty string hides it. */
+  hint?: string;
+  /** Colour of the stone. Any CSS colour. */
+  tint?: string;
+  /** Lasers, base ring and glow. Any CSS colour; pick one that reads on light and dark. */
+  accent?: string;
+  /** Card height. Any CSS length. */
+  height?: string;
+  /** Radians per second the stone turns on its own. 0 stops it. */
+  spinSpeed?: number;
+  /** Number of laser beams. 0 hides them. */
+  lasers?: number;
+  onChange?: (index: number) => void;
+};
+
+/* Geometry: each cut is a small mesh built once. Units: the stone fits in a radius of about 1. */
+
+type V3 = [number, number, number];
+type RGB = [number, number, number];
+type Mesh = { v: V3[]; f: number[][]; h: number[] };
+
+const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a: V3): V3 => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const mean = (ps: V3[]): V3 => ps.reduce<V3>((s, p) => [s[0] + p[0] / ps.length, s[1] + p[1] / ps.length, s[2] + p[2] / ps.length], [0, 0, 0]);
+const rotY = ([x, y, z]: V3, a: number): V3 => [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)];
+const rotX = ([x, y, z]: V3, a: number): V3 => [x, y * Math.cos(a) - z * Math.sin(a), y * Math.sin(a) + z * Math.cos(a)];
+const rotZ = ([x, y, z]: V3, a: number): V3 => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), z];
+const ring = (n: number, fn: (a: number) => [number, number]) => Array.from({ length: n }, (_, i) => fn((i / n) * Math.PI * 2));
+const fract = (x: number) => x - Math.floor(x);
+
+// Wind every face so its normal points away from the middle of the stone; shading and culling rely on it.
+function outward(v: V3[], f: number[][]): Mesh {
+  const c = mean(v);
+  return {
+    v,
+    f: f.map((face) => {
+      const [a, b, d] = face.map((i) => v[i]);
+      return dot(cross(sub(b, a), sub(d, a)), sub(mean(face.map((i) => v[i])), c)) < 0 ? [...face].reverse() : face;
+    }),
+    h: f.map((_, i) => fract(Math.sin(i * 12.9898) * 43758.5453)), // per-facet seed for fire colour
+  };
+}
+
+// A brilliant-style cut from a girdle outline with an even number of points.
+// Crown: table, star facets, bezel kites, upper-girdle halves. Pavilion: lower-girdle halves and main kites to the culet.
+function faceted(o: [number, number][], table: number, crown: number, pavilion: number, culetX = 0): Mesh {
+  const n = o.length, m = n / 2, v: V3[] = [], f: number[][] = [];
+  const at = (i: number, r: number, y: number): V3 => [o[i % n][0] * r, y, o[i % n][1] * r];
+  const T = 0, S = m, Gt = 2 * m, Gb = 2 * m + n, L = 2 * m + 2 * n, C = 3 * m + 2 * n;
+  for (let j = 0; j < m; j++) v.push(at(2 * j, table, crown));
+  for (let j = 0; j < m; j++) v.push(at(2 * j + 1, 0.8, crown * 0.5));
+  for (let i = 0; i < n; i++) v.push(at(i, 1, 0.03));
+  for (let i = 0; i < n; i++) v.push(at(i, 1, -0.03));
+  for (let j = 0; j < m; j++) v.push(at(2 * j + 1, 0.42, -pavilion * 0.58));
+  v.push([culetX, -pavilion, 0]);
+  f.push(Array.from({ length: m }, (_, j) => T + j));
+  for (let j = 0; j < m; j++) {
+    const k = (j + 1) % m, p = (j + m - 1) % m, g = 2 * j, g1 = 2 * j + 1, g2 = (2 * j + 2) % n;
+    f.push([T + j, T + k, S + j]);
+    f.push([T + j, S + p, Gt + g, S + j]);
+    f.push([S + j, Gt + g, Gt + g1], [S + j, Gt + g1, Gt + g2]);
+    f.push([L + j, Gb + g, Gb + g1], [L + j, Gb + g1, Gb + g2]);
+    f.push([C, L + p, Gb + g, L + j]);
+  }
+  for (let i = 0; i < n; i++) { const k = (i + 1) % n; f.push([Gt + i, Gt + k, Gb + k, Gb + i]); }
+  return outward(v, f);
+}
+
+const MESHES: Record<FacetCut, Mesh> = {
+  rough: (() => {
+    // A natural rough diamond: an uneven octahedron with its six points worn flat.
+    const axes: V3[] = [[0.86, 0, 0], [-0.8, 0, 0], [0, 1.05, 0], [0, -0.98, 0], [0, 0, 0.78], [0, 0, -0.84]];
+    const around: number[][] = [[2, 4, 3, 5], [2, 4, 3, 5], [0, 4, 1, 5], [0, 4, 1, 5], [0, 2, 1, 3], [0, 2, 1, 3]];
+    const v: V3[] = [], f: number[][] = [], ids = new Map<number, number>();
+    // The point on edge a-b, a fifth of the way from a, nudged a little so no two faces are quite alike.
+    const pt = (a: number, b: number) => {
+      const id = a * 6 + b;
+      if (!ids.has(id)) {
+        const A = axes[a], B = axes[b], j = fract(Math.sin(id * 7.13) * 91.7) * 0.06 - 0.03;
+        ids.set(id, v.push([A[0] + (B[0] - A[0]) * 0.2 + j, A[1] + (B[1] - A[1]) * 0.2 - j, A[2] + (B[2] - A[2]) * 0.2 + j]) - 1);
+      }
+      return ids.get(id)!;
+    };
+    around.forEach((ring, a) => f.push(ring.map((b) => pt(a, b))));
+    for (const x of [0, 1]) for (const y of [2, 3]) for (const z of [4, 5]) f.push([pt(x, y), pt(y, x), pt(y, z), pt(z, y), pt(z, x), pt(x, z)]);
+    return outward(v.map((p) => rotX(rotZ(p, 0.35), 0.25)), f);
+  })(),
+  brilliant: (() => {
+    const m = faceted(ring(16, (a) => [Math.cos(a), Math.sin(a)]), 0.56, 0.34, 0.86);
+    return { ...m, v: m.v.map(([x, y, z]) => [x * 0.95, y * 0.95, z * 0.95] as V3) };
+  })(),
+  pear: (() => {
+    // Pear outline: a round end, then two gently curved sides meeting at the point (+x).
+    // 24 points, mirror-symmetric, with the point and the back of the round end on table corners.
+    const side = [[1.6, 0], [1.05, 0.42], [0.5, 1], [0, 1]];
+    const bez = (t: number): [number, number] => {
+      const u = 1 - t, w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+      return [0, 1].map((k) => side.reduce((sum, p, i) => sum + p[k] * w[i], 0)) as [number, number];
+    };
+    const o: [number, number][] = [];
+    for (let k = 0; k < 6; k++) o.push(bez(k / 6));
+    for (let k = 0; k < 12; k++) { const a = Math.PI / 2 + (k * Math.PI) / 12; o.push([Math.cos(a), Math.sin(a)]); }
+    for (let k = 0; k < 6; k++) { const [x, z] = bez(1 - k / 6); o.push([x, -z]); }
+    const m = faceted(o.map(([x, z]) => [x - 0.3, z]), 0.52, 0.26, 0.62, -0.25); // culet sits toward the round end
+    return outward(m.v.map(([x, y, z]) => [z * 0.72, x * 0.72, y * 0.72] as V3), m.f); // stood up, point on top
+  })(),
+};
+
+function hull(ps: [number, number][]) {
+  const p = [...ps].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const turn = (o: [number, number], a: [number, number], b: [number, number]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (pts: [number, number][]) => {
+    const out: [number, number][] = [];
+    for (const q of pts) { while (out.length >= 2 && turn(out[out.length - 2], out[out.length - 1], q) <= 0) out.pop(); out.push(q); }
+    return out.slice(0, -1);
+  };
+  return half(p).concat(half(p.reverse()));
+}
+
+let probe: CanvasRenderingContext2D | null = null;
+// Any CSS colour (hex, oklch, a theme variable's computed value) to RGB, by painting one pixel.
+function toRgb(color: string): RGB {
+  probe ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (!probe) return [128, 128, 128];
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = "#000";
+  probe.fillStyle = color;
+  probe.fillRect(0, 0, 1, 1);
+  const d = probe.getImageData(0, 0, 1, 1).data;
+  return [d[0], d[1], d[2]];
+}
+const rgba = (c: RGB, a: number) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${Math.max(0, Math.min(1, a))})`;
+const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+// Fully saturated hue, for the spectral "fire" a cut stone throws.
+const hue = (h: number): RGB => {
+  const ch = (n: number) => { const k = (n + h / 30) % 12; return 255 * (0.5 - 0.5 * Math.max(-1, Math.min(k - 3, 9 - k, 1))); };
+  return [ch(0), ch(8), ch(4)];
+};
+const WHITE: RGB = [255, 255, 255];
+const BLACK: RGB = [0, 0, 0];
+const easeIn = (t: number) => t * t * t;
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+
+const D = 14; // camera distance: far enough that the case does not flare
+const R = 1.55; // glass radius
+const TOP = 1.45; // glass top
+const BASE = -1.45; // base top
+const MORPH = 0.9; // seconds from one cut to the next
+const L1 = norm([-0.5, 0.8, 0.7]); // key light
+const L2 = norm([0.6, -0.7, 0.4]); // accent bounce from the base
+const L3 = norm([0.35, 0.9, 0.25]); // fire
+const HALF = norm([L1[0], L1[1], L1[2] + 1]);
+const HALF3 = norm([L3[0], L3[1], L3[2] + 1]);
+const DOWN = norm([0.25, -1, -0.2]); // direction the shadow is cast
+
+/** A gem drawn live in 3D on a canvas, inside a glass case with lasers. It turns on its own, drags like a model, and scrolls from one cut to the next. */
+export function FacetViewer({
+  chapters,
+  eyebrow,
+  hint = "Drag to turn, scroll to change the cut",
+  tint = "#8fd3ff",
+  accent = "#0ea5e9",
+  height = "640px",
+  spinSpeed = 0.5,
+  lasers = 7,
+  onChange,
+  className,
+  style,
+  ...props
+}: FacetViewerProps) {
+  const root = React.useRef<HTMLElement>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const inView = useInView(root);
+  const reduced = !!useReducedMotion();
+  const uid = React.useId();
+  const [active, setActive] = React.useState(0);
+  const [touched, setTouched] = React.useState(false);
+  const [dragging, setDragging] = React.useState(false);
+  const activeRef = React.useRef(0);
+  // Scene state lives in a ref so the draw loop never re-renders React.
+  const st = React.useRef({ yaw: 0.5, vel: 0, pitch: 0, from: 0, to: 0, p: 1, time: 0 });
+  const drag = React.useRef<{ x: number; y: number; yaw: number; lx: number; lt: number; moved: boolean } | null>(null);
+  const changed = React.useRef(onChange);
+  React.useEffect(() => { changed.current = onChange; }, [onChange]);
+
+  const goTo = React.useCallback((k: number) => {
+    const s = st.current;
+    if (k < 0 || k >= chapters.length || k === activeRef.current) return 0;
+    s.from = s.p < 0.5 ? s.from : s.to; // mid-way out of a cut, keep shrinking that one
+    s.to = k;
+    s.p = reduced ? 1 : 0;
+    activeRef.current = k;
+    setActive(k);
+    changed.current?.(k);
+    return reduced ? 0 : MORPH * 1000;
+  }, [chapters.length, reduced]);
+
+  // Draw loop, only while on screen.
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx || !inView) return;
+    let raf = 0, last = performance.now(), frame = 0, w = 0, h = 0, dpr = 1, fg: RGB = WHITE, dark = true;
+    const tintC = toRgb(tint), acc = toRgb(accent);
+    const size = () => {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(2, devicePixelRatio || 1);
+      w = r.width; h = r.height;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const ro = new ResizeObserver(size);
+    ro.observe(canvas);
+    size();
+    const beams = Array.from({ length: lasers }, (_, i) => ({ a: i * 2.39996 + 0.4, y: -0.9 + ((i * 0.618) % 1) * 2.1, ph: i * 1.3, sp: 0.55 + (i % 4) * 0.12, trail: [] as V3[] }));
+    let traced: Mesh | null = null;
+    const motes = Array.from({ length: 26 }, (_, i) => ({ a: i * 2.4, r: 0.2 + ((i * 0.53) % 1) * 1.2, y: (i * 0.37) % 1, sp: 0.03 + ((i * 0.29) % 1) * 0.06, tw: i * 1.3 }));
+
+    const step = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (frame++ % 60 === 0) { fg = toRgb(getComputedStyle(canvas).color); dark = fg[0] + fg[1] + fg[2] > 384; } // theme can change at any time
+      const s = st.current;
+      const flash = s.p < 1 ? Math.sin(Math.PI * s.p) : 0;
+      if (!drag.current) {
+        s.yaw += ((reduced ? 0 : spinSpeed) + s.vel + flash * 6) * dt;
+        s.vel *= Math.exp(-dt * 2.5);
+        s.pitch *= Math.exp(-dt * 5);
+      }
+      if (s.p < 1) s.p = Math.min(1, s.p + dt / MORPH);
+      if (!reduced) s.time += dt;
+
+      const S = Math.min(w / 5.6, h / 6.6), cx = w * (w > 900 ? 0.56 : 0.5), cy = h * 0.46, pitch = 0.38 + s.pitch;
+      const bob = Math.sin(s.time * 1.3) * 0.05;
+      const glow = dark ? "lighter" : "source-over";
+      const proj = (q: V3) => { const k = D / (D - q[2]); return [cx + q[0] * k * S, cy - q[1] * k * S, q[2]] as const; };
+      const P = (p: V3) => proj(rotX(p, pitch));
+      const ringPts = (y: number, r: number) => ring(72, (a) => [Math.cos(a) * r, Math.sin(a) * r]).map(([x, z]) => P([x, y, z]));
+      const path = (pts: readonly (readonly number[])[]) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); };
+      const line = (a: readonly number[], b: readonly number[]) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); };
+      // Half of a ring: the part nearer the viewer, or the part behind.
+      const arc = (pts: (readonly number[])[], front: boolean) => {
+        ctx.beginPath();
+        let on = false;
+        for (let i = 0; i <= pts.length; i++) {
+          const p = pts[i % pts.length];
+          if (p[2] >= 0 === front) { if (on) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); on = true; } else on = false;
+        }
+        ctx.stroke();
+      };
+      // The run of ring points from a to b that passes over the top (or under the bottom) of the ellipse.
+      const along = (pts: (readonly number[])[], a: readonly number[], b: readonly number[], upper: boolean) => {
+        const i = pts.indexOf(a), j = pts.indexOf(b), n = pts.length;
+        const fwd = Array.from({ length: ((j - i + n) % n) + 1 }, (_, t) => pts[(i + t) % n]);
+        const back = Array.from({ length: ((i - j + n) % n) + 1 }, (_, t) => pts[(i - t + n) % n]);
+        const avg = (r: (readonly number[])[]) => r.reduce((s, p) => s + p[1], 0) / r.length;
+        return avg(fwd) < avg(back) === upper ? fwd : back;
+      };
+      const ext = (pts: (readonly number[])[]) => pts.reduce(([l, r], p) => [p[0] < l[0] ? p : l, p[0] > r[0] ? p : r], [pts[0], pts[0]]);
+      const blob = (x: number, y: number, r: number, squash: number, c: RGB, a: number) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(1, squash);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+        g.addColorStop(0, rgba(c, a));
+        g.addColorStop(1, rgba(c, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Backdrop: a soft pool of light behind the case
+      blob(cx, cy - S * 0.6, Math.max(w, h) * 0.5, 1, acc, dark ? 0.1 : 0.05);
+
+      // Floor: contact shadow, then the light the base throws
+      const [fx, fy] = P([0, BASE - 0.32, 0]);
+      blob(fx, fy + S * 0.05, S * 2.3, 0.3, BLACK, dark ? 0.6 : 0.3);
+      blob(fx, fy, S * 2.9, 0.32, acc, (dark ? 0.28 : 0.16) + flash * 0.2);
+
+      // Base: a machined puck with a lit ring
+      const puckTop: RGB = dark ? [24, 28, 37] : [46, 52, 64];
+      const puckSide = mix(puckTop, BLACK, 0.35);
+      const bTop = ringPts(BASE, 1.72), bBot = ringPts(BASE - 0.3, 1.72);
+      const [tl, tr] = ext(bTop), [bl, br] = ext(bBot);
+      ctx.fillStyle = rgba(puckSide, 1);
+      path(bBot); ctx.fill();
+      const side = ctx.createLinearGradient(bl[0], 0, br[0], 0);
+      side.addColorStop(0, rgba(mix(puckSide, BLACK, 0.3), 1));
+      side.addColorStop(0.35, rgba(mix(puckSide, WHITE, 0.08), 1));
+      side.addColorStop(1, rgba(mix(puckSide, BLACK, 0.4), 1));
+      ctx.fillStyle = side;
+      path([tl, bl, br, tr]); ctx.fill();
+      const [px, py] = P([0, BASE, 0]);
+      const top = ctx.createRadialGradient(px, py, 0, px, py, S * 1.9);
+      top.addColorStop(0, rgba(mix(puckTop, acc, 0.14), 1));
+      top.addColorStop(1, rgba(puckTop, 1));
+      ctx.fillStyle = top;
+      path(bTop); ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = rgba(WHITE, 0.14);
+      arc(bTop, true); // bevel catching the light
+      ctx.fillStyle = rgba(acc, 0.14 + flash * 0.2);
+      path(ringPts(BASE + 0.01, R)); ctx.fill();
+      ctx.save();
+      ctx.shadowColor = rgba(acc, 0.9);
+      ctx.shadowBlur = 16;
+      ctx.strokeStyle = rgba(mix(acc, WHITE, 0.3), 0.9);
+      ctx.lineWidth = 2;
+      path(ringPts(BASE + 0.01, 1.62)); ctx.stroke();
+      ctx.restore();
+
+      // The stone's pose: shrink out of the old cut, grow into the new one
+      const out = s.p < 0.5;
+      const k = s.p >= 1 ? 1 : out ? 1 - 0.85 * easeIn(s.p * 2) : 0.15 + 0.85 * easeOut((s.p - 0.5) * 2);
+      const cut = chapters[out ? s.from : s.to]?.cut ?? "brilliant", frost = cut === "rough"; // rough stone: matte, no fire
+      const mesh = MESHES[cut];
+      const world = mesh.v.map((p) => { const q = rotY(p, s.yaw); return [q[0] * k, q[1] * k + bob, q[2] * k] as V3; });
+
+      // Shadow the stone casts on the base, and the coloured light it bends onto it
+      const shadow = hull(world.map((p) => { const t = (BASE + 0.005 - p[1]) / DOWN[1]; const q = P([p[0] + DOWN[0] * t, BASE + 0.005, p[2] + DOWN[2] * t]); return [q[0], q[1]]; }));
+      // Only the blurred shadow of the shape is kept: the shape itself is drawn far off canvas.
+      ctx.save();
+      ctx.shadowColor = rgba(BLACK, (dark ? 0.7 : 0.35) * k);
+      ctx.shadowBlur = 10 * dpr;
+      ctx.shadowOffsetX = 10000 * dpr;
+      ctx.translate(-10000, 0);
+      ctx.fillStyle = "#000";
+      path(shadow); ctx.fill();
+      ctx.restore();
+      const sc = shadow.reduce((a, p) => [a[0] + p[0] / shadow.length, a[1] + p[1] / shadow.length], [0, 0]);
+      ctx.save();
+      ctx.globalCompositeOperation = glow;
+      for (let i = 0; i < 6; i++) {
+        const a = s.yaw * 0.9 + i * 1.047, rr = (0.25 + 0.2 * Math.sin(i * 2.1 + s.yaw)) * S;
+        blob(sc[0] + Math.cos(a) * rr, sc[1] + Math.sin(a) * rr * 0.37, S * (0.12 + (i % 3) * 0.04), 0.4, mix(hue((i * 60 + s.yaw * 50) % 360), WHITE, 0.5), (dark ? 0.22 : 0.12) * k);
+      }
+      ctx.restore();
+
+      // Back of the glass: rim and a faint tint where the wall is seen edge-on
+      const gTop = ringPts(TOP, R), gTopIn = ringPts(TOP, R * 0.975), gBot = ringPts(BASE + 0.02, R);
+      const [l1, r1] = ext(gTop), [l2, r2] = ext(gBot);
+      const body = ctx.createLinearGradient(l1[0], 0, r1[0], 0);
+      body.addColorStop(0, rgba(fg, 0.07));
+      body.addColorStop(0.12, rgba(fg, 0.015));
+      body.addColorStop(0.88, rgba(fg, 0.015));
+      body.addColorStop(1, rgba(fg, 0.07));
+      ctx.fillStyle = body;
+      path([...along(gTop, l1, r1, true), ...along(gBot, r2, l2, false)]); // the case's outline
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = rgba(fg, 0.14);
+      arc(gTop, false);
+      arc(gTopIn, false);
+      arc(gBot, false);
+
+      // Lasers are fixed on the glass. Each sweeps up and down the stone and stops where its ray meets the surface,
+      // so the hit point rides over every facet, curve and bulge and leaves a short trace that turns with the stone.
+      if (traced !== mesh) { beams.forEach((b) => (b.trail.length = 0)); traced = mesh; }
+      let lo = Infinity, hi = -Infinity;
+      for (const p of world) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
+      const hitAt = (o: V3, d: V3) => {
+        let best = Infinity;
+        for (const f of mesh.f) for (let i = 1; i < f.length - 1; i++) {
+          const a = world[f[0]], e1 = sub(world[f[i]], a), e2 = sub(world[f[i + 1]], a);
+          const pv = cross(d, e2), det = dot(e1, pv);
+          if (Math.abs(det) < 1e-9) continue;
+          const tv = sub(o, a), u = dot(tv, pv) / det;
+          if (u < 0 || u > 1) continue;
+          const qv = cross(tv, e1), w = dot(d, qv) / det;
+          if (w < 0 || u + w > 1) continue;
+          const t = dot(e2, qv) / det;
+          if (t > 1e-4 && t < best) best = t;
+        }
+        return best;
+      };
+      const shots = beams.map((b, i) => {
+        const E: V3 = [Math.cos(b.a) * R, b.y, Math.sin(b.a) * R];
+        const T: V3 = [0, (lo + hi) / 2 + (hi - lo) * 0.42 * Math.sin(s.time * b.sp + b.ph), 0];
+        const d = norm(sub(T, E)), t = hitAt(E, d);
+        const H: V3 | null = t < Infinity ? [E[0] + d[0] * t, E[1] + d[1] * t, E[2] + d[2] * t] : null;
+        if (H && k > 0.05) b.trail.push(rotY([H[0] / k, (H[1] - bob) / k, H[2] / k], -s.yaw)); // kept in the stone's own frame
+        else b.trail.shift();
+        if (b.trail.length > 26) b.trail.shift();
+        const al = ((reduced ? 0.55 : 0.45 + 0.2 * Math.sin(s.time * 2.6 + i * 1.7)) + flash * 0.5) * (dark ? 1 : 1.6); // no additive glow on light backgrounds
+        return { b, E, end: H ?? T, H, al, front: E[2] > 0 };
+      });
+      const drawShot = ({ b, E, end, H, al }: (typeof shots)[number]) => {
+        const from = P(E), to = P(end);
+        const tr = b.trail.map((q) => { const r = rotY(q, s.yaw); return P([r[0] * k, r[1] * k + bob, r[2] * k]); });
+        ctx.lineWidth = 1.6;
+        for (let j = 1; j < tr.length; j++) { ctx.strokeStyle = rgba(mix(acc, WHITE, 0.5), (j / tr.length) * 0.8 * al); line(tr[j - 1], tr[j]); }
+        ctx.strokeStyle = rgba(acc, al * 0.25);
+        ctx.lineWidth = 4;
+        line(from, to);
+        ctx.strokeStyle = rgba(mix(acc, WHITE, dark ? 0.5 : 0), al);
+        ctx.lineWidth = 1;
+        line(from, to);
+        blob(from[0], from[1], 7, 1, acc, al * 0.8); // emitter on the glass
+        ctx.fillStyle = rgba(mix(acc, WHITE, 0.7), 1);
+        ctx.beginPath();
+        ctx.arc(from[0], from[1], 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        if (H) { blob(to[0], to[1], 9, 1, acc, al); blob(to[0], to[1], 3.5, 1, WHITE, Math.min(1, al * 1.4)); }
+      };
+
+      // A column of light up the middle, the beams behind the stone, dust in the light
+      ctx.save();
+      ctx.globalCompositeOperation = glow;
+      ctx.lineCap = "round";
+      const c0 = P([0, BASE, 0]), c1 = P([0, TOP, 0]);
+      const col = ctx.createLinearGradient(c0[0], c0[1], c1[0], c1[1]);
+      col.addColorStop(0, rgba(acc, 0.55));
+      col.addColorStop(1, rgba(acc, 0));
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 3;
+      line(c0, c1);
+      shots.filter((x) => !x.front).forEach(drawShot);
+      for (const m of motes) {
+        const t = (m.y + s.time * m.sp) % 1, a = m.a + s.time * 0.05;
+        const p = P([Math.cos(a) * m.r, BASE + 0.1 + t * (TOP - BASE - 0.2), Math.sin(a) * m.r]);
+        ctx.fillStyle = rgba(dark ? mix(acc, WHITE, 0.6) : acc, (0.25 + 0.3 * Math.sin(s.time * 2 + m.tw)) * Math.sin(Math.PI * t));
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 1.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const [hx, hy] = P([0, bob, 0]);
+      blob(hx, hy, S * 0.75, 1, acc, (dark ? 0.2 : 0.1) + flash * 0.3);
+      ctx.restore();
+
+      // The stone. Back faces first: they read as light bouncing inside it.
+      const cam: V3 = [0, 0, D];
+      const faces = mesh.f
+        .map((f, i) => {
+          const pts = f.map((j) => rotX(world[j], pitch)), c = mean(pts);
+          const n = norm(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])));
+          return { pts, n, c, h: mesh.h[i], front: dot(n, sub(cam, c)) > 0 };
+        })
+        .sort((a, b) => a.c[2] - b.c[2]);
+      const glints: { x: number; y: number; s: number }[] = [];
+      ctx.lineJoin = "round";
+      for (const front of [false, true]) {
+        for (const f of faces) {
+          if (f.front !== front) continue;
+          const n: V3 = front ? f.n : [-f.n[0], -f.n[1], -f.n[2]];
+          const diff = Math.max(0, dot(n, L1));
+          const spec = Math.pow(Math.max(0, dot(n, HALF)), 28) * (frost ? 0.35 : 1);
+          const rim = Math.pow(Math.max(0, dot(n, L2)), 3);
+          const fire = !frost && f.h > 0.65 ? Math.pow(Math.max(0, dot(n, HALF3)), 20) : 0; // only some facets throw colour, as in a real stone
+          let c = mix(mix(tintC, BLACK, front ? 0.6 : 0.7), tintC, (front ? 0.25 : 0.2) + 0.75 * diff);
+          c = mix(c, acc, rim * 0.45);
+          c = mix(c, hue((f.h * 360 + s.yaw * 70) % 360), fire * (front ? 0.5 : 0.6));
+          c = mix(c, WHITE, Math.min(1, spec * 0.9) + (frost ? 0.2 : 0));
+          const pts = f.pts.map(proj);
+          path(pts);
+          if (front) {
+            // Each facet is a polished plane: lighter where it faces up, darker toward its lower edge.
+            const top = pts.reduce((a, p) => (p[1] < a[1] ? p : a)), bottom = pts.reduce((a, p) => (p[1] > a[1] ? p : a));
+            const g = ctx.createLinearGradient(top[0], top[1], bottom[0], bottom[1]);
+            g.addColorStop(0, rgba(mix(c, WHITE, 0.22), frost ? 0.86 : 0.7));
+            g.addColorStop(1, rgba(mix(c, BLACK, 0.18), frost ? 0.86 : 0.7));
+            ctx.fillStyle = g;
+          } else ctx.fillStyle = rgba(c, frost ? 0.5 : 0.38);
+          ctx.fill();
+          const edgeOn = 1 - Math.abs(dot(f.n, norm(sub(cam, f.c))));
+          ctx.lineWidth = front ? 0.9 : 0.6;
+          ctx.strokeStyle = front ? rgba(mix(tintC, WHITE, 0.8), frost ? 0.1 + 0.3 * edgeOn : 0.16 + 0.55 * edgeOn * edgeOn + spec * 0.6) : rgba(mix(tintC, BLACK, 0.4), 0.2);
+          ctx.stroke();
+          if (front && !frost && spec > 0.6) glints.push({ x: proj(f.c)[0], y: proj(f.c)[1], s: spec });
+        }
+      }
+      // A few bright glints where facets catch the key light
+      ctx.save();
+      ctx.globalCompositeOperation = glow;
+      glints.sort((a, b) => b.s - a.s).slice(0, 3).forEach((g, i) => {
+        const r = (6 + 6 * g.s) * k, tw = reduced ? 1 : 0.75 + 0.25 * Math.sin(s.time * 5 + i * 2);
+        blob(g.x, g.y, r * 0.9, 1, WHITE, 0.8 * g.s * tw);
+        ctx.strokeStyle = rgba(WHITE, 0.9 * g.s * tw);
+        ctx.lineWidth = 1;
+        line([g.x - r * 1.6, g.y], [g.x + r * 1.6, g.y]);
+        line([g.x, g.y - r * 1.6], [g.x, g.y + r * 1.6]);
+      });
+      ctx.restore();
+
+      // Beams in front of the stone
+      ctx.save();
+      ctx.globalCompositeOperation = glow;
+      ctx.lineCap = "round";
+      shots.filter((x) => x.front).forEach(drawShot);
+      ctx.restore();
+
+      // Flash while the cut changes
+      if (flash > 0) blob(hx, hy, S * 1.4, 1, mix(acc, WHITE, 0.6), flash * 0.55);
+
+      // Front of the glass: rim, walls and two reflections running down it
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = rgba(fg, 0.35);
+      arc(gTop, true);
+      ctx.strokeStyle = rgba(fg, 0.18);
+      arc(gTopIn, true);
+      ctx.strokeStyle = rgba(fg, 0.28);
+      arc(gBot, true);
+      ctx.strokeStyle = rgba(fg, 0.2);
+      line(l1, l2);
+      line(r1, r2);
+      const streak = (ang: number, width: number, alpha: number) => {
+        const a = P([Math.cos(ang) * R, TOP - 0.1, Math.sin(ang) * R]), b = P([Math.cos(ang) * R, BASE + 0.1, Math.sin(ang) * R]);
+        const g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+        g.addColorStop(0, rgba(fg, 0));
+        g.addColorStop(0.25, rgba(fg, alpha));
+        g.addColorStop(0.75, rgba(fg, alpha * 0.5));
+        g.addColorStop(1, rgba(fg, 0));
+        ctx.strokeStyle = g;
+        ctx.lineWidth = width;
+        line(a, b);
+      };
+      streak(2.25, 12, 0.05);
+      streak(2.1, 1.5, 0.3);
+      streak(0.7, 4, 0.07);
+
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, [inView, reduced, tint, accent, spinSpeed, lasers, chapters]);
+
+  // Vertical scroll: one gesture moves one cut; on the first or last cut it goes back to the page.
+  // Sideways scroll (trackpad) turns the stone.
+  React.useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let sum = 0, lock = 0;
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return;
+      const unit = e.deltaMode === 1 ? 16 : 1;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        st.current.yaw -= e.deltaX * unit * 0.008;
+        setTouched(true);
+        return;
+      }
+      const now = performance.now();
+      if (now < lock) { e.preventDefault(); lock = Math.max(lock, now + 120); return; } // swallow trackpad inertia
+      const d = e.deltaY * unit, dir = Math.sign(d), next = activeRef.current + dir;
+      if (!dir || next < 0 || next >= chapters.length) { sum = 0; return; }
+      e.preventDefault();
+      if (Math.sign(sum) !== dir) sum = 0;
+      sum += d;
+      if (Math.abs(sum) < 40) return;
+      sum = 0;
+      setTouched(true);
+      lock = now + Math.max(500, goTo(next));
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  }, [chapters.length, goTo]);
+
+  function down(e: React.PointerEvent<HTMLElement>) {
+    if (e.button !== 0 || (e.target as Element).closest("button,a")) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, y: e.clientY, yaw: st.current.yaw, lx: e.clientX, lt: e.timeStamp, moved: false };
+  }
+  function move(e: React.PointerEvent<HTMLElement>) {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) < 4) return;
+    if (!d.moved) { d.moved = true; setDragging(true); setTouched(true); }
+    const s = st.current;
+    s.yaw = d.yaw + dx * 0.012;
+    s.pitch = Math.max(-0.3, Math.min(0.3, dy * 0.003));
+    const v = ((e.clientX - d.lx) * 0.012) / (Math.max(1, e.timeStamp - d.lt) / 1000);
+    s.vel = Math.max(-12, Math.min(12, s.vel * 0.5 + v * 0.5));
+    d.lx = e.clientX;
+    d.lt = e.timeStamp;
+  }
+  function up(e: React.PointerEvent<HTMLElement>) {
+    const d = drag.current;
+    drag.current = null;
+    setDragging(false);
+    if (d && e.timeStamp - d.lt > 80) st.current.vel = 0; // held still before letting go: no throw
+  }
+  function key(e: React.KeyboardEvent) {
+    const k = e.key;
+    if (k === "ArrowDown" || k === "PageDown") goTo(activeRef.current + 1);
+    else if (k === "ArrowUp" || k === "PageUp") goTo(activeRef.current - 1);
+    else if (k === "ArrowLeft" || k === "ArrowRight") st.current.vel += k === "ArrowLeft" ? -4 : 4;
+    else return;
+    e.preventDefault();
+    setTouched(true);
+  }
+
+  const c = chapters[active];
+  if (!c) return null;
+
+  return (
+    <section
+      ref={root}
+      aria-roledescription="carousel"
+      aria-label="Gem viewer"
+      tabIndex={0}
+      {...props}
+      data-drag={dragging || undefined}
+      onKeyDown={key}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+      style={{ height, ...style }}
+      className={cn(
+        "@container relative isolate cursor-grab touch-pan-y select-none overflow-hidden rounded-3xl border border-border bg-card text-card-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring data-[drag]:cursor-grabbing",
+        className,
+      )}
+    >
+      <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full text-foreground" />
+
+      <div className="pointer-events-none absolute inset-x-6 top-6 @2xl:inset-x-auto @2xl:left-14 @2xl:top-14 @2xl:max-w-[34ch]">
+        {eyebrow && <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">{eyebrow}</p>}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -8, filter: "blur(4px)" }}
+            transition={{ duration: reduced ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+          >
+            <h2 className="mt-3 text-3xl font-semibold tracking-tighter @2xl:text-5xl">{c.title}</h2>
+            {c.description && <p className="mt-3 text-sm leading-relaxed text-muted-foreground @2xl:text-base">{c.description}</p>}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <nav aria-label="Cuts" className="absolute inset-x-0 bottom-5 flex justify-center px-4">
+        <ul className="flex gap-1 rounded-full border border-border bg-background/70 p-1 shadow-sm backdrop-blur">
+          {chapters.map((ch, k) => (
+            <li key={k}>
+              <button
+                type="button"
+                aria-current={k === active}
+                onClick={() => { setTouched(true); goTo(k); }}
+                className="relative z-0 rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[current=true]:text-background"
+              >
+                {k === active && (
+                  <motion.span
+                    layoutId={`${uid}-pill`}
+                    className="absolute inset-0 -z-10 rounded-full bg-foreground"
+                    transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 34 }}
+                  />
+                )}
+                {ch.label ?? ch.title}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {hint && (
+        <motion.div
+          aria-hidden
+          animate={{ opacity: touched ? 0 : 1 }}
+          transition={{ duration: 0.4 }}
+          className="pointer-events-none absolute bottom-[4.25rem] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-xs text-muted-foreground"
+        >
+          <MoveHorizontal className="size-3.5" />
+          {hint}
+        </motion.div>
+      )}
+      <span className="sr-only" aria-live="polite">{`Cut ${active + 1} of ${chapters.length}: ${c.title}`}</span>
+    </section>
+  );
+}
+37:["$","$L3f",null,{"slug":"facet-viewer","name":"Facet Viewer","theme":"dark","component":"$40","demo":"import { FacetViewer, type FacetChapter } from \"./component\";\n\nconst cuts: FacetChapter[] = [\n  { cut: \"rough\", label: \"Rough\", title: \"Rough diamond\", description: \"Every stone starts as a rough octahedron. We map its inclusions before the first cut.\" },\n  { cut: \"brilliant\", label: \"Brilliant\", title: \"Round brilliant\", description: \"Fifty-seven facets, set at angles that send light back up through the table.\" },\n  { cut: \"pear\", label: \"Pear\", title: \"Pear cut\", description: \"A softer outline that keeps the sparkle of a brilliant and lengthens the hand.\" },\n];\n\nexport default function Demo() {\n  return (\n    <main className=\"min-h-screen bg-background p-4 text-foreground sm:p-8\">\n      <FacetViewer chapters={cuts} eyebrow=\"Facet Atelier · The cut\" aria-label=\"From rough crystal to pear cut\" className=\"mx-auto max-w-6xl\" />\n    </main>\n  );\n}\n","assets":[]}]
+30:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+41:I[27201,["$2"],"IconMark"]
+34:[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L41","3",{}]]
+39:null

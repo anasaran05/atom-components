@@ -1,0 +1,346 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T2e76,"use client";
+
+import * as React from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface LoopItem {
+  title: string;
+  image: string;
+  description: string;
+  tags?: string[];
+  year?: string;
+}
+
+export interface InfinityLoopProps extends React.ComponentProps<"section"> {
+  items: LoopItem[];
+  /** Idle drift along the track, in cards per second; 0 turns it off. */
+  speed?: number;
+}
+
+type View = "loop" | "index";
+
+const ROW = 84; // px per title in the index
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+
+/** Figure eight: x and y draw the ∞ on screen, z puts one pass of the crossing in front of the other. */
+const track = (t: number, w: number, h: number) => ({
+  x: Math.sin(t) * w * 0.39,
+  y: (Math.sin(2 * t) / 2) * h * 0.46,
+  z: Math.cos(t),
+});
+
+const ring = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+export function InfinityLoop({ items, speed = 0.35, className, ...props }: InfinityLoopProps) {
+  const [view, setView] = React.useState<View>("loop");
+  const [front, setFront] = React.useState(0);
+  const [open, setOpen] = React.useState<number | null>(null);
+  const [size, setSize] = React.useState({ w: 0, h: 0 });
+  const stage = React.useRef<HTMLDivElement>(null);
+  const nodes = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const motion = React.useRef({ pos: 0, target: 0, hold: false });
+  const drag = React.useRef<{ at: number; step: number; moved: boolean } | null>(null);
+  const reduce = useReducedMotion();
+  const inView = useInView(stage);
+
+  const n = items.length;
+  // Repeat short lists so the track and the index never show a gap.
+  const count = n * Math.max(1, Math.ceil(16 / Math.max(1, n)));
+
+  React.useEffect(() => {
+    const el = stage.current!;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    // React's onWheel is passive, so the page would scroll away underneath.
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      motion.current.target += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / 200;
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("wheel", wheel);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (!inView || !n) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const m = motion.current;
+      if (!m.hold && !drag.current && open === null) {
+        if (view === "loop" && !reduce) m.target += speed * dt;
+        // The index settles on a whole row.
+        if (view === "index") m.target += (Math.round(m.target) - m.target) * Math.min(1, dt * 4);
+      }
+      m.pos += (m.target - m.pos) * (reduce ? 1 : Math.min(1, dt * 8));
+
+      nodes.current.forEach((el, i) => {
+        if (!el) return;
+        if (view === "loop") {
+          const p = track(((i - m.pos) / count) * Math.PI * 2, size.w, size.h);
+          const depth = (p.z + 1) / 2;
+          el.style.transform = `translate(-50%,-50%) translate3d(${p.x}px,${p.y}px,0) scale(${0.4 + 0.6 * depth ** 1.5})`;
+          el.style.opacity = String(0.25 + 0.75 * depth);
+          el.style.zIndex = String(Math.round(depth * 100));
+        } else {
+          const d = mod(i - m.pos + count / 2, count) - count / 2;
+          el.style.transform = `translateY(calc(-50% + ${d * ROW}px))`;
+          el.style.opacity = String(Math.max(0, 1 - Math.abs(d) / 3.6));
+          el.style.zIndex = "1";
+        }
+      });
+      setFront(mod(Math.round(m.pos), n));
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [view, open, inView, reduce, speed, size, n, count]);
+
+  /** Bring card i to the front by the shortest way round. */
+  const goTo = (i: number) => {
+    const m = motion.current;
+    m.target += mod(i - m.target + count / 2, count) - count / 2;
+  };
+
+  const path = Array.from({ length: 97 }, (_, i) => {
+    const p = track((i / 96) * Math.PI * 2, size.w, size.h);
+    return `${i ? "L" : "M"}${(size.w / 2 + p.x).toFixed(1)} ${(size.h / 2 + p.y).toFixed(1)}`;
+  }).join("");
+
+  const current = items[front];
+
+  return (
+    <section className={cn("relative flex h-dvh min-h-[560px] w-full flex-col overflow-hidden bg-background text-foreground", className)} {...props}>
+      <div role="group" aria-label="View" className="relative z-[200] mx-auto mt-6 flex rounded-full border border-border bg-card p-1 text-sm">
+        {(["loop", "index"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={view === v}
+            onClick={() => setView(v)}
+            className={cn("rounded-full px-4 py-1.5 capitalize transition-colors", ring, view === v ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+
+      <div
+        ref={stage}
+        role="group"
+        aria-label="Projects. Scroll, drag or use the arrow keys to move through them."
+        className="relative flex-1 cursor-grab touch-none select-none active:cursor-grabbing"
+        onKeyDown={(e) => {
+          const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          motion.current.target = Math.round(motion.current.target) + step;
+        }}
+        onPointerDown={(e) => {
+          drag.current = { at: view === "loop" ? e.clientX : e.clientY, step: 0, moved: false };
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          if (!d) return;
+          const at = view === "loop" ? e.clientX : e.clientY;
+          if (!d.moved) {
+            if (Math.abs(at - d.at) < 5) return;
+            d.moved = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }
+          d.step = (d.at - at) / (view === "loop" ? 140 : ROW);
+          motion.current.target += d.step;
+          d.at = at;
+        }}
+        onPointerUp={() => {
+          if (drag.current?.moved) motion.current.target += drag.current.step * 6; // fling
+          // Cleared late, so the click that ends a drag can still see it.
+          setTimeout(() => (drag.current = null));
+        }}
+        onPointerCancel={() => (drag.current = null)}
+      >
+        {view === "loop" && (
+          <svg aria-hidden className="pointer-events-none absolute inset-0 size-full">
+            <path d={path} fill="none" className="stroke-border" strokeWidth={1.5} strokeDasharray="2 7" />
+          </svg>
+        )}
+
+        {Array.from({ length: n ? count : 0 }, (_, i) => {
+          const item = items[i % n];
+          const copy = i >= n;
+          return (
+            <button
+              key={`${view}-${i}`}
+              ref={(el) => {
+                nodes.current[i] = el;
+              }}
+              type="button"
+              tabIndex={copy ? -1 : 0}
+              aria-hidden={copy || undefined}
+              aria-label={`Open ${item.title}`}
+              onClick={() => !drag.current?.moved && setOpen(i % n)}
+              onFocus={(e) => e.currentTarget.matches(":focus-visible") && goTo(i)}
+              onPointerEnter={() => (motion.current.hold = true)}
+              onPointerLeave={() => (motion.current.hold = false)}
+              className={cn(
+                "absolute opacity-0",
+                ring,
+                view === "loop"
+                  ? "left-1/2 top-1/2 aspect-[4/5] w-[clamp(96px,15vw,200px)] rounded-2xl border border-border bg-card p-1.5 shadow-xl"
+                  : "inset-x-0 top-1/2 flex items-center justify-between gap-4 border-b border-border px-6 text-left sm:px-10",
+              )}
+              style={view === "index" ? { height: ROW } : undefined}
+            >
+              {view === "loop" ? (
+                <img src={item.image} alt="" draggable={false} className="size-full rounded-xl object-cover" />
+              ) : (
+                <>
+                  <span className={cn("truncate text-3xl font-semibold tracking-tight transition-transform sm:text-5xl", i % n === front ? "translate-x-4" : "text-muted-foreground")}>
+                    {item.title}
+                  </span>
+                  <img
+                    src={item.image}
+                    alt=""
+                    draggable={false}
+                    className={cn("h-16 w-24 shrink-0 rounded-lg object-cover transition duration-300", i % n === front ? "scale-100 opacity-100" : "scale-75 opacity-0")}
+                  />
+                </>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {current && (
+        <p aria-hidden className={cn("pointer-events-none pb-8 text-center transition-opacity", view === "index" && "opacity-0")}>
+          <span className="block text-xl font-semibold tracking-tight">{current.title}</span>
+          <span className="text-sm text-muted-foreground">{current.tags?.join(" · ")}</span>
+        </p>
+      )}
+
+      {open !== null && <Project item={items[open]} onClose={() => setOpen(null)} />}
+    </section>
+  );
+}
+
+/** The opened project. A native modal gives focus trapping and Escape for free. */
+function Project({ item, onClose }: { item: LoopItem; onClose: () => void }) {
+  const dialog = React.useRef<HTMLDialogElement>(null);
+  const reel = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    dialog.current?.showModal();
+    const el = reel.current!;
+    el.scrollTop = el.scrollHeight / 3; // start on the middle copy
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      onClose={onClose}
+      aria-label={item.title}
+      className="m-0 h-dvh max-h-none w-screen max-w-none bg-background p-0 text-foreground backdrop:bg-background"
+    >
+      <div className="grid h-full grid-rows-[auto_1fr] md:grid-cols-[minmax(280px,2fr)_3fr] md:grid-rows-1">
+        <div className="flex flex-col gap-4 p-6 md:justify-between md:p-12">
+          <button
+            type="button"
+            onClick={() => dialog.current?.close()}
+            className={cn("flex w-fit items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm hover:bg-muted", ring)}
+          >
+            <X className="size-4" aria-hidden /> Close
+          </button>
+          <div className="space-y-4">
+            <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">{item.title}</h2>
+            <p className="max-w-md leading-relaxed text-muted-foreground">{item.description}</p>
+          </div>
+          <p className="text-sm tabular-nums text-muted-foreground">{[...(item.tags ?? []), item.year].filter(Boolean).join(" · ")}</p>
+        </div>
+
+        {/* Three copies of the image; the scroll position jumps back one copy near either end, so it never ends. */}
+        <div
+          ref={reel}
+          tabIndex={0}
+          aria-label={`${item.title} images`}
+          className={cn("min-h-0 overflow-y-auto px-6 [scrollbar-width:none] md:px-12", ring)}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            const third = el.scrollHeight / 3;
+            if (el.scrollTop < third * 0.5) el.scrollTop += third;
+            else if (el.scrollTop > third * 1.5) el.scrollTop -= third;
+          }}
+        >
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="pb-4">
+              <img src={item.image} alt={i === 1 ? item.title : ""} className="mx-auto aspect-[4/5] w-full max-w-lg rounded-2xl object-cover" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </dialog>
+  );
+}
+15:T729,import { InfinityLoop, type LoopItem } from "./component";
+
+// Atom SE's own hero artwork.
+const ITEMS: LoopItem[] = [
+  { title: "Deep Orbit", image: "/atom-components/library-file/infinity-loop/card1.webp", description: "A flight concept held against the rings of a giant planet.", tags: ["Art direction", "3D"], year: "2026" },
+  { title: "Glass Core", image: "/atom-components/library-file/infinity-loop/card2.webp", description: "A system drawn as glass parts that come apart and fit back.", tags: ["Identity", "3D"], year: "2026" },
+  { title: "Loose Keys", image: "/atom-components/library-file/infinity-loop/card3.webp", description: "A spiral of keyboards for a launch about building faster.", tags: ["Campaign", "Product"], year: "2026" },
+  { title: "The Claw", image: "/atom-components/library-file/infinity-loop/card4.webp", description: "One module picked out of the pile, for a parts catalogue.", tags: ["Product", "Web"], year: "2026" },
+  { title: "Lone Signal", image: "/atom-components/library-file/infinity-loop/card5.webp", description: "A single lit figure in a field of stars.", tags: ["Motion", "Story"], year: "2026" },
+  { title: "Reserved Seat", image: "/atom-components/library-file/infinity-loop/card6.webp", description: "One red chair for a brand that wants to be noticed.", tags: ["Brand", "Print"], year: "2026" },
+  { title: "Enter", image: "/atom-components/library-file/infinity-loop/card7.webp", description: "A door cut into the Enter key, and someone about to step in.", tags: ["Editorial", "3D"], year: "2026" },
+  { title: "Race Line", image: "/atom-components/library-file/infinity-loop/card8.webp", description: "A concrete track turned into a layout grid.", tags: ["Design system", "Poster"], year: "2026" },
+];
+
+export default function Demo() {
+  return <InfinityLoop items={ITEMS} />;
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"infinity-loop","name":"Infinity Loop","theme":"dark","component":"$14","demo":"$15","assets":["card1.webp","card2.webp","card3.webp","card4.webp","card5.webp","card6.webp","card7.webp","card8.webp"]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"infinity-loop","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

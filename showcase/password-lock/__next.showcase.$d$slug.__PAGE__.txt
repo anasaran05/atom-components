@@ -1,0 +1,375 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1c:"ViewportBoundary"
+1d:I[97367,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$4"],"$1e"]
+20:"$Sreact.suspense"
+21:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T410b,"use client";
+
+import * as React from "react";
+import { animate, motion, motionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { Check, Eye, EyeOff } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface PasswordRule {
+  label: string;
+  test: (value: string) => boolean;
+}
+
+export interface PasswordLockProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string, unlocked: boolean) => void;
+  /** One pin per rule. Read once on mount. */
+  rules?: PasswordRule[];
+  label?: string;
+  confirmLabel?: string;
+  /** Called on Enter or the button, only once every pin is set. */
+  onConfirm?: (value: string) => void;
+}
+
+const DEFAULT_RULES: PasswordRule[] = [
+  { label: "12 characters or more", test: (v) => v.length >= 12 },
+  { label: "A lowercase letter", test: (v) => /[a-z]/.test(v) },
+  { label: "An uppercase letter", test: (v) => /[A-Z]/.test(v) },
+  { label: "A number", test: (v) => /\d/.test(v) },
+  { label: "A symbol", test: (v) => /[^A-Za-z0-9\s]/.test(v) },
+];
+
+/* ---- isometric camera: x runs along the lock, y toward the viewer, z up ---- */
+const A = (28 * Math.PI) / 180;
+const E = (24 * Math.PI) / 180;
+type V = [number, number, number];
+const project = ([x, y, z]: V) => [
+  x * Math.cos(A) - y * Math.sin(A),
+  (x * Math.sin(A) + y * Math.cos(A)) * Math.sin(E) - z * Math.cos(E),
+];
+const line = (points: V[]) => "M" + points.map((p) => project(p).map((n) => n.toFixed(1)).join(" ")).join("L");
+const poly = (points: V[]) => line(points) + "Z";
+
+/* four tones plus the lit accent, all from theme tokens */
+const TOP = "fill-[color-mix(in_oklab,var(--foreground)_5%,var(--card))]";
+const LIGHT = "fill-[color-mix(in_oklab,var(--foreground)_11%,var(--card))]";
+const MID = "fill-[color-mix(in_oklab,var(--foreground)_19%,var(--card))]";
+const DARK = "fill-[color-mix(in_oklab,var(--foreground)_32%,var(--card))]";
+const METAL = [LIGHT, MID, DARK, TOP];
+const LIT = ["fill-amber-300", "fill-amber-400", "fill-amber-600", "fill-amber-200"];
+
+function Box({ x, y, z, tones = [LIGHT, MID, TOP] }: { x: [number, number]; y: [number, number]; z: [number, number]; tones?: string[] }) {
+  const [x0, x1] = x, [y0, y1] = y, [z0, z1] = z;
+  return (
+    <g>
+      <path className={tones[0]} d={poly([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]])} />
+      <path className={tones[1]} d={poly([[x1, y1, z0], [x1, y0, z0], [x1, y0, z1], [x1, y1, z1]])} />
+      <path className={tones[2]} d={poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]])} />
+    </g>
+  );
+}
+
+const ring = (cx: number, cy: number, z: number, r: number, from: number, to: number): V[] =>
+  Array.from({ length: 13 }, (_, i) => {
+    const t = from + ((to - from) * i) / 12;
+    return [cx + r * Math.cos(t), cy + r * Math.sin(t), z];
+  });
+
+/** An upright round pin: three tone bands on the visible half, then the lid. */
+function pinPaths(cx: number, r: number, z0: number, z1: number) {
+  const band = (i: number) => {
+    const from = -A + (Math.PI * i) / 3;
+    const to = from + Math.PI / 3;
+    return poly([...ring(cx, 0, z0, r, from, to), ...ring(cx, 0, z1, r, to, from)]);
+  };
+  return [band(0), band(1), band(2), poly([...ring(cx, 0, z1, r, 0, Math.PI), ...ring(cx, 0, z1, r, Math.PI, 2 * Math.PI)])];
+}
+
+function Pin({ cx, base, height, lift, tones }: { cx: number; base: number; height: number; lift: MotionValue<number>; tones: string[] }) {
+  const d = [0, 1, 2, 3].map((i) => useTransform(lift, (l) => pinPaths(cx, 9, base + l, base + l + height)[i]));
+  // lit band order: the right of the pin faces away from the lamp
+  return (
+    <g>
+      <motion.path className={tones[2]} d={d[0]} />
+      <motion.path className={tones[1]} d={d[1]} />
+      <motion.path className={tones[0]} d={d[2]} />
+      <motion.path className={tones[3]} d={d[3]} />
+    </g>
+  );
+}
+
+/** A real helix from the top of the driver pin to the cap. */
+function Spring({ cx, from, lift }: { cx: number; from: number; lift: MotionValue<number> }) {
+  const d = useTransform(lift, (l) =>
+    line(Array.from({ length: 73 }, (_, i): V => {
+      const t = (i / 72) * 12 * Math.PI;
+      return [cx + 6.5 * Math.cos(t), 6.5 * Math.sin(t), from + l + ((SPRING_TOP - from - l) * i) / 72];
+    })),
+  );
+  return <motion.path d={d} className="fill-none stroke-foreground/60" strokeWidth={1.2} />;
+}
+
+const PITCH = 36;
+const SHEAR = 62;
+const REST = 30; // bottom of a key pin with no cut under it
+const DRIVER = 22;
+const SPRING_TOP = 132;
+const PINS = [18, 24, 14, 22, 16]; // key pin lengths: this is the lock's combination
+
+export function PasswordLock({
+  value,
+  defaultValue = "",
+  onValueChange,
+  rules = DEFAULT_RULES,
+  label = "Password",
+  confirmLabel = "Confirm password",
+  onConfirm,
+  className,
+  ...props
+}: PasswordLockProps) {
+  const reduce = useReducedMotion();
+  const id = React.useId();
+  const [inner, setInner] = React.useState(defaultValue);
+  const [show, setShow] = React.useState(false);
+  const [tried, setTried] = React.useState<string | null>(null); // the text last submitted; editing clears the message
+  const [hover, setHover] = React.useState<number | null>(null);
+  const text = value ?? inner;
+  const met = rules.map((r) => r.test(text));
+  const count = met.filter(Boolean).length;
+  const open = count === rules.length;
+  const submitted = tried === text;
+
+  const n = rules.length;
+  const W = n * PITCH + 20;
+  const keyPin = (i: number) => PINS[i % PINS.length];
+  const cx = (i: number) => 28 + i * PITCH;
+
+  const [lifts] = React.useState(() => rules.map(() => motionValue(0)));
+  const [turn] = React.useState(() => motionValue(0)); // 0 locked, 1 open
+  const bits = met.map(Number).join("");
+  React.useEffect(() => {
+    const go = (v: MotionValue<number>, to: number, delay = 0) =>
+      reduce ? (v.set(to), undefined) : animate(v, to, { type: "spring", stiffness: 260, damping: 22, delay });
+    const runs = lifts.map((v, i) => go(v, bits[i] === "1" ? SHEAR - keyPin(i) - REST : 0));
+    runs.push(go(turn, open ? 1 : 0, open ? 0.25 : 0));
+    return () => runs.forEach((r) => r?.stop());
+  }, [bits, open, reduce, lifts, turn]);
+
+  /* the key blade: its cuts rise under each pin as the rules are met */
+  const profile = (): [number, number][] => [
+    [-18, REST],
+    ...lifts.flatMap((l, i): [number, number][] => [[cx(i) - 9, REST + l.get()], [cx(i) + 9, REST + l.get()]]),
+    [W - 14, REST],
+  ];
+  const keyFace = useTransform(lifts, () => poly([[-18, 4, 22], ...profile().map(([x, z]): V => [x, 4, z]), [W - 14, 4, 22]]));
+  const keyTop = useTransform(lifts, () => {
+    const p = profile();
+    return p.slice(1).map(([x, z], i) => poly([[p[i][0], -4, p[i][1]], [x, -4, z], [x, 4, z], [p[i][0], 4, p[i][1]]])).join("");
+  });
+
+  /* cam on the end of the plug, and the bolt it draws back */
+  const CAM: V = [W, -12, 40];
+  const camArm = useTransform(turn, (t) => {
+    const a = -Math.PI / 2 + (t * Math.PI) / 2;
+    const at = (r: number, off: number): V => [W + 3, CAM[1] + r * Math.cos(a) - off * Math.sin(a), CAM[2] + r * Math.sin(a) + off * Math.cos(a)];
+    return poly([at(-4, -5), at(30, -4), at(30, 4), at(-4, 5)]);
+  });
+  const boltShift = useTransform(turn, (t) => project([-24 * t, 0, 0])[0]);
+  const boltDrop = useTransform(turn, (t) => project([-24 * t, 0, 0])[1]);
+
+  const disc = (x: number, cy: number, cz: number, r: number): V[] =>
+    Array.from({ length: 25 }, (_, i) => [x, cy + r * Math.cos((i / 12) * Math.PI), cz + r * Math.sin((i / 12) * Math.PI)]);
+  const bow = (y: number, r: number): V[] =>
+    Array.from({ length: 9 }, (_, i) => [-36 + r * Math.cos((i / 4) * Math.PI), y, 30 + r * Math.sin((i / 4) * Math.PI)]);
+
+  const corners: V[] = [-62, W + 92].flatMap((x) => [-48, 38].flatMap((y): V[] => [[x, y, -20], [x, y, 0]])).concat([[0, -36, 162], [W, -36, 162]]);
+  const xs = corners.map((p) => project(p)[0]);
+  const ys = corners.map((p) => project(p)[1]);
+  const view = [Math.min(...xs) - 8, Math.min(...ys) - 8, Math.max(...xs) - Math.min(...xs) + 16, Math.max(...ys) - Math.min(...ys) + 16];
+
+  const set = (v: string) => {
+    setInner(v);
+    onValueChange?.(v, rules.every((r) => r.test(v)));
+  };
+  const focus = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+  return (
+    <div className={cn("w-full max-w-xl text-foreground", className)} {...props}>
+      <figure className="overflow-hidden rounded-xl border border-border bg-card">
+        <figcaption className="flex justify-between px-4 pt-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          <span>Fig 1</span>
+          <span>Pin tumbler</span>
+        </figcaption>
+        <svg viewBox={view.join(" ")} className="block w-full stroke-foreground/45 [stroke-linejoin:round] [stroke-width:0.7]" aria-hidden>
+          {/* base: feet, plate, groove, screws, label, ruler */}
+          {[[-50, -40], [W + 66, -40], [-50, 20], [W + 66, 20]].map(([x, y]) => (
+            <Box key={`${x}${y}`} x={[x, x + 16]} y={[y, y + 12]} z={[-20, -12]} tones={[MID, DARK, LIGHT]} />
+          ))}
+          <Box x={[-62, W + 92]} y={[-48, 38]} z={[-12, 0]} />
+          <path d={poly([[-55, -41, 0], [W + 85, -41, 0], [W + 85, 31, 0], [-55, 31, 0]])} className="fill-none stroke-foreground/25" />
+          {[[-48, -34], [W + 78, -34], [-48, 24], [W + 78, 24]].map(([x, y]) => (
+            <g key={`${x}${y}`}>
+              <path d={poly(ring(x, y, 0.5, 3.5, 0, 2 * Math.PI))} className={MID} />
+              <path d={line([[x - 2.5, y, 1], [x + 2.5, y, 1]])} />
+            </g>
+          ))}
+          <path d={poly([[-40, 38, -10], [16, 38, -10], [16, 38, -2], [-40, 38, -2]])} className={TOP} />
+          {[-8, -6, -4].map((z) => <path key={z} d={line([[-34, 38, z], [z === -4 ? -6 : 10, 38, z]])} />)}
+          {Array.from({ length: Math.floor((W - 40) / 6) + 1 }, (_, i) => (
+            <path key={i} d={line([[40 + i * 6, 38, -1], [40 + i * 6, 38, i % 5 ? -4 : -7]])} />
+          ))}
+
+          {/* saddle posts */}
+          {[14, W - 38].map((x) => <Box key={x} x={[x, x + 22]} y={[-32, 4]} z={[0, 20]} tones={[MID, DARK, LIGHT]} />)}
+
+          {/* plug and housing, cut open down the middle */}
+          <Box x={[0, W]} y={[-36, -14]} z={[20, SHEAR]} />
+          <Box x={[0, W]} y={[-36, -14]} z={[SHEAR, 136]} tones={[LIGHT, MID, TOP]} />
+          {rules.map((_, i) => (
+            <path key={i} className={DARK} d={poly([[cx(i) - 11, -14, REST], [cx(i) + 11, -14, REST], [cx(i) + 11, -14, 136], [cx(i) - 11, -14, 136]])} />
+          ))}
+          <Box x={[0, W]} y={[-14, 8]} z={[20, 22]} />
+
+          {/* the key */}
+          <path d={poly(bow(-4, 17))} className={DARK} />
+          <path d={poly(bow(4, 17))} className={LIGHT} />
+          <path d={poly(bow(4, 6))} className={DARK} />
+          <Box x={[-21, -13]} y={[-5, 5]} z={[21, 40]} tones={[MID, DARK, LIGHT]} />
+          <motion.path d={keyTop} className={TOP} />
+          <motion.path d={keyFace} className={MID} />
+
+          {/* one chamber per rule, left to right */}
+          {rules.map((rule, i) => (
+            <g key={rule.label} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} className={cn(hover !== null && hover !== i && "opacity-40", "transition-opacity")}>
+              <Pin cx={cx(i)} base={REST} height={keyPin(i)} lift={lifts[i]} tones={met[i] ? LIT : METAL} />
+              <Pin cx={cx(i)} base={REST + keyPin(i)} height={DRIVER} lift={lifts[i]} tones={[MID, DARK, DARK, LIGHT]} />
+              <Spring cx={cx(i)} from={REST + keyPin(i) + DRIVER} lift={lifts[i]} />
+            </g>
+          ))}
+          {Array.from({ length: n + 1 }, (_, i) => {
+            const x = i === 0 ? 0 : i === n ? W - 10 : cx(i) - PITCH / 2 - 4;
+            const width = i === 0 || i === n ? (i ? 10 : 16) : 8;
+            return <Box key={i} x={[x, x + width]} y={[-14, -6]} z={[SHEAR + 1, 136]} />;
+          })}
+          {/* shear line: a set pin breaks exactly here */}
+          <path d={line([[0, 8.5, SHEAR], [W, 8.5, SHEAR]])} className="stroke-foreground/80" strokeDasharray="5 3" />
+
+          {/* lid and spring caps */}
+          <Box x={[-3, W + 3]} y={[-38, 11]} z={[136, 148]} />
+          <path d={line([[-3, 11, 142], [W + 3, 11, 142], [W + 3, -38, 142]])} className="fill-none stroke-foreground/25" />
+          {rules.map((_, i) => (
+            <g key={i}>
+              <path d={poly(ring(cx(i), -8, 150, 10, 0, 2 * Math.PI))} className={met[i] ? "fill-amber-400" : MID} />
+              <path d={poly(ring(cx(i), -8, 153, 6, 0, 2 * Math.PI))} className={TOP} />
+              <path d={line([[cx(i) - 4, -8, 153.5], [cx(i) + 4, -8, 153.5]])} />
+            </g>
+          ))}
+
+          {/* bolt, guide, cam, strike */}
+          <Box x={[W + 6, W + 20]} y={[-30, 6]} z={[0, 6]} tones={[MID, DARK, LIGHT]} />
+          <motion.g style={{ x: boltShift, y: boltDrop }}>
+            <Box x={[W + 8, W + 68]} y={[-20, -4]} z={[6, 18]} tones={open ? [LIT[0], LIT[1], LIT[3]] : [MID, DARK, LIGHT]} />
+            <Box x={[W + 18, W + 26]} y={[-17, -7]} z={[18, 24]} />
+          </motion.g>
+          <path d={poly(disc(W, CAM[1], CAM[2], 19))} className={LIGHT} />
+          <path d={poly(disc(W + 2, CAM[1], CAM[2], 11))} className={MID} />
+          <motion.path d={camArm} className={open ? "fill-amber-400" : DARK} />
+          <path d={poly(disc(W + 4, CAM[1], CAM[2], 3.5))} className={TOP} />
+          <Box x={[W + 58, W + 76]} y={[-28, 4]} z={[0, 34]} />
+          {[8, 28].map((z) => <path key={z} d={poly(disc(W + 76.5, -12, z, 2.5))} className={DARK} />)}
+        </svg>
+        <div className="flex justify-between gap-3 px-4 pb-3 font-mono text-[11px] text-muted-foreground">
+          <span>{hover === null ? "Type to cut the key" : rules[hover].label}</span>
+          <span role="status" className="tabular-nums text-foreground">
+            {count}/{n} pins set · {open ? "open" : "locked"}
+          </span>
+        </div>
+      </figure>
+
+      <form
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          setTried(text);
+          if (open) onConfirm?.(text);
+        }}
+      >
+        <label htmlFor={id} className="mt-4 block text-sm font-medium">{label}</label>
+        <div className="relative mt-1.5">
+          <input
+            id={id}
+            type={show ? "text" : "password"}
+            value={text}
+            autoComplete="new-password"
+            spellCheck={false}
+            onChange={(e) => set(e.target.value)}
+            className={cn("w-full rounded-md border border-input bg-background py-2 pl-3 pr-10 text-sm", focus)}
+          />
+          <button
+            type="button"
+            onClick={() => setShow((s) => !s)}
+            aria-label={show ? "Hide password" : "Show password"}
+            className={cn("absolute right-1 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded text-muted-foreground", focus)}
+          >
+            {show ? <EyeOff aria-hidden className="size-4" /> : <Eye aria-hidden className="size-4" />}
+          </button>
+        </div>
+        <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+          {rules.map((r, i) => (
+            <li key={r.label} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} className={cn("flex items-center gap-2 text-xs", met[i] ? "text-foreground" : "text-muted-foreground")}>
+              <span className={cn("grid size-4 place-items-center rounded-full border", met[i] ? "border-transparent bg-amber-400 text-neutral-950" : "border-border")}>
+                {met[i] ? <Check aria-hidden className="size-3" /> : <span className="font-mono text-[9px]">{i + 1}</span>}
+              </span>
+              {r.label}
+              <span className="sr-only">{met[i] ? "met" : "not met"}</span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="submit"
+          className={cn(
+            "mt-4 flex w-full items-center justify-center gap-2 rounded-md py-2 text-sm font-medium transition-colors",
+            open ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-muted text-muted-foreground",
+            focus,
+          )}
+        >
+          {open && submitted ? <><Check aria-hidden className="size-4" /> Confirmed</> : confirmLabel}
+        </button>
+        <p role="alert" className="mt-2 min-h-4 text-xs text-destructive">
+          {submitted && !open ? `${n - count} ${n - count === 1 ? "rule" : "rules"} left: ${rules.filter((_, i) => !met[i]).map((r) => r.label.toLowerCase()).join(", ")}.` : ""}
+        </p>
+      </form>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"password-lock","name":"Password Lock","theme":"dark","component":"$14","demo":"import { PasswordLock } from \"./component\";\n\nexport default function Demo() {\n  return (\n    <div className=\"flex min-h-screen items-center justify-center bg-background p-8\">\n      <PasswordLock label=\"Choose a password\" />\n    </div>\n  );\n}\n","assets":[]}],["$L15","$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"password-lock","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+24:I[97367,["$4"],"OutletBoundary"]
+15:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+16:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+17:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+18:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+19:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+23:true
+9:300
+25:null
+9:C
+7:"$undefined"
+22:"$undefined"
+1b:"$undefined"

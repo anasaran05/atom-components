@@ -1,0 +1,166 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:Te31,"use client";
+
+import * as React from "react";
+import { useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+function useFinePointer() {
+  const [fine, setFine] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+type Point = { x: number; y: number; t: number; w: number; start: boolean };
+
+export interface InkTrailCursorProps extends React.ComponentProps<"div"> {
+  /** How long a stroke takes to dry and vanish, in ms. */
+  lifetime?: number;
+  /** Stroke width when moving slowly, in px. */
+  maxWidth?: number;
+}
+
+/** Wrap any area. The pointer paints a colourful brush stroke that fades away. Thicker when slow. */
+export function InkTrailCursor({ lifetime = 900, maxWidth = 20, className, children, ...props }: InkTrailCursorProps) {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const on = fine && !reduce;
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+
+  React.useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!on || !wrap || !canvas || !ctx) return;
+
+    let pts: Point[] = [];
+    let raf = 0;
+    let fresh = true;
+
+    const fit = () => {
+      const r = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = r.width * dpr;
+      canvas.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(canvas);
+
+    const draw = (now: number) => {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      pts = pts.filter((p) => now - p.t < lifetime);
+      ctx.lineCap = "round";
+      for (let i = 1; i < pts.length; i++) {
+        const p = pts[i];
+        if (p.start) continue;
+        const age = (now - p.t) / lifetime;
+        ctx.globalAlpha = 1 - age;
+        ctx.lineWidth = p.w * (1 - age * 0.6);
+        ctx.strokeStyle = `hsl(${(p.t / 6) % 360} 90% 60%)`;
+        ctx.beginPath();
+        ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      raf = pts.length ? requestAnimationFrame(draw) : 0;
+    };
+
+    const move = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const prev = pts[pts.length - 1];
+      const speed = prev && !fresh ? Math.hypot(x - prev.x, y - prev.y) : 0;
+      pts.push({ x, y, t: performance.now(), w: Math.min(maxWidth, Math.max(2, maxWidth - speed * 0.6)), start: fresh });
+      fresh = false;
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+    const leave = () => (fresh = true);
+
+    wrap.addEventListener("pointermove", move);
+    wrap.addEventListener("pointerleave", leave);
+    return () => {
+      wrap.removeEventListener("pointermove", move);
+      wrap.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [on, lifetime, maxWidth]);
+
+  return (
+    <div ref={wrapRef} className={cn("relative overflow-hidden", className)} {...props}>
+      {children}
+      {on && <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-50 size-full" />}
+    </div>
+  );
+}
+15:T467,import { InkTrailCursor } from "./component";
+
+export default function Demo() {
+  return (
+    <InkTrailCursor className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_20%_20%,color-mix(in_oklab,#fb923c_18%,transparent),transparent),radial-gradient(50%_50%_at_80%_80%,color-mix(in_oklab,#2dd4bf_18%,transparent),transparent)]" />
+      <div className="relative max-w-2xl text-center">
+        <p className="mb-4 text-sm font-medium text-muted-foreground">Atelier Nova, autumn collection</p>
+        <h1 className="text-balance text-6xl font-semibold leading-[0.98] tracking-tighter sm:text-8xl">
+          Leave your{" "}
+          <span className="bg-gradient-to-r from-orange-500 via-pink-500 to-teal-500 bg-clip-text text-transparent">mark.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-md text-pretty text-muted-foreground">
+          Slow strokes are bold, quick ones are fine. Everything dries within a second.
+        </p>
+      </div>
+    </InkTrailCursor>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"ink-trail-cursor","name":"Ink Trail Cursor","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"ink-trail-cursor","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

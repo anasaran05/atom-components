@@ -1,0 +1,194 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T14e1,"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export type WochaIntroProps = {
+  /** Product cut-outs, first one lands at the bottom of the pile. */
+  images: string[];
+  brand?: string;
+  label?: string;
+  caption?: string;
+  /** 1 is normal, 2 is twice as fast. */
+  speed?: number;
+  onComplete?: () => void;
+  /** The page behind the intro. */
+  children?: ReactNode;
+  className?: string;
+};
+
+const EASE = [0.76, 0, 0.24, 1] as const;
+// How loosely each piece lands on the pile, in degrees.
+const TILT = [-5, 3, -2, 4, -3, 1];
+
+export function WochaIntro({ images, brand = "Wocha Atelier", label = "Architectural Apparel", caption = "Heavyweight archive, est. 2026", speed = 1, onComplete, children, className }: WochaIntroProps) {
+  const reduce = useReducedMotion();
+  const [phase, setPhase] = useState<"pile" | "rail" | "done">("pile");
+  const [cols, setCols] = useState(images.length);
+  const done = useRef(onComplete);
+  done.current = onComplete;
+  const s = 1 / Math.max(speed, 0.1);
+  const count = images.length;
+
+  useEffect(() => {
+    const fit = () => setCols(window.innerWidth < 768 ? Math.min(3, count) : count);
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [count]);
+
+  useEffect(() => {
+    const open = reduce ? 0 : 600 + count * 160;
+    const a = setTimeout(() => setPhase("rail"), open * s);
+    const b = setTimeout(() => setPhase("done"), (open + 2100) * s);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
+  }, [count, reduce, s]);
+
+  const rows = Math.ceil(count / cols);
+  const rail = phase !== "pile";
+
+  const line = (text: string, delay: number, extra: string) => (
+    <p className={cn("overflow-hidden text-center font-mono text-[11px] uppercase tracking-[0.3em]", extra)}>
+      <motion.span
+        className="block"
+        initial={reduce ? { opacity: 0 } : { y: "110%" }}
+        animate={reduce ? { opacity: 1 } : { y: "0%" }}
+        transition={{ duration: 0.8 * s, delay: delay * s, ease: EASE }}
+      >
+        {text}
+      </motion.span>
+    </p>
+  );
+
+  return (
+    <>
+      {/* The page is not clickable or read aloud until the intro has gone. */}
+      {children && <div inert={phase !== "done"}>{children}</div>}
+      <AnimatePresence onExitComplete={() => done.current?.()}>
+        {phase !== "done" && (
+          <motion.section
+            aria-label={`${brand} intro`}
+            className={cn("fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-background px-5 py-8 text-foreground md:py-12", className)}
+            // Lifts like a shop shutter.
+            exit={reduce ? { opacity: 0 } : { y: "-100%" }}
+            transition={{ duration: 0.9 * s, ease: EASE }}
+          >
+            {line(brand, 0.1, "font-semibold")}
+
+            <div aria-hidden className="relative aspect-[3/4] w-[clamp(6rem,13vw,12rem)]">
+              {images.map((src, i) => {
+                const row = Math.floor(i / cols);
+                const inRow = Math.min(cols, count - row * cols);
+                const x = ((i % cols) - (inRow - 1) / 2) * 108;
+                const y = (row - (rows - 1) / 2) * 108;
+                return (
+                  <motion.div
+                    key={src}
+                    className="absolute inset-0 flex items-center justify-center rounded-lg border border-border bg-card p-2 shadow-[0_18px_40px_-22px_rgb(0_0_0/0.45)] md:p-3"
+                    style={{ zIndex: i }}
+                    initial={reduce ? { x: `${x}%`, y: `${y}%`, opacity: 0 } : { y: "-55%", rotate: TILT[i % TILT.length] * 2.5, scale: 1.12, opacity: 0 }}
+                    animate={rail ? { x: `${x}%`, y: `${y}%`, rotate: 0, scale: 1, opacity: 1 } : reduce ? {} : { x: "0%", y: "0%", rotate: TILT[i % TILT.length], scale: 1, opacity: 1 }}
+                    transition={{ duration: (rail ? 1 : 0.55) * s, delay: (rail ? (count - 1 - i) * 0.05 : 0.15 + i * 0.16) * (reduce ? 0 : s), ease: rail ? EASE : [0.16, 1, 0.3, 1] }}
+                  >
+                    <img src={src} alt="" draggable={false} className="h-full w-full object-contain" />
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className="flex w-full flex-col items-center gap-3">
+              <motion.div
+                aria-hidden
+                className="h-px w-full max-w-5xl bg-foreground/30"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: (reduce ? 0 : 1.2 + count * 0.16) * s, ease: "linear" }}
+              />
+              {line(label, 0.25, "")}
+              {line(caption, 0.4, "text-muted-foreground")}
+              <button
+                type="button"
+                onClick={() => setPhase("done")}
+                className="rounded-sm px-2 py-1 text-[11px] uppercase tracking-widest text-muted-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Skip intro
+              </button>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+15:T489,"use client";
+
+import { useState } from "react";
+import { WochaIntro } from "./component";
+
+const file = (name: string) => `/atom-components/library-file/wocha-intro/${name}`;
+const images = [1, 2, 3, 4, 5, 6].map((n) => file(`piece-${n}.png`));
+
+export default function Demo() {
+  const [run, setRun] = useState(0);
+  return (
+    <WochaIntro key={run} images={images}>
+      <main className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-black text-white">
+        <img src={file("hero.jpg")} alt="Wocha street wear collection" className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/20" />
+        <div className="relative flex flex-col items-end p-6 md:p-12">
+          <button
+            type="button"
+            onClick={() => setRun(run + 1)}
+            className="rounded-full border border-white/40 bg-black/30 px-5 py-2 text-sm hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            Replay intro
+          </button>
+        </div>
+      </main>
+    </WochaIntro>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"wocha-intro","name":"Wocha Intro","theme":"light","component":"$14","demo":"$15","assets":["hero.jpg","piece-1.png","piece-2.png","piece-3.png","piece-4.png","piece-5.png","piece-6.png"]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"wocha-intro","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

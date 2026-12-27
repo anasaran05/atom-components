@@ -1,0 +1,254 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T208e,"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export type FooterColumn = { title: string; links: { label: string; href?: string }[] };
+
+// paper speckle, printed over paper and ink alike
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
+export type AtomFreightFooterProps = {
+  brand: string;
+  /** The giant word, printed in two halves above and below the line. */
+  word: string;
+  headline: string;
+  /** Ports along the route, first to last. */
+  ports: string[];
+  columns: FooterColumn[];
+  legal: string;
+  /** Returns how many ports the shipment has reached, from 1 to ports.length. */
+  onTrack?: (id: string) => number;
+  className?: string;
+};
+
+function Half({ text, x, className }: { text: string; x: ReturnType<typeof useTransform<number, string>>; className?: string }) {
+  return (
+    <motion.svg aria-hidden viewBox="0 0 300 200" preserveAspectRatio="none" style={{ x }} className={cn("block h-[clamp(110px,min(24vw,28svh),340px)] w-[62%] fill-[#c9252c]", className)}>
+      <text x="0" y="198" textLength="300" lengthAdjust="spacingAndGlyphs" style={{ font: "900 275px 'Helvetica Neue', Arial, sans-serif" }}>
+        {text}
+      </text>
+    </motion.svg>
+  );
+}
+
+/** A printed poster footer: the word slides in from both sides while a courier walks the route. */
+export function AtomFreightFooter({ brand, word, headline, ports, columns, legal, onTrack = () => 3, className }: AtomFreightFooterProps) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const p = useSpring(scrollYProgress, { stiffness: 50, damping: 22 });
+  const fromLeft = useTransform(p, [0, 1], reduce ? ["-4%", "-4%"] : ["-60%", "-4%"]);
+  const fromRight = useTransform(p, [0, 1], reduce ? ["4%", "4%"] : ["60%", "4%"]);
+
+  const [run, setRun] = useState<{ id: string; reached: number }>();
+  const at = useMotionValue(0.42); // 0..1 along the line
+  const left = useTransform(at, (v) => `${5 + v * 90}%`);
+  const legs = useRef<(SVGGElement | null)[]>([]);
+  const body = useRef<SVGGElement>(null);
+  const last = useRef(0.42);
+
+  // the stride comes from distance walked, so the feet move only when the courier does
+  useMotionValueEvent(at, "change", (v) => {
+    const phase = v * 110;
+    [0, 1].forEach((i) => {
+      const s = Math.sin(phase + i * Math.PI);
+      legs.current[i * 2]?.setAttribute("transform", `rotate(${s * 26} 50 92)`);
+      legs.current[i * 2 + 1]?.setAttribute("transform", `rotate(${Math.max(0, Math.cos(phase + i * Math.PI)) * 34} 50 126)`);
+    });
+    if (v !== last.current) body.current?.setAttribute("transform", v < last.current ? "translate(100 0) scale(-1 1)" : "");
+    last.current = v;
+  });
+  useMotionValueEvent(p, "change", (v) => {
+    if (!run && !reduce) at.set(v * 0.42);
+  });
+  useEffect(() => {
+    if (!run) return;
+    const walk = animate(at, (run.reached - 1) / Math.max(1, ports.length - 1), { duration: reduce ? 0 : 3, ease: [0.45, 0, 0.25, 1] });
+    return () => walk.stop();
+  }, [run, at, ports.length, reduce]);
+
+  function track(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const id = String(new FormData(e.currentTarget).get("id")).trim().toUpperCase();
+    if (id) setRun({ id, reached: Math.min(ports.length, Math.max(1, onTrack(id))) });
+  }
+
+  const leg = (i: number, fill: string) => (
+    <g ref={(el) => void (legs.current[i * 2] = el)} transform={`rotate(${i ? -22 : 24} 50 92)`} fill={fill}>
+      <path d="M41 88 L58 88 L55 128 L45 128 Z" />
+      <g ref={(el) => void (legs.current[i * 2 + 1] = el)}>
+        <path d="M45 124 L55 124 L53 158 L46 158 Z" />
+        <path d="M45 154 L55 154 Q68 157 67 164 L45 164 Z" />
+      </g>
+    </g>
+  );
+
+  return (
+    <footer ref={ref} className={cn("relative flex min-h-svh flex-col overflow-hidden bg-[#eeecd8] text-[#161412]", className)}>
+      <div className="flex flex-col justify-between gap-10 px-6 pt-10 sm:px-10 lg:flex-row">
+        <h2 className="max-w-xs text-xl font-medium uppercase leading-tight tracking-tight text-balance">{headline}</h2>
+        <div className="grid grid-cols-3 gap-6 text-xs uppercase sm:gap-16">
+          {columns.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <h3 className="font-bold">{c.title}</h3>
+              <ul className="mt-3 space-y-1.5">
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href ?? "#"} className="underline-offset-4 transition-colors duration-300 hover:text-[#b01e25] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-12">
+        <span className="sr-only">{word}</span>
+        <Half text={word.slice(0, Math.floor(word.length / 2))} x={fromLeft} />
+
+        <div className="relative mx-4 h-24">
+          <motion.div aria-hidden style={{ left }} className="pointer-events-none absolute bottom-[3.4rem] z-10 w-[clamp(64px,9vw,120px)] -translate-x-1/2">
+            <svg viewBox="0 0 100 166" className="block w-full overflow-visible">
+              <g ref={body}>
+                {leg(1, "#3a3733")}
+                <path d="M35 42 Q22 46 24 72 L30 84 L44 80 Z" fill="#3a3733" />
+                <path d="M42 36 Q62 32 64 52 L60 94 L40 94 L38 58 Z" fill="#161412" />
+                <circle cx="56" cy="20" r="12" fill="#161412" />
+                <path d="M44 17 Q47 3 62 7 Q71 11 68 18 Q58 13 44 17 Z" fill="#161412" />
+                {leg(0, "#161412")}
+                <path d="M46 44 Q56 42 56 52 L60 72 L70 88 L64 92 L50 74 Z" fill="#2a2724" />
+              </g>
+            </svg>
+          </motion.div>
+          <ol className="absolute inset-x-0 bottom-0 h-14">
+            {ports.map((port, i) => (
+              <li key={port} style={{ left: `${5 + (i / Math.max(1, ports.length - 1)) * 90}%` }} className={cn("absolute top-0 -translate-x-1/2 text-center transition-colors duration-700", run && i === run.reached - 1 && "text-[#b01e25]")}>
+                <span className="block text-base tabular-nums sm:text-xl">0{i + 1}</span>
+                <span className="block text-[9px] uppercase sm:text-xs">{port}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <Half text={word.slice(Math.floor(word.length / 2))} x={fromRight} className="ml-auto mt-4" />
+      </div>
+
+      <div className="mt-auto flex flex-col justify-between gap-6 px-6 py-8 sm:px-10 md:flex-row md:items-end">
+        <div>
+          <form onSubmit={track} className="flex w-full max-w-sm items-center gap-4 border-b-2 border-[#161412] pb-2">
+            <label className="flex-1">
+              <span className="sr-only">Tracking number</span>
+              <input name="id" required maxLength={20} placeholder="Tracking number" className="w-full bg-transparent text-sm uppercase outline-none placeholder:text-[#161412]/65 focus-visible:underline" />
+            </label>
+            <button type="submit" className="text-sm font-bold uppercase transition-colors duration-300 hover:text-[#b01e25] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">Track →</button>
+          </form>
+          <p aria-live="polite" className="mt-3 h-5 text-sm uppercase">
+            {run && `${run.id}: ${run.reached === ports.length ? "arrived at" : "last seen at"} ${ports[run.reached - 1]}`}
+          </p>
+        </div>
+        <p className="text-xs uppercase md:text-right">{brand}<br />{legal}</p>
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-25 mix-blend-multiply" style={{ backgroundImage: GRAIN }} />
+    </footer>
+  );
+}
+15:Ta9f,"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AtomFreightFooter } from "./component";
+
+function Voyage() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const sail = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "55%"]);
+  const sun = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 140]);
+  return (
+    <div ref={ref} aria-hidden className="relative h-[100svh] min-h-[520px] overflow-hidden bg-[#eeecd8] text-[#161412]">
+      <motion.div style={{ y: sun }} className="absolute left-1/2 top-[14%] aspect-square w-[min(58vw,52svh)] -translate-x-1/2 rounded-full bg-[#b01e25]" />
+      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-[#eeecd8]">
+        <motion.div style={{ x: sail }} className="absolute inset-x-0 top-0">
+          <svg viewBox="0 0 400 90" className="ml-[8%] w-[min(70vw,640px)] -translate-y-[78%]">
+            <g fill="#161412">
+              <path d="M6 62h372l-26 26H34z" />
+              <path d="M318 20h36v42h-36zM330 6h10v14h-10z" />
+            </g>
+            <g fill="#6f1216" stroke="#eeecd8" strokeWidth="2">
+              {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${40 + i * 44} 44h44v18h-44z`} />)}
+              {[1, 2, 4].map((i) => <path key={i} d={`M${40 + i * 44} 26h44v18h-44z`} />)}
+            </g>
+          </svg>
+        </motion.div>
+        {[0, 1, 2, 3].map((i) => <span key={i} className="absolute inset-x-6 h-px bg-current opacity-25 sm:inset-x-10" style={{ top: `${i * 17}%` }} />)}
+      </div>
+      <span className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-3 text-xs uppercase tracking-[0.3em] text-[#161412]">
+        Scroll
+        <span className="h-10 w-px animate-pulse bg-current motion-reduce:animate-none" />
+      </span>
+    </div>
+  );
+}
+
+export default function Demo() {
+  return (
+    <div>
+      <Voyage />
+      <AtomFreightFooter
+        brand="Atom SE Freight"
+        word="FREIGHT"
+        headline="Across the water, on the day we said."
+        ports={["Chennai", "Colombo", "Jeddah", "Suez", "Rotterdam"]}
+        columns={[
+          { title: "Ship", links: [{ label: "Get a quote" }, { label: "Full loads" }, { label: "Part loads" }] },
+          { title: "Tools", links: [{ label: "Schedules" }, { label: "Duty rates" }, { label: "Documents" }] },
+          { title: "Company", links: [{ label: "Depots" }, { label: "Careers" }, { label: "Contact" }] },
+        ]}
+        legal="© 2026 Atom SE Freight. Try any tracking number."
+      />
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"atom-freight-footer","name":"Atom Freight Footer","theme":"light","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"atom-freight-footer","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

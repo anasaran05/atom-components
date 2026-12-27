@@ -1,0 +1,685 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T4f2c,"use client";
+
+import * as React from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export interface SilkSpiderCursorProps extends React.ComponentProps<"div"> {
+  /** Body length of the spider, in px. */
+  size?: number;
+  /** Body colour, as #rgb or #rrggbb. */
+  color?: string;
+  /** Colour of the cream markings on the abdomen, as #rgb or #rrggbb. */
+  markColor?: string;
+  /** Most strands kept at once. The oldest fade away first. */
+  maxThreads?: number;
+  /** Longest a single strand may be before the spider gives up on it, in px. */
+  maxLength?: number;
+  /** How fast it walks, in body lengths per second. */
+  speed?: number;
+}
+
+type Pin = { el: HTMLElement; u: number; v: number };
+type Strand = { p: number[]; q: number[]; a: Pin; b: Pin | null; fade: number; dying: boolean; seed: number };
+type Leg = {
+  hx: number; hy: number; rx: number; ry: number; side: 1 | -1; group: 0 | 1;
+  x: number; y: number; sx: number; sy: number; tx: number; ty: number; t: number; stepping: boolean; twitch: number;
+};
+
+const N = 14; // points per thread
+const ANCHORS = "button, a, [data-spider-anchor]";
+const TAU = Math.PI * 2;
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+/** Mix a hex colour toward white (amt > 0) or black (amt < 0). */
+function mix(hex: string, amt: number) {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.replace(/./g, "$&$&");
+  const n = parseInt(h, 16);
+  const t = amt < 0 ? 0 : 255;
+  const k = Math.abs(amt);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (t - v) * k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+function useFinePointer() {
+  const [fine, setFine] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+// Four legs a side: hip and resting foot in the body frame (x forward, y to the right), in units of size / 50.
+const HIPS: [number, number][] = [[13, 4], [8, 6], [3, 6], [-1, 4]];
+const FEET: [number, number][] = [[42, 24], [24, 40], [0, 42], [-28, 32]];
+const SEG = 24; // each leg segment, in the same units
+const THRESH = 10; // how far a planted foot may lag before it steps
+const STEP = 0.11; // seconds per step
+
+function makeLegs(): Leg[] {
+  const legs: Leg[] = [];
+  for (const side of [1, -1] as const) {
+    for (let i = 0; i < 4; i++) {
+      // Opposite legs alternate, like a real spider: R0 L1 R2 L3 move together, then the rest.
+      const group = ((i + (side === 1 ? 0 : 1)) % 2) as 0 | 1;
+      legs.push({
+        hx: HIPS[i][0], hy: HIPS[i][1] * side, rx: FEET[i][0], ry: FEET[i][1] * side, side, group,
+        x: 0, y: 0, sx: 0, sy: 0, tx: 0, ty: 0, t: 0, stepping: false, twitch: 0,
+      });
+    }
+  }
+  return legs;
+}
+
+/**
+ * Wrap any area. A spider walks after the pointer. Buttons, links and anything marked
+ * `data-spider-anchor` that it passes become anchor points: it ties a thread from one to the next,
+ * so a web builds itself between them. Threads follow their element, so they stay put on scroll.
+ */
+export function SilkSpiderCursor({
+  size = 48,
+  color = "#5a3a22",
+  markColor = "#ead9a8",
+  maxThreads = 22,
+  maxLength = 420,
+  speed = 7,
+  className,
+  children,
+  onPointerMove,
+  onPointerLeave,
+  onFocus,
+  ...props
+}: SilkSpiderCursorProps) {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const on = fine && !reduce;
+
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const inView = useInView(wrapRef);
+
+  const opts = React.useRef({ size, color, markColor, maxThreads, maxLength, speed });
+  opts.current = { size, color, markColor, maxThreads, maxLength, speed };
+
+  // Simulation state lives in a ref so it survives scrolling off screen and back.
+  const sim = React.useRef({
+    w: 0, h: 0, ready: false, x: 0, y: 0, vx: 0, vy: 0, th: 0, px: 0, py: 0, seen: false, tw: 0, nextTwitch: 0,
+    legs: makeLegs(), strands: [] as Strand[], line: null as Strand | null, seed: 1,
+  });
+
+  React.useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!on || !inView || !wrap || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const s = sim.current;
+    let dpr = 1;
+    let anchors: HTMLElement[] = [];
+    let anchorsAt = 0;
+    let wrapBox = wrap.getBoundingClientRect();
+
+    const resize = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      s.w = wrap.clientWidth;
+      s.h = wrap.clientHeight;
+      canvas.width = Math.round(s.w * dpr);
+      canvas.height = Math.round(s.h * dpr);
+      if (!s.ready && s.w > 0) {
+        s.ready = true;
+        s.x = s.px = s.w * 0.14;
+        s.y = s.py = s.h * 0.72;
+        s.th = -0.6;
+        placeFeet();
+      }
+    };
+    const toLocal = (u: number, v: number, th: number, U: number, ox: number, oy: number) => ({
+      x: ox + (u * Math.cos(th) - v * Math.sin(th)) * U,
+      y: oy + (u * Math.sin(th) + v * Math.cos(th)) * U,
+    });
+    function placeFeet() {
+      const U = opts.current.size / 50;
+      for (const l of s.legs) {
+        const p = toLocal(l.rx, l.ry, s.th, U, s.x, s.y);
+        l.x = p.x; l.y = p.y; l.stepping = false;
+      }
+    }
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
+
+    // A pin follows its element: stored as a fraction of the element's box, so it survives scroll and resize.
+    const pinAt = (el: HTMLElement, x: number, y: number): Pin => {
+      const r = el.getBoundingClientRect();
+      return {
+        el,
+        u: clamp((x + wrapBox.left - r.left) / Math.max(1, r.width), 0, 1),
+        v: clamp((y + wrapBox.top - r.top) / Math.max(1, r.height), 0, 1),
+      };
+    };
+    const pinXY = (p: Pin) => {
+      const r = p.el.getBoundingClientRect();
+      return { x: r.left + p.u * r.width - wrapBox.left, y: r.top + p.v * r.height - wrapBox.top };
+    };
+    // The closest point on an element's edge, and how far the point is from it.
+    const nearest = (el: HTMLElement, x: number, y: number) => {
+      const r = el.getBoundingClientRect();
+      const cx = clamp(x, r.left - wrapBox.left, r.right - wrapBox.left);
+      const cy = clamp(y, r.top - wrapBox.top, r.bottom - wrapBox.top);
+      return { cx, cy, d: Math.hypot(cx - x, cy - y) };
+    };
+
+    const newStrand = (a: Pin, sx: number, sy: number): Strand => {
+      const A = pinXY(a);
+      const p: number[] = [];
+      for (let i = 0; i < N; i++) {
+        const t = i / (N - 1);
+        p.push(A.x + (sx - A.x) * t, A.y + (sy - A.y) * t);
+      }
+      return { p, q: p.slice(), a, b: null, fade: 1, dying: false, seed: s.seed++ };
+    };
+
+    let raf = 0;
+    let last = performance.now();
+    let frame = 0;
+    let fg = "#000";
+    let dark = false;
+
+    const step = (now: number) => {
+      raf = requestAnimationFrame(step);
+      const dt = Math.min(0.033, (now - last) / 1000);
+      last = now;
+      frame++;
+      const o = opts.current;
+      const U = o.size / 50;
+      wrapBox = wrap.getBoundingClientRect();
+      if (frame % 20 === 1) {
+        fg = getComputedStyle(wrap).color;
+        dark = !!wrap.closest(".dark");
+      }
+      if (now - anchorsAt > 400) {
+        anchors = Array.from(wrap.querySelectorAll<HTMLElement>(ANCHORS));
+        anchorsAt = now;
+      }
+
+      /* ---- body: walk toward the pointer, stop a body length short, then turn to look at it ---- */
+      const dx = s.px - s.x;
+      const dy = s.py - s.y;
+      const dist = Math.hypot(dx, dy);
+      const gap = o.size * 1.5;
+      const want = dist > gap ? Math.min(o.speed * o.size, (dist - gap) * 5) : 0;
+      const k = Math.min(1, dt * 7);
+      s.vx += ((dx / (dist || 1)) * want - s.vx) * k;
+      s.vy += ((dy / (dist || 1)) * want - s.vy) * k;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      const sp = Math.hypot(s.vx, s.vy);
+      const aim = sp > 24 ? Math.atan2(s.vy, s.vx) : s.seen ? Math.atan2(dy, dx) : s.th;
+      const turn = Math.atan2(Math.sin(aim - s.th), Math.cos(aim - s.th));
+      s.th += clamp(turn, -dt * 7, dt * 7);
+      s.tw += dt * (4 + sp / 12);
+
+      /* ---- legs: a foot stays planted until it lags too far, then steps. One group moves at a time. ---- */
+      const moving = [false, false];
+      for (const l of s.legs) if (l.stepping) moving[l.group] = true;
+      for (const l of s.legs) {
+        const lead = clamp(0.1, 0, 1);
+        const ideal = toLocal(l.rx, l.ry, s.th, U, s.x + s.vx * lead, s.y + s.vy * lead);
+        if (l.stepping) {
+          l.t += dt / STEP;
+          const e = l.t >= 1 ? 1 : 1 - Math.pow(1 - l.t, 3);
+          l.x = l.sx + (l.tx - l.sx) * e;
+          l.y = l.sy + (l.ty - l.sy) * e;
+          if (l.t >= 1) l.stepping = false;
+          continue;
+        }
+        const lag = Math.hypot(ideal.x - l.x, ideal.y - l.y);
+        const free = !moving[1 - l.group];
+        if ((lag > THRESH * U && free) || lag > THRESH * U * 2.2) {
+          l.stepping = true; l.t = 0; l.sx = l.x; l.sy = l.y; l.tx = ideal.x; l.ty = ideal.y;
+          moving[l.group] = true;
+        }
+      }
+      // Standing still, a front leg now and then tests the air.
+      if (sp < 8 && now > s.nextTwitch) {
+        s.nextTwitch = now + 1800 + Math.random() * 2600;
+        const l = s.legs[Math.random() < 0.5 ? 0 : 4];
+        if (!l.stepping) {
+          const to = toLocal(l.rx + 6, l.ry * 0.8, s.th, U, s.x, s.y);
+          l.stepping = true; l.t = 0; l.sx = l.x; l.sy = l.y; l.tx = to.x; l.ty = to.y;
+        }
+      }
+
+      /* ---- silk ---- */
+      const tail = toLocal(-30, 0, s.th, U, s.x, s.y); // the spinnerets
+      const live = s.strands;
+      if (!s.line) {
+        for (const el of anchors) {
+          const n = nearest(el, tail.x, tail.y);
+          if (n.d < 34 * U) {
+            s.line = newStrand(pinAt(el, n.cx, n.cy), tail.x, tail.y);
+            break;
+          }
+        }
+      } else {
+        const L = s.line;
+        const A = pinXY(L.a);
+        const len = Math.hypot(tail.x - A.x, tail.y - A.y);
+        if (!L.a.el.isConnected || len > o.maxLength) {
+          L.dying = true;
+          live.push(L);
+          s.line = null;
+        } else if (len > 90 * U) {
+          for (const el of anchors) {
+            if (el === L.a.el) continue;
+            const n = nearest(el, tail.x, tail.y);
+            if (n.d < 34 * U) {
+              L.b = pinAt(el, n.cx, n.cy);
+              live.push(L);
+              s.line = null;
+              break;
+            }
+          }
+        }
+      }
+      // Too many strands: the oldest start to fade.
+      let alive = 0;
+      for (let i = live.length - 1; i >= 0; i--) if (!live[i].dying && ++alive > o.maxThreads) live[i].dying = true;
+
+      const grav = 380;
+      const wind = Math.sin(now / 1700);
+      const pull = (S: Strand, end: { x: number; y: number }) => {
+        const A = pinXY(S.a);
+        const B = S.b ? pinXY(S.b) : end;
+        const p = S.p;
+        const q = S.q;
+        const rest = (Math.hypot(B.x - A.x, B.y - A.y) / (N - 1)) * (S.b ? 1.035 : 1.02);
+        for (let i = 1; i < N - 1; i++) {
+          const ix = i * 2;
+          const vx = (p[ix] - q[ix]) * 0.985;
+          const vy = (p[ix + 1] - q[ix + 1]) * 0.985;
+          q[ix] = p[ix];
+          q[ix + 1] = p[ix + 1];
+          p[ix] += vx + wind * 3 * dt * 6;
+          p[ix + 1] += vy + grav * dt * dt;
+          // The pointer plucks a thread it crosses.
+          const hx = p[ix] - s.px;
+          const hy = p[ix + 1] - s.py;
+          const hd = Math.hypot(hx, hy);
+          if (s.seen && hd < 16 && hd > 0.01) {
+            p[ix] += (hx / hd) * (16 - hd) * 0.35;
+            p[ix + 1] += (hy / hd) * (16 - hd) * 0.35;
+          }
+        }
+        for (let it = 0; it < 6; it++) {
+          p[0] = A.x; p[1] = A.y;
+          p[(N - 1) * 2] = B.x; p[(N - 1) * 2 + 1] = B.y;
+          for (let i = 0; i < N - 1; i++) {
+            const a = i * 2;
+            const b = a + 2;
+            const ex = p[b] - p[a];
+            const ey = p[b + 1] - p[a + 1];
+            const ed = Math.hypot(ex, ey) || 1;
+            const f = (ed - rest) / ed / 2;
+            const wa = i === 0 ? 0 : 1;
+            const wb = i === N - 2 ? 0 : 1;
+            const tot = wa + wb || 1;
+            p[a] += ex * f * 2 * (wa / tot);
+            p[a + 1] += ey * f * 2 * (wa / tot);
+            p[b] -= ex * f * 2 * (wb / tot);
+            p[b + 1] -= ey * f * 2 * (wb / tot);
+          }
+        }
+        p[0] = A.x; p[1] = A.y;
+        p[(N - 1) * 2] = B.x; p[(N - 1) * 2 + 1] = B.y;
+      };
+      for (let i = live.length - 1; i >= 0; i--) {
+        const S = live[i];
+        if (!S.a.el.isConnected || (S.b && !S.b.el.isConnected)) S.dying = true;
+        if (S.dying) {
+          S.fade -= dt / 1.4;
+          if (S.fade <= 0) {
+            live.splice(i, 1);
+            continue;
+          }
+        }
+        // A strand that was cut loose has no far end: it hangs from its start.
+        pull(S, S.dying && !S.b ? { x: S.p[(N - 1) * 2], y: S.p[(N - 1) * 2 + 1] } : tail);
+      }
+      if (s.line) pull(s.line, tail);
+
+      /* ---- draw ---- */
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, s.w, s.h);
+
+      const thread = (S: Strand, a: number) => {
+        const p = S.p;
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1]);
+        for (let i = 1; i < N - 1; i++) {
+          ctx.quadraticCurveTo(p[i * 2], p[i * 2 + 1], (p[i * 2] + p[i * 2 + 2]) / 2, (p[i * 2 + 1] + p[i * 2 + 3]) / 2);
+        }
+        ctx.lineTo(p[(N - 1) * 2], p[(N - 1) * 2 + 1]);
+        ctx.strokeStyle = fg;
+        ctx.globalAlpha = a * S.fade;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        // Dew: a few beads that catch the light.
+        ctx.fillStyle = dark ? "#e8f2ff" : "#ffffff";
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 0.6;
+        for (let b = 0; b < 3; b++) {
+          const i = 2 + ((S.seed * 5 + b * 4) % (N - 4));
+          ctx.globalAlpha = 0.85 * S.fade * (a > 0.5 ? 1 : 0.6);
+          ctx.beginPath();
+          ctx.arc(p[i * 2], p[i * 2 + 1] + 1.2, 1.5 + ((S.seed + b) % 3) * 0.4, 0, TAU);
+          ctx.fill();
+          ctx.globalAlpha *= 0.5;
+          ctx.stroke();
+        }
+      };
+      ctx.lineCap = "round";
+      for (const S of live) thread(S, 0.6);
+      if (s.line) thread(s.line, 0.4);
+      ctx.globalAlpha = 1;
+
+      drawSpider(ctx, s, o, U, dark, sp);
+    };
+
+    raf = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [on, inView]);
+
+  const place = (clientX: number, clientY: number) => {
+    const W = wrapRef.current!.getBoundingClientRect();
+    const s = sim.current;
+    s.px = clientX - W.left;
+    s.py = clientY - W.top;
+    s.seen = true;
+  };
+
+  return (
+    <div
+      ref={wrapRef}
+      onPointerMove={(e) => {
+        onPointerMove?.(e);
+        if (on && e.pointerType === "mouse") place(e.clientX, e.clientY);
+      }}
+      onPointerLeave={(e) => {
+        onPointerLeave?.(e);
+        sim.current.seen = false;
+      }}
+      onFocus={(e) => {
+        onFocus?.(e);
+        // Keyboard users get the same show: the spider walks over to whatever gets focus.
+        const t = e.target as HTMLElement;
+        if (!on || !t.matches(":focus-visible")) return;
+        const r = t.getBoundingClientRect();
+        place(r.left + r.width / 2, r.bottom + 28);
+      }}
+      className={cn("relative overflow-hidden", className)}
+      {...props}
+    >
+      {children}
+      {on && <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-50 size-full" />}
+    </div>
+  );
+}
+
+/* ---------------- drawing ---------------- */
+
+type SimState = {
+  x: number; y: number; th: number; tw: number; legs: Leg[];
+};
+
+function drawSpider(
+  ctx: CanvasRenderingContext2D,
+  s: SimState,
+  o: { color: string; markColor: string },
+  U: number,
+  dark: boolean,
+  speed: number,
+) {
+  const body = dark ? mix(o.color, 0.18) : o.color;
+  const rim = dark ? "rgba(255,236,210,0.55)" : "rgba(255,255,255,0.28)";
+  const c = Math.cos(s.th);
+  const sn = Math.sin(s.th);
+
+  // Shadow on the page.
+  ctx.save();
+  ctx.translate(s.x + 3 * U, s.y + 5 * U);
+  ctx.rotate(s.th);
+  ctx.fillStyle = "rgba(0,0,0,0.16)";
+  ctx.beginPath();
+  ctx.ellipse(-6 * U, 0, 24 * U, 13 * U, 0, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+
+  // Legs: two segments each. The knee takes whichever bend points away from the body.
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const l of s.legs) {
+    const hx = s.x + (l.hx * c - l.hy * sn) * U;
+    const hy = s.y + (l.hx * sn + l.hy * c) * U;
+    const seg = SEG * U;
+    const dx = l.x - hx;
+    const dy = l.y - hy;
+    const d = clamp(Math.hypot(dx, dy), 0.001, seg * 2 - 0.5);
+    const base = Math.atan2(dy, dx);
+    const a = Math.acos(clamp(d / (2 * seg), -1, 1));
+    const lat = (ang: number) => (Math.cos(ang) * seg * -sn + Math.sin(ang) * seg * c) * l.side;
+    const bend = lat(base + a) > lat(base - a) ? a : -a;
+    const kx = hx + Math.cos(base + bend) * seg;
+    const ky = hy + Math.sin(base + bend) * seg;
+    // The foot can lag past full reach for a frame: draw to where the leg can actually get.
+    const fx = hx + (dx / (Math.hypot(dx, dy) || 1)) * d;
+    const fy = hy + (dy / (Math.hypot(dx, dy) || 1)) * d;
+    for (const [w, col] of [[3.4, body], [1, rim]] as const) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = w * U;
+      ctx.beginPath();
+      ctx.moveTo(hx, hy);
+      ctx.lineTo(kx, ky);
+      ctx.stroke();
+      ctx.lineWidth = w * 0.62 * U;
+      ctx.beginPath();
+      ctx.moveTo(kx, ky);
+      ctx.lineTo(fx, fy);
+      ctx.stroke();
+    }
+    // A pale band at the knee.
+    ctx.fillStyle = o.markColor;
+    ctx.globalAlpha = 0.7;
+    ctx.beginPath();
+    ctx.arc(kx, ky, 1.5 * U, 0, TAU);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  ctx.save();
+  ctx.translate(s.x, s.y);
+  ctx.rotate(s.th);
+  // The abdomen sways a little as it walks.
+  const sway = Math.sin(s.tw * 2) * 0.05 * clamp(speed / 160, 0, 1);
+
+  ctx.save();
+  ctx.translate(-14 * U, 0);
+  ctx.rotate(sway);
+  const g = ctx.createRadialGradient(-2 * U, -3 * U, 1 * U, 0, 0, 17 * U);
+  g.addColorStop(0, mix(body.startsWith("#") ? body : o.color, 0.3));
+  g.addColorStop(1, body);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 17 * U, 13.5 * U, 0, 0, TAU);
+  ctx.fill();
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 1 * U;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 17 * U, 13.5 * U, 0, Math.PI * 0.95, Math.PI * 1.45);
+  ctx.stroke();
+  // Cream markings: a spine of spots, a pair at the shoulder.
+  ctx.fillStyle = o.markColor;
+  const spots: [number, number, number, number][] = [[6, 0, 3.2, 2.4], [0, 0, 3.8, 3], [-6, 0, 3, 2.4], [-11, 0, 2, 1.6], [4, -6, 2, 2], [4, 6, 2, 2], [-3, -7, 1.6, 1.6], [-3, 7, 1.6, 1.6]];
+  for (const [x, y, rx, ry] of spots) {
+    ctx.beginPath();
+    ctx.ellipse(x * U, y * U, rx * U, ry * U, 0, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Cephalothorax.
+  ctx.fillStyle = mix(o.color, dark ? 0.05 : -0.18);
+  ctx.beginPath();
+  ctx.ellipse(8 * U, 0, 10 * U, 8 * U, 0, 0, TAU);
+  ctx.fill();
+  ctx.strokeStyle = rim;
+  ctx.lineWidth = 0.9 * U;
+  ctx.beginPath();
+  ctx.ellipse(8 * U, 0, 10 * U, 8 * U, 0, Math.PI * 0.95, Math.PI * 1.5);
+  ctx.stroke();
+  // Palps and fangs.
+  ctx.strokeStyle = body;
+  ctx.lineWidth = 2 * U;
+  for (const side of [1, -1]) {
+    const tap = Math.sin(s.tw * 1.3 + side) * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(16 * U, 3 * U * side);
+    ctx.lineTo((22 + tap) * U, 6 * U * side);
+    ctx.stroke();
+  }
+  // Eyes: two large, six small.
+  ctx.fillStyle = "#14100c";
+  for (const side of [1, -1]) {
+    for (const [x, y, r] of [[15, 2.2, 1.7], [12.8, 4.2, 1.1], [11, 2.4, 1.1]] as const) {
+      ctx.beginPath();
+      ctx.arc(x * U, y * U * side, r * U, 0, TAU);
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle = "rgba(255,255,255,0.8)";
+  for (const side of [1, -1]) {
+    ctx.beginPath();
+    ctx.arc(14.6 * U, 2.0 * U * side, 0.5 * U, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+15:Tde4,"use client";
+
+import { SilkSpiderCursor } from "./component";
+
+const stats = [
+  { label: "p95 latency", value: "184 ms", note: "Down 12 ms since Monday", pos: "sm:col-start-1 sm:mt-24" },
+  { label: "Error rate", value: "0.12%", note: "Three services, none above 0.3%", pos: "sm:col-start-2 sm:mt-0" },
+  { label: "Traces today", value: "2.4M", note: "Sampled at 5%, kept for 30 days", pos: "sm:col-start-3 sm:mt-40" },
+];
+
+export default function Demo() {
+  return (
+    <SilkSpiderCursor className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col justify-between gap-16 px-6 py-8 sm:px-10">
+        <nav className="flex items-center justify-between text-sm">
+          <a href="#top" className="rounded-md font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            Gossamer
+          </a>
+          <div className="flex gap-1">
+            {["Traces", "Alerts", "Pricing", "Docs"].map((l) => (
+              <a
+                key={l}
+                href={`#${l.toLowerCase()}`}
+                className="rounded-md px-3 py-1.5 text-foreground/75 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {l}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <header id="top" className="max-w-2xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-foreground/70">Request tracing for small teams</p>
+          <h1 className="mt-6 text-balance text-5xl font-semibold leading-[1] tracking-tighter sm:text-7xl">
+            Catch the slow request <span className="font-serif font-normal italic">before it lands.</span>
+          </h1>
+          <p className="mt-6 max-w-md text-pretty text-base text-foreground/80 sm:text-lg">
+            Gossamer follows each request across your services and points at the one that dragged. Set it up in an
+            afternoon; read the first trace before dinner.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button className="h-11 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              Start a trace
+            </button>
+            <a
+              href="#docs"
+              className="inline-flex h-11 items-center rounded-full border border-border px-5 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Read the docs
+            </a>
+          </div>
+        </header>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          {stats.map((s) => (
+            <div key={s.label} data-spider-anchor className={`rounded-2xl border border-border bg-card/70 p-5 ${s.pos}`}>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{s.label}</p>
+              <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight">{s.value}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{s.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="max-w-xs text-xs text-muted-foreground">
+          Move the pointer. The spider ties a thread between the buttons, links and cards it passes. Brush a thread to
+          pluck it.
+        </p>
+      </div>
+    </SilkSpiderCursor>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"silk-spider-cursor","name":"Silk Spider Cursor","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"silk-spider-cursor","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

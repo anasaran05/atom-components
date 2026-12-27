@@ -1,0 +1,156 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:Te9f,"use client";
+
+import * as React from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { cn } from "@/lib/utils";
+
+function useFinePointer() {
+  const [fine, setFine] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+export interface PetCursorProps extends React.ComponentProps<"div"> {
+  /** Seconds without movement before the pet falls asleep. */
+  sleepAfter?: number;
+}
+
+/** Wrap any area. A small creature follows the pointer a step behind, watches it, blinks and naps when you stop. */
+export function PetCursor({ sleepAfter = 2.5, className, children, ...props }: PetCursorProps) {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const on = fine && !reduce;
+  const [shown, setShown] = React.useState(false);
+  const [asleep, setAsleep] = React.useState(false);
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const px = useSpring(x, { stiffness: 50, damping: 11 });
+  const py = useSpring(y, { stiffness: 50, damping: 11 });
+  const look = (axis: 0 | 1) => ([a, b, c, d]: number[]) => {
+    const dx = a - c;
+    const dy = b - d;
+    const l = Math.hypot(dx, dy) || 1;
+    return ((axis ? dy : dx) / l) * Math.min(l / 10, 3.5);
+  };
+  const ex = useTransform([x, y, px, py], look(0));
+  const ey = useTransform([x, y, px, py], look(1));
+
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+
+  return (
+    <div
+      onPointerMove={(e) => {
+        if (!on) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        x.set(e.clientX - r.left + 28);
+        y.set(e.clientY - r.top + 28);
+        if (!shown) {
+          px.jump(x.get());
+          py.jump(y.get());
+          setShown(true);
+        }
+        setAsleep(false);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => setAsleep(true), sleepAfter * 1000);
+      }}
+      onPointerLeave={() => {
+        clearTimeout(timer.current);
+        setShown(false);
+        setAsleep(false);
+      }}
+      className={cn("relative overflow-hidden", className)}
+      {...props}
+    >
+      {children}
+      {on && shown && (
+        <motion.div aria-hidden style={{ x: px, y: py }} className="pointer-events-none absolute left-0 top-0 z-50">
+          <div className="relative -ml-5 -mt-[18px] h-9 w-10 rounded-[50%_50%_46%_46%] bg-gradient-to-b from-amber-300 to-rose-400 shadow-lg shadow-rose-500/30">
+            <div className="absolute left-1.5 top-3 flex gap-[9px]">
+              {[0, 1].map((i) => (
+                <motion.span
+                  key={i}
+                  animate={{ scaleY: asleep ? 0.12 : [1, 1, 0.1, 1] }}
+                  transition={asleep ? { duration: 0.3 } : { duration: 3.2, times: [0, 0.9, 0.95, 1], repeat: Infinity }}
+                  className="grid size-[9px] place-items-center rounded-full bg-white"
+                >
+                  <motion.span style={{ x: ex, y: ey }} className="size-1 rounded-full bg-neutral-900" />
+                </motion.span>
+              ))}
+            </div>
+            <span className="absolute bottom-2 left-1 size-2 rounded-full bg-rose-500/40" />
+            <span className="absolute bottom-2 right-1 size-2 rounded-full bg-rose-500/40" />
+            {asleep && <span className="absolute -right-2 -top-3 text-xs font-semibold text-foreground/70">z</span>}
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+}
+15:T511,import { PetCursor } from "./component";
+
+export default function Demo() {
+  return (
+    <PetCursor className="min-h-screen bg-background px-8 py-20 text-foreground">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_80%_10%,color-mix(in_oklab,#fbbf24_16%,transparent),transparent),radial-gradient(40%_40%_at_10%_90%,color-mix(in_oklab,#fb7185_14%,transparent),transparent)]" />
+      <article className="relative mx-auto max-w-xl">
+        <p className="text-sm font-medium text-rose-500">Field notes</p>
+        <h1 className="mb-6 mt-2 text-balance text-4xl font-semibold leading-tight tracking-tighter">
+          Why the best reading apps feel like company
+        </h1>
+        <div className="space-y-4 text-pretty text-muted-foreground">
+          <p>Reading is quiet work, and a page that does nothing can feel lonely. A little movement at the edge of your attention changes that.</p>
+          <p>Stop scrolling for a moment and see what happens. The small visitor is watching your pointer, and when you stay still long enough, it will settle down for a nap.</p>
+          <p>Move again and it wakes up, blinks, and trots after you at its own pace, never quite catching up.</p>
+        </div>
+      </article>
+    </PetCursor>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"pet-cursor","name":"Pet Cursor","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"pet-cursor","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

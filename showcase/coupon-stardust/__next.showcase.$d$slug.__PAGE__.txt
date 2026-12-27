@@ -1,0 +1,372 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T2ebf,"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BadgeCheck, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface Coupon {
+  code: string;
+  percent: number;
+}
+
+export interface CouponStardustProps {
+  coupons: Coupon[];
+  subtotal: number;
+  currency?: string;
+  locale?: string;
+  /** Flight time of one grain, in seconds. */
+  duration?: number;
+  /** Roughly how many grains a coupon breaks into. */
+  grains?: number;
+  onApply?: (coupon: Coupon | null, total: number) => void;
+  onPlaceOrder?: (total: number) => void;
+  children?: ReactNode;
+  className?: string;
+}
+
+type Box = { x: number; y: number; w: number; h: number };
+type Flight = { coupon: Coupon; from: Box; to: Box };
+
+const HOLO = "bg-[linear-gradient(115deg,#d9c8ff,#c4ecff_30%,#d5ffe4_50%,#ffe6c9_70%,#ffcfe8)] text-zinc-900";
+const RING = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
+/** Seconds between the first and last grain leaving: this is what makes the tail long. */
+const STAGGER = 0.5;
+
+export function CouponStardust({
+  coupons,
+  subtotal,
+  currency = "INR",
+  locale = "en-IN",
+  duration = 0.95,
+  grains = 1400,
+  onApply,
+  onPlaceOrder,
+  children,
+  className,
+}: CouponStardustProps) {
+  const reduce = useReducedMotion();
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const [applied, setApplied] = useState<Coupon | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const slot = useRef<HTMLSpanElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const removeButton = useRef<HTMLButtonElement>(null);
+
+  const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(n);
+  const saving = applied ? Math.round(subtotal * applied.percent) / 100 : 0;
+  const total = subtotal - saving;
+
+  const land = (coupon: Coupon) => {
+    setFlight(null);
+    setApplied(coupon);
+    onApply?.(coupon, subtotal - Math.round(subtotal * coupon.percent) / 100);
+  };
+  const landRef = useRef(land);
+  useEffect(() => {
+    landRef.current = land;
+  });
+
+  const pick = (coupon: Coupon, el: HTMLElement) => {
+    if (flight) return;
+    if (reduce || !root.current || !slot.current) return land(coupon);
+    const base = root.current.getBoundingClientRect();
+    const box = (r: DOMRect): Box => ({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });
+    setFlight({ coupon, from: box(el.getBoundingClientRect()), to: box(slot.current.getBoundingClientRect()) });
+  };
+
+  useEffect(() => {
+    const el = canvas.current;
+    const ctx = el?.getContext("2d");
+    if (!flight || !el || !ctx) return;
+    const { from, to } = flight;
+    const dpr = window.devicePixelRatio || 1;
+    const width = el.clientWidth;
+    const height = el.clientHeight;
+    el.width = width * dpr;
+    el.height = height * dpr;
+    ctx.scale(dpr, dpr);
+
+    const specks = Array.from({ length: grains }, () => {
+      const u = Math.random();
+      return {
+        u,
+        v: Math.random(),
+        delay: u * STAGGER * 0.8 + Math.random() * STAGGER * 0.2,
+        jx: (Math.random() - 0.5) * 34,
+        jy: (Math.random() - 0.5) * 22,
+        size: Math.random() < 0.04 ? 2.6 : 1 + Math.random(),
+        hue: 180 + Math.random() * 170,
+        phase: Math.random() * Math.PI * 2,
+      };
+    });
+
+    // The stream's spine: out to the right of the ticket, then hooking down and left into the total.
+    const a = { x: from.x + from.w / 2, y: from.y + from.h / 2 };
+    const d = { x: to.x + to.w / 2, y: to.y + to.h / 2 };
+    const b = { x: Math.min(width * 0.62, a.x + width * 0.3), y: a.y };
+    const c = { x: Math.min(width * 0.8, d.x + width * 0.6), y: d.y - (d.y - a.y) * 0.25 };
+    const bez = (p0: number, p1: number, p2: number, p3: number, t: number) => {
+      const s = 1 - t;
+      return s * s * s * p0 + 3 * s * s * t * p1 + 3 * s * t * t * p2 + t * t * t * p3;
+    };
+
+    const start = performance.now();
+    let frame = requestAnimationFrame(function draw(now) {
+      const time = (now - start) / 1000;
+      ctx.clearRect(0, 0, width, height);
+      let landed = true;
+      for (const g of specks) {
+        const p = Math.min(1, Math.max(0, (time - g.delay) / duration));
+        if (p < 1) landed = false;
+        if (time < g.u * STAGGER * 0.8) continue; // still part of the ticket
+        const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        const arc = Math.sin(Math.PI * e);
+        const w = from.w + (to.w - from.w) * e;
+        const h = from.h + (to.h - from.h) * e;
+        const squeeze = 1 - 0.88 * arc;
+        const x = bez(a.x, b.x, c.x, d.x, e) + (g.u - 0.5) * w * squeeze + g.jx * arc * 0.5;
+        const y = bez(a.y, b.y, c.y, d.y, e) + (g.v - 0.5) * h * squeeze + g.jy * arc * 0.5;
+        ctx.globalAlpha = 0.65 + 0.35 * Math.sin(time * 14 + g.phase);
+        ctx.fillStyle = `hsl(${g.hue} 90% 66%)`;
+        ctx.fillRect(x, y, g.size, g.size);
+      }
+      if (landed) landRef.current(flight.coupon);
+      else frame = requestAnimationFrame(draw);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [flight, duration, grains]);
+
+  useEffect(() => {
+    if (applied) removeButton.current?.focus({ preventScroll: true });
+  }, [applied]);
+
+  const remove = () => {
+    setApplied(null);
+    onApply?.(null, subtotal);
+  };
+
+  return (
+    <div
+      ref={root}
+      className={cn("relative w-full overflow-hidden rounded-3xl border border-border bg-background text-foreground", className)}
+    >
+      <section className="px-6 pt-6">
+        <h2 className="text-sm font-semibold">Coupons</h2>
+        <div className="relative mt-2 h-16">
+          <AnimatePresence initial={false}>
+            {applied ? (
+              <motion.div
+                key="applied"
+                initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 flex items-center gap-3 rounded-2xl bg-muted px-4"
+              >
+                <BadgeCheck aria-hidden className="size-6 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{applied.code} applied</p>
+                  <p className="text-xs font-medium tabular-nums text-emerald-700 dark:text-emerald-400">
+                    {applied.percent}% off · −{money(saving)}
+                  </p>
+                </div>
+                <button
+                  ref={removeButton}
+                  type="button"
+                  onClick={remove}
+                  aria-label={`Remove coupon ${applied.code}`}
+                  className={cn("grid size-7 place-items-center rounded-full bg-background", RING)}
+                >
+                  <X aria-hidden className="size-3.5" />
+                </button>
+              </motion.div>
+            ) : (
+              <motion.ul
+                key="list"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 flex items-center gap-3 overflow-x-auto px-1 [scrollbar-width:none]"
+              >
+                {coupons.map((coupon) => {
+                  const leaving = flight?.coupon.code === coupon.code;
+                  return (
+                    <li key={coupon.code} className="shrink-0">
+                      <motion.button
+                        type="button"
+                        onClick={(event) => pick(coupon, event.currentTarget)}
+                        aria-disabled={!!flight}
+                        aria-label={`Apply ${coupon.code}, ${coupon.percent}% off`}
+                        whileTap={reduce || flight ? undefined : { scale: 0.95 }}
+                        initial={false}
+                        animate={{ clipPath: leaving ? "inset(0% 0% 0% 100%)" : "inset(0% 0% 0% 0%)" }}
+                        transition={{ duration: leaving ? STAGGER * 0.8 : 0, ease: "linear" }}
+                        className={cn("relative flex h-12 items-stretch rounded-xl", HOLO, RING)}
+                      >
+                        <span className="flex items-center px-4 text-sm font-bold tracking-tight">{coupon.code}</span>
+                        <span className="relative flex items-center border-l border-dashed border-zinc-900/40 px-3 text-xs font-semibold tabular-nums">
+                          <span aria-hidden className="absolute -left-1.5 -top-1.5 size-3 rounded-full bg-background" />
+                          <span aria-hidden className="absolute -bottom-1.5 -left-1.5 size-3 rounded-full bg-background" />
+                          {coupon.percent}%
+                        </span>
+                      </motion.button>
+                    </li>
+                  );
+                })}
+              </motion.ul>
+            )}
+          </AnimatePresence>
+        </div>
+      </section>
+
+      <div className="px-6 py-4">{children}</div>
+
+      <footer className="flex items-center justify-between gap-4 border-t border-border px-6 py-4">
+        <div>
+          <div className="flex h-5 items-center gap-2">
+            <span className="text-xs text-muted-foreground">Total</span>
+            <span ref={slot} aria-hidden className="h-4 w-16">
+              <motion.span
+                initial={false}
+                animate={{ opacity: applied ? 1 : 0, scale: applied || reduce ? 1 : 0.6 }}
+                className={cn("flex size-full items-center justify-center rounded text-[9px] font-bold", HOLO)}
+              >
+                {applied?.code}
+              </motion.span>
+            </span>
+          </div>
+          <Rolling text={money(total)} still={!!reduce} />
+          <motion.p
+            initial={false}
+            animate={{ opacity: applied ? 1 : 0 }}
+            aria-hidden={!applied}
+            className="h-4 text-xs font-medium tabular-nums text-emerald-700 dark:text-emerald-400"
+          >
+            You save {money(saving)}
+          </motion.p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onPlaceOrder?.(total)}
+          disabled={!!flight}
+          className={cn("rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground disabled:opacity-60", RING)}
+        >
+          Place order
+        </button>
+      </footer>
+
+      <p role="status" className="sr-only">
+        {applied ? `${applied.code} applied. You save ${money(saving)}. Total ${money(total)}.` : ""}
+      </p>
+      {flight && <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 size-full" />}
+    </div>
+  );
+}
+
+/** Each character that changes rolls up, left to right. */
+function Rolling({ text, still }: { text: string; still: boolean }) {
+  const chars = text.split("");
+  return (
+    <p className="text-xl font-bold tracking-tight tabular-nums">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden className="inline-flex overflow-hidden">
+        {chars.map((char, i) => (
+          // Keyed from the right so the decimals stay put when the number gets shorter.
+          <span key={chars.length - i} className="relative inline-block whitespace-pre">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span
+                key={char}
+                className="inline-block"
+                initial={still ? { opacity: 0 } : { y: "100%", opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={still ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
+                transition={{ type: "spring", stiffness: 350, damping: 28, delay: still ? 0 : i * 0.04 }}
+              >
+                {char}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        ))}
+      </span>
+    </p>
+  );
+}
+15:T602,import { CouponStardust } from "./component";
+
+const delivery = [
+  { name: "Standard", time: "3–5 business days", price: "Free" },
+  { name: "Express", time: "1–2 business days", price: "₹149" },
+];
+
+export default function Demo() {
+  return (
+    <div className="flex min-h-screen items-center justify-center p-8">
+      <CouponStardust
+        className="max-w-sm"
+        subtotal={4499}
+        coupons={[
+          { code: "ATOM60", percent: 60 },
+          { code: "FIRST40", percent: 40 },
+          { code: "SAVE20", percent: 20 },
+        ]}
+      >
+        <fieldset>
+          <legend className="text-sm font-semibold">Delivery</legend>
+          <p className="mt-1 text-xs text-muted-foreground">Home, 14 Lake View Road, Bengaluru 560008</p>
+          <div className="mt-3 divide-y divide-border rounded-2xl border border-border">
+            {delivery.map((option, i) => (
+              <label key={option.name} className="flex cursor-pointer items-center gap-3 px-4 py-3">
+                <input type="radio" name="delivery" defaultChecked={i === 0} className="accent-primary" />
+                <span className="flex-1">
+                  <span className="block text-sm font-medium">{option.name}</span>
+                  <span className="block text-xs text-muted-foreground">{option.time}</span>
+                </span>
+                <span className="text-sm tabular-nums">{option.price}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </CouponStardust>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"coupon-stardust","name":"Coupon Stardust","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"coupon-stardust","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

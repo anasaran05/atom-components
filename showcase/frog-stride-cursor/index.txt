@@ -1,0 +1,1459 @@
+1:"$Sreact.fragment"
+2:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+7:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+8:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+9:I[96405,["$2","$6","$7","$8"],"Theme"]
+2e:"ViewportBoundary"
+2f:I[97367,["$2"],"$2e"]
+31:"MetadataBoundary"
+32:I[97367,["$2"],"$31"]
+33:"$Sreact.suspense"
+35:I[68027,["$2"],"default",1]
+:HL["/atom-components/_next/static/chunks/361w87mea3yxc.css","style"]
+:HL["/atom-components/_next/static/chunks/3qw2muafostnr.css","style"]
+:HL["/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","style"]
+:HL["/atom-components/_next/static/chunks/1xvra5t27-izw.css","style"]
+:HL["/atom-components/_next/static/chunks/295jc_9502ual.css","style"]
+:HL["/atom-components/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/atom-components/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2b:X
+2c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L2d","p":false,"v":null}}]]
+29:[["children",{"s":{"n":"slug","t":"d","k":"frog-stride-cursor","s":[]},"h":512,"d":{"r":"$L2a","p":false,"v":"$2b"},"c":"$Q2c"}]]
+5:[["children",{"s":"showcase","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/1xvra5t27-izw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/295jc_9502ual.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/2ow1-2pjraibc.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/35snl_o4rmee2.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/0m78hedm_iv3z.js","async":true,"nonce":"$undefined"}]],["$","$L9",null,{"theme":{"name":"neutral","__built":true,"tokens":{"--font-size-4xs":"0.375rem","--font-size-3xs":"0.4375rem","--font-size-2xs":"0.5rem","--font-size-xs":"0.625rem","--font-size-sm":"0.75rem","--font-size-base":"0.875rem","--font-size-lg":"1.0625rem","--font-size-xl":"1.25rem","--font-size-2xl":"1.5rem","--font-size-3xl":"1.8125rem","--font-size-4xl":"2.1875rem","--font-size-5xl":"2.625rem","--text-heading-1-size":"var(--font-size-2xl)","--text-heading-1-weight":"var(--font-weight-semibold)","--text-heading-1-leading":"1.3333","--text-heading-2-size":"var(--font-size-xl)","--text-heading-2-weight":"var(--font-weight-semibold)","--text-heading-2-leading":"1.4","--text-heading-3-size":"var(--font-size-lg)","--text-heading-3-weight":"var(--font-weight-bold)","--text-heading-3-leading":"1.4118","--text-heading-4-size":"var(--font-size-base)","--text-heading-4-weight":"var(--font-weight-bold)","--text-heading-4-leading":"1.4286","--text-heading-5-size":"var(--font-size-sm)","--text-heading-5-weight":"var(--font-weight-semibold)","--text-heading-5-leading":"1.6667","--text-heading-6-size":"var(--font-size-xs)","--text-heading-6-weight":"var(--font-weight-semibold)","--text-heading-6-leading":"1.6","--text-body-size":"var(--font-size-base)","--text-body-weight":"var(--font-weight-normal)","--text-body-leading":"1.4286","--text-large-size":"var(--font-size-lg)","--text-large-weight":"var(--font-weight-semibold)","--text-large-leading":"1.4118","--text-label-size":"var(--font-size-base)","--text-label-weight":"var(--font-weight-medium)","--text-label-leading":"1.4286","--text-code-size":"var(--font-size-base)","--text-code-weight":"var(--font-weight-normal)","--text-code-leading":"1.4286","--text-supporting-size":"var(--font-size-sm)","--text-supporting-weight":"var(--font-weight-normal)","--text-supporting-leading":"1.6667","--text-display-1-size":"var(--font-size-5xl)","--text-display-1-weight":"var(--font-weight-normal)","--text-display-1-leading":"1.2381","--text-display-2-size":"var(--font-size-4xl)","--text-display-2-weight":"var(--font-weight-normal)","--text-display-2-leading":"1.2571","--text-display-3-size":"var(--font-size-3xl)","--text-display-3-weight":"var(--font-weight-normal)","--text-display-3-leading":"1.3793","--duration-fast-min":"95ms","--duration-fast":"125ms","--duration-fast-max":"165ms","--duration-medium-min":"225ms","--duration-medium":"300ms","--duration-medium-max":"400ms","--duration-slow-min":"525ms","--duration-slow":"700ms","--duration-slow-max":"935ms","--_astryx-pre-tempo-duration-fast-min":"95ms","--_astryx-pre-tempo-duration-fast":"125ms","--_astryx-pre-tempo-duration-fast-max":"165ms","--_astryx-pre-tempo-duration-medium-min":"225ms","--_astryx-pre-tempo-duration-medium":"300ms","--_astryx-pre-tempo-duration-medium-max":"400ms","--_astryx-pre-tempo-duration-slow-min":"525ms","--_astryx-pre-tempo-duration-slow":"700ms","--_astryx-pre-tempo-duration-slow-max":"935ms","--_astryx-motion-tempo":"1","--font-family-body":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-heading":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-code":"ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace","--color-syntax-keyword":"light-dark(#6b187c, #efa8ff)","--color-syntax-string":"light-dark(#0b5615, #a4d6a3)","--color-syntax-comment":"light-dark(#525252, #b9b9b9)","--color-syntax-number":"light-dark(#733100, #ffb37e)","--color-syntax-function":"light-dark(#00458c, #a1caff)","--color-syntax-type":"light-dark(#6b187c, #efa8ff)","--color-syntax-variable":"light-dark(#111111, #e2e2e2)","--color-syntax-operator":"light-dark(#525252, #b9b9b9)","--color-syntax-constant":"light-dark(#733100, #ffb37e)","--color-syntax-tag":"light-dark(#8a0011, #ffaea7)","--color-syntax-attribute":"light-dark(#584400, #eec448)","--color-syntax-property":"light-dark(#005348, #90d7c8)","--color-syntax-punctuation":"light-dark(#525252, #b9b9b9)","--color-syntax-background":"light-dark(#ffffff, #111111)","--color-syntax-added":"color-mix(in srgb, var(--color-success-muted) 25%, transparent)","--color-syntax-removed":"color-mix(in srgb, var(--color-error-muted) 25%, transparent)","--color-syntax-diff-header":"transparent","--color-syntax-added-marker":"var(--color-syntax-punctuation)","--color-syntax-removed-marker":"var(--color-syntax-punctuation)","--color-data-categorical-blue":"light-dark(#1e81f0, #5aa0f8)","--color-data-categorical-orange":"light-dark(#d97000, #eb9352)","--color-data-categorical-purple":"light-dark(#9f3cb5, #b870c9)","--color-data-categorical-green":"light-dark(#4a984c, #85bb85)","--color-data-categorical-pink":"light-dark(#e25796, #fd92bd)","--color-data-categorical-cyan":"light-dark(#00859d, #35a0b7)","--color-data-categorical-red":"light-dark(#ed5753, #ee736c)","--color-data-categorical-teal":"light-dark(#009986, #4fb1a0)","--color-data-categorical-brown":"light-dark(#9e5500, #c67e35)","--color-data-categorical-indigo":"light-dark(#7b80fa, #a8b2ff)","--color-data-neutral":"light-dark(#848484, #9e9e9e)","--color-data-blue-1":"light-dark(#d0e5ff, #d0e5ff)","--color-data-blue-2":"light-dark(#88bcff, #88bcff)","--color-data-blue-3":"light-dark(#348ffd, #4a92eb)","--color-data-blue-4":"light-dark(#0067ce, #346bb1)","--color-data-blue-5":"light-dark(#00458c, #2b486c)","--color-data-shamrock-1":"light-dark(#cbeeca, #ceecce)","--color-data-shamrock-2":"light-dark(#90ca90, #97c897)","--color-data-shamrock-3":"light-dark(#59a55b, #65a266)","--color-data-shamrock-4":"light-dark(#2f7d33, #497849)","--color-data-shamrock-5":"light-dark(#0b5615, #344e34)","--color-data-orange-1":"light-dark(#ffdac2, #ffdac2)","--color-data-orange-2":"light-dark(#ff9e55, #f7a266)","--color-data-orange-3":"light-dark(#d97000, #d1762b)","--color-data-orange-4":"light-dark(#a54f00, #9b5627)","--color-data-orange-5":"light-dark(#733100, #603d2a)","--color-data-pink-1":"light-dark(#ffd5e4, #ffd5e4)","--color-data-pink-2":"light-dark(#ff90bd, #fd92bd)","--color-data-pink-3":"light-dark(#e25796, #d76395)","--color-data-pink-4":"light-dark(#b52970, #a1476e)","--color-data-pink-5":"light-dark(#83004b, #663449)","--color-data-purple-1":"light-dark(#f7d5ff, #f7d5ff)","--color-data-purple-2":"light-dark(#e496f6, #de9ced)","--color-data-purple-3":"light-dark(#bb5fd1, #b870c9)","--color-data-purple-4":"light-dark(#9130a7, #895196)","--color-data-purple-5":"light-dark(#6b187c, #58395f)","--color-data-red-1":"light-dark(#ffd8d4, #ffd8d4)","--color-data-red-2":"light-dark(#ff9890, #ff9890)","--color-data-red-3":"light-dark(#ed5753, #e1645e)","--color-data-red-4":"light-dark(#c0262c, #a84743)","--color-data-red-5":"light-dark(#8a0011, #6b3431)","--color-data-teal-1":"light-dark(#c1eee4, #c6ece3)","--color-data-teal-2":"light-dark(#74ccbb, #81c9bb)","--color-data-teal-3":"light-dark(#01a894, #39a593)","--color-data-teal-4":"light-dark(#007c6d, #2d796c)","--color-data-teal-5":"light-dark(#005348, #2f4e48)","--color-data-yellow-1":"light-dark(#ffe193, #fae19e)","--color-data-yellow-2":"light-dark(#e2b623, #d7b554)","--color-data-yellow-3":"light-dark(#b18c00, #b18c00)","--color-data-yellow-4":"light-dark(#836700, #80681f)","--color-data-yellow-5":"light-dark(#584400, #524521)","--color-data-gray-1":"light-dark(#e2e2e2, #e2e2e2)","--color-data-gray-2":"light-dark(#b9b9b9, #b9b9b9)","--color-data-gray-3":"light-dark(#919191, #919191)","--color-data-gray-4":"light-dark(#6a6a6a, #6a6a6a)","--color-data-gray-5":"light-dark(#474747, #474747)","--color-background-surface":"light-dark(#ffffff, #262626)","--color-background-body":"light-dark(#f1f1f1, #1b1b1b)","--color-background-card":"light-dark(#ffffff, #1b1b1b)","--color-background-popover":"light-dark(#ffffff, #1b1b1b)","--color-background-muted":"light-dark(#f1f1f1, #1b1b1b)","--color-background-inverted":"light-dark(#1b1b1b, #ffffff)","--color-background-error-inverted":"light-dark(#af1320, #be4e49)","--color-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-accent-muted":"light-dark(#0000000e, #ffffff0c)","--color-neutral":"light-dark(#0000000F, #ffffff1A)","--color-overlay":"light-dark(#00000080, #000000CC)","--color-overlay-hover":"light-dark(#0000000D, #ffffff0D)","--color-overlay-pressed":"light-dark(#0000001A, #ffffff1A)","--color-text-primary":"light-dark(#000000, #ffffff)","--color-text-secondary":"light-dark(#474747, #9e9e9e)","--color-text-disabled":"light-dark(#919191, #525252)","--color-text-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-on-dark":"#ffffff","--color-on-light":"#111111","--color-on-accent":"light-dark(#ffffff, #111111)","--color-on-success":"light-dark(#ffffff, #111111)","--color-on-error":"light-dark(#ffffff, #111111)","--color-on-warning":"#111111","--color-info":"light-dark(#0074e2, #6d9cfe)","--color-info-muted":"light-dark(#b9d7ff, #88bcff3D)","--color-on-info":"light-dark(#ffffff, #111111)","--color-text-info":"light-dark(#0067ce, #a1caff)","--color-text-success":"light-dark(#2f7d33, #90ca90)","--color-text-warning":"light-dark(#836700, #eec448)","--color-text-error":"light-dark(#c0262c, #ffaea7)","--color-on-info-muted":"light-dark(#003978, #a1caff)","--color-on-success-muted":"light-dark(#00490b, #90ca90)","--color-on-warning-muted":"light-dark(#4b3900, #eec448)","--color-on-error-muted":"light-dark(#76000c, #ffaea7)","--color-icon-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-icon-primary":"light-dark(#000000, #ffffff)","--color-icon-secondary":"light-dark(#6a6a6a, #9e9e9e)","--color-icon-disabled":"light-dark(#919191, #525252)","--color-success":"light-dark(#198100, #64af4c)","--color-warning":"#ffce2f","--color-error":"light-dark(#c9303a, #ff705d)","--color-success-muted":"light-dark(#bce0bb, #90ca903D)","--color-error-muted":"light-dark(#ffc4be, #ff98903D)","--color-warning-muted":"light-dark(#fae19e, #e2b6233D)","--color-border":"light-dark(#00000014, #ffffff1A)","--color-border-emphasized":"light-dark(#d4d4d4, #525252)","--color-border-control":"light-dark(#d4d4d4, #525252)","--color-skeleton":"light-dark(#d4d4d4, #525252)","--color-track":"light-dark(#c6c6c6, #5e5e5e)","--color-shadow":"light-dark(#0000001A, #0000004D)","--color-tint-hover":"light-dark(#000000, #ffffff)","--color-background-red":"light-dark(#ffc4be, #5b2b28)","--color-border-red":"light-dark(#ffaea7, #fa6762)","--color-icon-red":"light-dark(#76000c, #ff9890)","--color-text-red":"light-dark(#76000c, #ffaea7)","--color-background-orange":"light-dark(#ffc7a1, #503424)","--color-border-orange":"light-dark(#ffc7a1, #df843f)","--color-icon-orange":"light-dark(#622700, #ff9e55)","--color-text-orange":"light-dark(#622700, #ffb37e)","--color-background-yellow":"light-dark(#fae19e, #453a1c)","--color-border-yellow":"light-dark(#e3c36c, #c29900)","--color-icon-yellow":"light-dark(#4b3900, #e2b623)","--color-text-yellow":"light-dark(#4b3900, #eec448)","--color-background-green":"light-dark(#bce0bb, #2b422b)","--color-border-green":"light-dark(#aad4a9, #6ab26b)","--color-icon-green":"light-dark(#00490b, #90ca90)","--color-text-green":"light-dark(#00490b, #90ca90)","--color-background-teal":"light-dark(#a9e2d6, #28413c)","--color-border-teal":"light-dark(#90d7c8, #4fb1a0)","--color-icon-teal":"light-dark(#00463d, #81c9bb)","--color-text-teal":"light-dark(#00463d, #90d7c8)","--color-background-cyan":"light-dark(#9ae2f4, #274046)","--color-border-cyan":"light-dark(#85d5e9, #49adc4)","--color-icon-cyan":"light-dark(#004351, #71c7dd)","--color-text-cyan":"light-dark(#004351, #85d5e9)","--color-background-blue":"light-dark(#b9d7ff, #253c5a)","--color-border-blue":"light-dark(#a1caff, #5aa0f8)","--color-icon-blue":"light-dark(#003978, #88bcff)","--color-text-blue":"light-dark(#003978, #a1caff)","--color-background-purple":"light-dark(#f7d5ff, #4a2f51)","--color-border-purple":"light-dark(#f3bfff, #d885eb)","--color-icon-purple":"light-dark(#5c0e6c, #e496f6)","--color-text-purple":"light-dark(#5c0e6c, #eaacf8)","--color-background-pink":"light-dark(#ffc0d7, #572b3d)","--color-border-pink":"light-dark(#ffc0d7, #fc78b1)","--color-icon-pink":"light-dark(#70003f, #fd92bd)","--color-text-pink":"light-dark(#70003f, #ffa9ca)","--color-background-gray":"light-dark(#e2e2e2, #303030)","--color-border-gray":"light-dark(#d4d4d4, #262626)","--color-icon-gray":"light-dark(#474747, #9e9e9e)","--color-text-gray":"light-dark(#1b1b1b, #d4d4d4)","--radius-none":"0px","--radius-inner":"0.375rem","--radius-element":"0.625rem","--radius-container":"0.75rem","--radius-page":"1.75rem","--radius-chat":"28px","--radius-full":"9999px","--shadow-low":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))","--shadow-med":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%))","--shadow-high":"0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%))","--shadow-inset-hover":"inset 0px 0px 0px 2px #0074e24D","--shadow-inset-selected":"inset 0px 0px 0px 2px #0074e280","--shadow-inset-success":"inset 0px 0px 0px 2px #2f7d334D","--shadow-inset-warning":"inset 0px 0px 0px 2px #f8d36a4D","--shadow-inset-error":"inset 0px 0px 0px 2px #de47454D"},"localTokens":{"--astryx-theme-neutral-color-status-fill-accent":"light-dark(#0074e2, #6d9cfe)"},"__localTokenOwners":{"--astryx-theme-neutral-color-status-fill-accent":"neutral"},"__localTokenLineage":["neutral"],"components":{"heading":{"level:1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-1-size)","fontWeight":"var(--text-heading-1-weight)","lineHeight":"var(--text-heading-1-leading)"},"level:2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-2-size)","fontWeight":"var(--text-heading-2-weight)","lineHeight":"var(--text-heading-2-leading)"},"level:3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-3-size)","fontWeight":"var(--text-heading-3-weight)","lineHeight":"var(--text-heading-3-leading)"},"level:4":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-4-size)","fontWeight":"var(--text-heading-4-weight)","lineHeight":"var(--text-heading-4-leading)"},"level:5":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-5-size)","fontWeight":"var(--text-heading-5-weight)","lineHeight":"var(--text-heading-5-leading)"},"level:6":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-6-size)","fontWeight":"var(--text-heading-6-weight)","lineHeight":"var(--text-heading-6-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"text":{"type:body":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-body-size)","lineHeight":"var(--text-body-leading)"},"type:large":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-large-size)","lineHeight":"var(--text-large-leading)"},"type:label":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-label-size)","lineHeight":"var(--text-label-leading)"},"type:code":{"fontFamily":"var(--font-family-code)","fontSize":"var(--text-code-size)","lineHeight":"var(--text-code-leading)"},"type:supporting":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-supporting-size)","lineHeight":"var(--text-supporting-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)",":where(:not(.astryx-checkbox-list-item, .astryx-radio-list-item))":{"fontWeight":"var(--font-weight-semibold)"}}},"command-palette-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item-label":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"file-input":{"mode:dropzone":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"citation":{"variant:number":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"button":{"variant:destructive":{"backgroundColor":"var(--color-error-muted)","color":"var(--color-on-error-muted)"}},"badge":{"variant:neutral":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"},"variant:red":{"backgroundColor":"var(--color-background-red)","color":"var(--color-text-red)"},"variant:orange":{"backgroundColor":"var(--color-background-orange)","color":"var(--color-text-orange)"},"variant:yellow":{"backgroundColor":"var(--color-background-yellow)","color":"var(--color-text-yellow)"},"variant:green":{"backgroundColor":"var(--color-background-green)","color":"var(--color-text-green)"},"variant:teal":{"backgroundColor":"var(--color-background-teal)","color":"var(--color-text-teal)"},"variant:cyan":{"backgroundColor":"var(--color-background-cyan)","color":"var(--color-text-cyan)"},"variant:blue":{"backgroundColor":"var(--color-background-blue)","color":"var(--color-text-blue)"},"variant:purple":{"backgroundColor":"var(--color-background-purple)","color":"var(--color-text-purple)"},"variant:pink":{"backgroundColor":"var(--color-background-pink)","color":"var(--color-text-pink)"},"variant:gray":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"}},"segmented-control":{"base":{"padding":"var(--spacing-1)"}},"segmented-control-item":{"base":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"},"size:sm":{"height":"max(calc(var(--size-element-sm) - 8px), 1lh)"},"size:md":{"height":"max(calc(var(--size-element-md) - 8px), 1lh)"},"size:lg":{"height":"max(calc(var(--size-element-lg) - 8px), 1lh)"},"selected":{"boxShadow":"none"}},"pagination-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"switch":{"base":{"--color-background-gray":"var(--color-border-emphasized)"}},"progress-bar":{"base":{"--color-background-muted":"var(--color-border-emphasized)"}},"progress-bar-fill":{"variant:neutral":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"},"variant:disabled":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"}},"card":{"base":{"padding":"var(--spacing-3)"},"variant:blue":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:cyan":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:green":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:orange":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:pink":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:purple":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:red":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:teal":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:yellow":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"}},"calendar-day":{"base":{":where(:not(:disabled, [aria-disabled=\"true\"], [data-in-range=\"in-range\"], [data-selected=\"selected\"]))":{"color":"var(--color-text-secondary)"},":hover:where(:not([data-selected=\"selected\"]))":{"color":"var(--color-text-primary)","fontWeight":"var(--font-weight-semibold)"}},"in-range":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}}},"date-range-input-preset":{"base":{"fontWeight":"var(--font-weight-normal)",":hover":{"color":"var(--color-text-primary)","textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}}},"section":{"base":{"padding":"var(--spacing-3)"}}},"__onDark":{"tokens":{"color-scheme":"dark","--color-text-primary":"var(--color-on-dark)","--color-icon-primary":"var(--color-on-dark)","--color-accent":"var(--color-on-dark)"}},"__onLight":{"tokens":{"color-scheme":"light","--color-text-primary":"var(--color-on-light)","--color-icon-primary":"var(--color-on-light)","--color-accent":"var(--color-on-light)"}},"__adaptations":{"widthBreakpoints":{"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536},"rules":[{"when":{"pointer":"coarse","width":{"below":"lg"}},"value":{"typography":{"scale":{"base":16,"ratio":1.1736}}}}]},"__axes":{"typography":{"scale":{"base":14,"ratio":1.2},"body":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"},"heading":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","weights":{"3":"bold","4":"bold"}},"code":{"family":"ui-monospace","fallbacks":"\"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"}},"motion":{"fast":125,"medium":300,"slow":700,"ratio":0.75}},"icons":{"close":"$La","chevronDown":"$Lb","chevronLeft":"$Lc","chevronRight":"$Ld","chevronsLeft":"$Le","chevronsRight":"$Lf","check":"$L10","success":"$L11","error":"$L12","warning":"$L13","info":"$L14","calendar":"$L15","clock":"$L16","externalLink":"$L17","menu":"$L18","moreHorizontal":"$L19","search":"$L1a","upload":"$L1b","arrowUp":"$L1c","arrowDown":"$L1d","arrowsUpDown":"$L1e","funnel":"$L1f","eyeSlash":"$L20","viewColumns":"$L21","copy":"$L22","checkDouble":"$L23","wrench":"$L24","stop":"$L25","microphone":"$L26","drag":"$L27"}},"mode":"light","children":"$L28"}]]}],"p":false,"v":null},"c":"$Q29"}]]
+0:{"P":null,"c":["","showcase","frog-stride-cursor",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"T19VSG_variable _8Li5zG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L2f",null,{"children":"$L30"}],["$","$L32",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$33",null,{"name":"Next.Metadata","children":"$L34"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$35",[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+36:I[5014,["$2","$6","$7","$8"],"default"]
+38:I[97367,["$2"],"OutletBoundary"]
+a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"x","size":24,"node":[["path",{"d":"M18 6 6 18","key":"1bl5f8"}],["path",{"d":"m6 6 12 12","key":"d8bk6v"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-left","size":24,"node":[["path",{"d":"m15 18-6-6 6-6","key":"1wnfg3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-right","size":24,"node":[["path",{"d":"m9 18 6-6-6-6","key":"mthhwq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-left","size":24,"node":[["path",{"d":"m11 17-5-5 5-5","key":"13zhaf"}],["path",{"d":"m18 17-5-5 5-5","key":"h8a8et"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-right","size":24,"node":[["path",{"d":"m6 17 5-5-5-5","key":"xnjwq"}],["path",{"d":"m13 17 5-5-5-5","key":"17xmmf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+10:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check","size":24,"node":[["path",{"d":"M20 6 9 17l-5-5","key":"1gmf2c"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+11:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-check-big","size":24,"node":[["path",{"d":"M21.801 10A10 10 0 1 1 17 3.335","key":"yps3ct"}],["path",{"d":"m9 11 3 3L22 4","key":"1pflzl"}]],"aliases":["check-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+12:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-x","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m15 9-6 6","key":"1uzhvr"}],["path",{"d":"m9 9 6 6","key":"z0biqf"}]],"aliases":["x-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+13:["$","$L36",null,{"ref":"$undefined","icon":{"name":"triangle-exclamation-point","size":24,"node":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3","key":"wmoenq"}],["path",{"d":"M12 9v4","key":"juzpu7"}],["path",{"d":"M12 17h.01","key":"p32p05"}]],"aliases":["alert-triangle","triangle-alert"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+14:["$","$L36",null,{"ref":"$undefined","icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+15:["$","$L36",null,{"ref":"$undefined","icon":{"name":"calendar","size":24,"node":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+16:["$","$L36",null,{"ref":"$undefined","icon":{"name":"clock","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+17:["$","$L36",null,{"ref":"$undefined","icon":{"name":"external-link","size":24,"node":[["path",{"d":"M15 3h6v6","key":"1q9fwt"}],["path",{"d":"M10 14 21 3","key":"gplh6r"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6","key":"a6xqqp"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+18:["$","$L36",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+19:["$","$L36",null,{"ref":"$undefined","icon":{"name":"ellipsis","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"1","key":"41hilf"}],["circle",{"cx":"19","cy":"12","r":"1","key":"1wjl8i"}],["circle",{"cx":"5","cy":"12","r":"1","key":"1pcz8c"}]],"aliases":["more-horizontal"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"search","size":24,"node":[["path",{"d":"m21 21-4.34-4.34","key":"14j7rj"}],["circle",{"cx":"11","cy":"11","r":"8","key":"4ej97u"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"upload","size":24,"node":[["path",{"d":"M12 3v12","key":"1x0j5s"}],["path",{"d":"m17 8-5-5-5 5","key":"7q97r8"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","key":"ih7n3h"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up","size":24,"node":[["path",{"d":"m5 12 7-7 7 7","key":"hav0vg"}],["path",{"d":"M12 19V5","key":"x0mq9r"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-down","size":24,"node":[["path",{"d":"M12 5v14","key":"s699le"}],["path",{"d":"m19 12-7 7-7-7","key":"1idqje"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up-down","size":24,"node":[["path",{"d":"m21 16-4 4-4-4","key":"f6ql7i"}],["path",{"d":"M17 20V4","key":"1ejh1v"}],["path",{"d":"m3 8 4-4 4 4","key":"11wl7u"}],["path",{"d":"M7 4v16","key":"1glfcx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"funnel","size":24,"node":[["path",{"d":"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z","key":"sc7q7i"}]],"aliases":["filter"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+20:["$","$L36",null,{"ref":"$undefined","icon":{"name":"eye-off","size":24,"node":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49","key":"sschsj"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242","key":"151rxh"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143","key":"13bj9a"}],["path",{"d":"m2 2 20 20","key":"1ooewy"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+21:["$","$L36",null,{"ref":"$undefined","icon":{"name":"columns-2","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}],["path",{"d":"M12 3v18","key":"108xh3"}]],"aliases":["columns"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+22:["$","$L36",null,{"ref":"$undefined","icon":{"name":"copy","size":24,"node":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2","key":"17jyea"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2","key":"zix9uf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+23:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check-check","size":24,"node":[["path",{"d":"M18 6 7 17l-5-5","key":"116fxf"}],["path",{"d":"m22 10-7.5 7.5L13 16","key":"ke71qq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+24:["$","$L36",null,{"ref":"$undefined","icon":{"name":"wrench","size":24,"node":[["path",{"d":"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z","key":"1ngwbx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+25:["$","$L36",null,{"ref":"$undefined","icon":{"name":"square","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+26:["$","$L36",null,{"ref":"$undefined","icon":{"name":"mic","size":24,"node":[["path",{"d":"M12 19v3","key":"npa21l"}],["path",{"d":"M19 10v2a7 7 0 0 1-14 0v-2","key":"1vc78b"}],["rect",{"x":"9","y":"2","width":"6","height":"13","rx":"3","key":"s6n7sd"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+27:["$","$L36",null,{"ref":"$undefined","icon":{"name":"grip-vertical","size":24,"node":[["circle",{"cx":"9","cy":"12","r":"1","key":"1vctgf"}],["circle",{"cx":"9","cy":"5","r":"1","key":"hp0tcf"}],["circle",{"cx":"9","cy":"19","r":"1","key":"fkjjf6"}],["circle",{"cx":"15","cy":"12","r":"1","key":"1tmaij"}],["circle",{"cx":"15","cy":"5","r":"1","key":"19l28e"}],["circle",{"cx":"15","cy":"19","r":"1","key":"f4zoj3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+28:["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]
+2a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+2d:["$","$1","c",{"children":["$L37",[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true,"nonce":"$undefined"}]],["$","$L38",null,{"children":["$","$33",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]]}]
+3a:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+3b:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+3c:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+3d:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+3e:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+3f:I[77340,["$2","$6","$7","$8","$3a","$3b","$3c","$3d","$3e"],"Viewer"]
+2b:C
+40:T7c3b,"use client";
+
+import * as React from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export interface FrogStrideCursorProps extends React.ComponentProps<"div"> {
+  /** Length of the frog, in px. */
+  size?: number;
+  /** Skin colour, as #rgb or #rrggbb. */
+  color?: string;
+  /** Iris colour, as #rgb or #rrggbb. */
+  eyeColor?: string;
+  /** Tongue colour, as #rgb or #rrggbb. */
+  tongueColor?: string;
+  /** How many flies buzz around. */
+  flies?: number;
+  /** Tongue reach, in frog lengths. */
+  reach?: number;
+  /** Milliseconds without pointer movement before the frog hops to the nearest `data-frog-rest` element. */
+  restAfter?: number;
+  /** Milliseconds without pointer movement before the frog dozes off (once it is home, if it has one). */
+  sleepAfter?: number;
+}
+
+type Fly = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; alive: boolean; respawn: number; seed: number };
+
+const N = 16; // tongue rope points
+const HOP = 0.62;
+const WIND = 0.22; // crouch before the leap
+const LAND = 0.34; // settle after it // seconds in the air
+const STEP = 0.2; // seconds a foot is in the air
+const THRESH = 9; // how far a planted foot may lag before it steps, in size / 64
+
+// Four legs: hip and resting foot in the body frame (x forward, y right), in units of size / 64.
+type Leg = { hx: number; hy: number; rx: number; ry: number; seg: number; w: number; side: 1 | -1; group: 0 | 1; x: number; y: number; sx: number; sy: number; tx: number; ty: number; t: number; stepping: boolean };
+function makeLegs(): Leg[] {
+  const legs: Leg[] = [];
+  for (const side of [1, -1] as const) {
+    for (const back of [false, true]) {
+      // Diagonal pairs move together: front-right with back-left, then the other two.
+      const group = ((back ? 1 : 0) + (side === 1 ? 0 : 1)) % 2 as 0 | 1;
+      legs.push({
+        hx: back ? -12 : 10, hy: (back ? 10 : 8) * side, rx: back ? -26 : 23, ry: (back ? 32 : 19) * side,
+        seg: back ? 18 : 11, w: back ? 1.25 : 0.85, side, group, x: 0, y: 0, sx: 0, sy: 0, tx: 0, ty: 0, t: 0, stepping: false,
+      });
+    }
+  }
+  return legs;
+}
+function bodyPoint(x: number, y: number, th: number, U: number, ox: number, oy: number) {
+  return { x: ox + (x * Math.cos(th) - y * Math.sin(th)) * U, y: oy + (x * Math.sin(th) + y * Math.cos(th)) * U };
+}
+const OUT = 0.11;
+const BACK = 0.17;
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const angDiff = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+
+/** Mix a hex colour toward white (amt > 0) or black (amt < 0). */
+function mix(hex: string, amt: number) {
+  let h = hex.replace("#", "");
+  if (h.length === 3) h = h.replace(/./g, "$&$&");
+  const n = parseInt(h, 16);
+  const t = amt < 0 ? 0 : 255;
+  const k = Math.abs(amt);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (t - v) * k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+function useFinePointer() {
+  const [fine, setFine] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+const GRAB = "button, a, [data-frog-grab]";
+
+/**
+ * Wrap any area. A frog hops after the pointer. Click a button or link within reach and its
+ * tongue snaps out and tugs it. Flies that wander close get eaten. Left alone, it hops to the
+ * nearest `data-frog-rest` element and sleeps there.
+ */
+export function FrogStrideCursor({
+  size = 64,
+  color = "#4f9d3a",
+  eyeColor = "#e9b730",
+  tongueColor = "#e8577a",
+  flies = 2,
+  reach = 3.2,
+  restAfter = 3000,
+  sleepAfter = 6000,
+  className,
+  children,
+  onPointerMove,
+  onPointerLeave,
+  onPointerDown,
+  onFocus,
+  ...props
+}: FrogStrideCursorProps) {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const on = fine && !reduce;
+
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const inView = useInView(wrapRef);
+
+  const opts = React.useRef({ size, color, eyeColor, tongueColor, flies, reach, restAfter, sleepAfter });
+  opts.current = { size, color, eyeColor, tongueColor, flies, reach, restAfter, sleepAfter };
+
+  // Simulation state lives in a ref so it survives scrolling off screen and back.
+  const sim = React.useRef({
+    w: 0, h: 0, ready: false,
+    fx: 0, fy: 0, th: -0.5,
+    hop: null as null | { sx: number; sy: number; tx: number; ty: number; t: number; th0: number; th1: number },
+    wind: 0, land: 0, legs: makeLegs(),
+    gulp: 0, blinkT: 0, nextBlink: 0, sleep: 0,
+    px: 0, py: 0, inside: false, lastMove: 0, lastLick: 0,
+    tongue: {
+      phase: 0 as 0 | 1 | 2 | 3, // idle, out, hold, back
+      t: 0, tx: 0, ty: 0, ox: 0, oy: 0,
+      el: null as HTMLElement | null,
+      fly: null as Fly | null,
+      xs: new Array<number>(N).fill(0), ys: new Array<number>(N).fill(0),
+      pxs: new Array<number>(N).fill(0), pys: new Array<number>(N).fill(0),
+    },
+    flies: [] as Fly[],
+  });
+
+  const rel = (el: Element) => {
+    const W = wrapRef.current!.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { left: r.left - W.left, top: r.top - W.top, width: r.width, height: r.height };
+  };
+
+  const mouth = () => {
+    const s = sim.current;
+    const d = (24 * opts.current.size) / 64;
+    return { x: s.fx + Math.cos(s.th) * d, y: s.fy + Math.sin(s.th) * d };
+  };
+
+  const shoot = (x: number, y: number, el: HTMLElement | null, fly: Fly | null) => {
+    const s = sim.current;
+    const T = s.tongue;
+    T.phase = 1; T.t = 0; T.tx = x; T.ty = y; T.el = el; T.fly = fly;
+    s.lastLick = performance.now();
+    s.sleep = 0;
+    if (el) {
+      const r = rel(el);
+      T.ox = x - r.left;
+      T.oy = y - r.top;
+    }
+    const m = mouth();
+    const a = Math.atan2(y - m.y, x - m.x) + Math.PI / 2;
+    const kick = (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 4);
+    for (let i = 0; i < N; i++) {
+      T.xs[i] = m.x; T.ys[i] = m.y;
+      // A sideways start velocity so the tongue whips instead of shooting dead straight.
+      const b = Math.sin((Math.PI * i) / (N - 1)) * kick;
+      T.pxs[i] = m.x - Math.cos(a) * b;
+      T.pys[i] = m.y - Math.sin(a) * b;
+    }
+  };
+
+  React.useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!on || !inView || !wrap || !canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const s = sim.current;
+    let dpr = 1;
+
+    const newTarget = (f: Fly) => {
+      f.tx = 20 + Math.random() * Math.max(1, s.w - 40);
+      f.ty = 20 + Math.random() * Math.max(1, s.h - 40);
+    };
+    const spawn = (f: Fly, edge: boolean) => {
+      f.x = edge ? (Math.random() < 0.5 ? -12 : s.w + 12) : Math.random() * s.w;
+      f.y = Math.random() * s.h;
+      f.vx = f.vy = 0;
+      f.alive = true;
+      newTarget(f);
+    };
+
+    const resize = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      s.w = wrap.clientWidth;
+      s.h = wrap.clientHeight;
+      canvas.width = Math.round(s.w * dpr);
+      canvas.height = Math.round(s.h * dpr);
+      if (!s.ready && s.w > 0) {
+        s.ready = true;
+        s.fx = s.w * 0.16;
+        s.fy = s.h * 0.78;
+        s.px = s.fx + 80;
+        s.py = s.fy - 40;
+        for (const l of s.legs) {
+          const f = bodyPoint(l.rx, l.ry, s.th, opts.current.size / 64, s.fx, s.fy);
+          l.x = f.x; l.y = f.y;
+        }
+      }
+      s.fx = clamp(s.fx, 0, s.w);
+      s.fy = clamp(s.fy, 0, s.h);
+    };
+    // The nearest element marked data-frog-rest: a stone, a lily pad, a bit of bank.
+    const restSpot = () => {
+      let best: { x: number; y: number } | null = null;
+      let bd = Infinity;
+      wrap.querySelectorAll("[data-frog-rest]").forEach((el) => {
+        const r = rel(el);
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        const dd = Math.hypot(x - s.fx, y - s.fy);
+        if (dd < bd) {
+          bd = dd;
+          best = { x, y };
+        }
+      });
+      return best as { x: number; y: number } | null;
+    };
+
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
+
+    let raf = 0;
+    let last = performance.now();
+
+    const step = (now: number) => {
+      raf = requestAnimationFrame(step);
+      const dt = Math.min(0.033, (now - last) / 1000);
+      last = now;
+      const o = opts.current;
+      const S = o.size;
+      const U = S / 64;
+      const R = o.reach * S;
+      const T = s.tongue;
+
+      // Keep the fly count in step with the prop.
+      while (s.flies.length < o.flies) {
+        const f: Fly = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, alive: true, respawn: 0, seed: Math.random() * 100 };
+        spawn(f, false);
+        s.flies.push(f);
+      }
+      if (s.flies.length > o.flies) s.flies.length = o.flies;
+
+      // Left alone, the frog heads for the nearest rest spot, then sleeps there.
+      const idle = now - s.lastMove;
+      const home = idle > o.restAfter || !s.inside ? restSpot() : null;
+      const dx = (home ? home.x : s.px) - s.fx;
+      const dy = (home ? home.y : s.py) - s.fy;
+      const d = Math.hypot(dx, dy);
+      const atHome = !home || d < S * 0.4;
+
+      // Sleep, blink, timers.
+      const busy = !!s.hop || s.wind > 0 || T.phase !== 0;
+      const dozing = idle > o.sleepAfter && !busy && atHome;
+      s.sleep += ((dozing ? 1 : 0) - s.sleep) * Math.min(1, dt * (dozing ? 0.8 : 6));
+      if (now > s.nextBlink) {
+        s.blinkT = 0.16;
+        s.nextBlink = now + 2200 + Math.random() * 3800;
+      }
+      s.blinkT = Math.max(0, s.blinkT - dt);
+      s.gulp = Math.max(0, s.gulp - dt);
+
+      // Crouch, then leap toward the pointer (or home). Close by, it just turns to look.
+      const gap = home ? S * 0.4 : S * 1.5;
+      const go = T.phase === 0 && (s.inside || !!home) && s.sleep < 0.3 && d > gap;
+      s.land = Math.max(0, s.land - dt);
+      if (s.hop) {
+        const h = s.hop;
+        h.t += dt / HOP;
+        const t = Math.min(1, h.t);
+        const e = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t); // push off, glide, brake
+        s.fx = h.sx + (h.tx - h.sx) * (0.25 * t + 0.75 * e);
+        s.fy = h.sy + (h.ty - h.sy) * (0.25 * t + 0.75 * e);
+        s.th = h.th0 + angDiff(h.th0, h.th1) * Math.min(1, t * 2.2);
+        if (h.t >= 1) {
+          s.hop = null;
+          s.land = LAND;
+          for (const l of s.legs) l.stepping = false;
+        }
+      } else if (s.wind > 0) {
+        s.wind -= dt;
+        if (s.wind <= 0) {
+          const a = Math.atan2(dy, dx);
+          const len = home ? Math.min(d, S * 3.2) : clamp(d - S * 0.9, S * 0.9, S * 3.2);
+          const m = S * 0.6;
+          s.hop = {
+            sx: s.fx, sy: s.fy, t: 0, th0: s.th, th1: a,
+            tx: clamp(s.fx + Math.cos(a) * len, m, s.w - m),
+            ty: clamp(s.fy + Math.sin(a) * len, m, s.h - m),
+          };
+        } else s.th += clamp(angDiff(s.th, Math.atan2(dy, dx)), -dt * 9, dt * 9);
+      } else if (go && s.land === 0) {
+        s.wind = WIND;
+      } else if (T.phase === 0 && s.inside && !home && s.sleep < 0.3 && d > S * 0.5) {
+        const da = angDiff(s.th, Math.atan2(dy, dx));
+        if (Math.abs(da) > 0.25) s.th += clamp(da, -3 * dt, 3 * dt);
+      }
+      const sp = 0;
+      const ht = s.hop ? Math.min(1, s.hop.t) : 0;
+      const z = s.hop ? Math.sin(Math.PI * ht) : 0;
+
+      // Feet stay planted until they lag too far, then step. One diagonal pair at a time.
+      if (s.hop) {
+        // In the air the feet are driven, not planted: back legs kick out straight behind, front legs tuck, then reach for the landing.
+        // Legs snap out straight in the first half of the flight, then fold back for the landing.
+        const k = Math.pow(Math.sin(Math.PI * Math.min(1, ht * 1.35)), 0.6);
+        const reach = Math.min(1, Math.max(0, (ht - 0.25) / 0.65));
+        for (const l of s.legs) {
+          const back = l.w > 1;
+          const lx = back ? l.rx + (-50 - l.rx) * k : 5 + (24 - 5) * reach;
+          const ly = back ? l.ry + (14 * l.side - l.ry) * k : (14 + 6 * reach) * l.side;
+          const f = bodyPoint(lx, ly, s.th, U, s.fx, s.fy);
+          l.x = f.x; l.y = f.y;
+        }
+      }
+      const air = [false, false];
+      for (const l of s.legs) if (l.stepping) air[l.group] = true;
+      if (!s.hop) for (const l of s.legs) {
+        const ideal = bodyPoint(l.rx, l.ry, s.th, U, s.fx, s.fy);
+        if (l.stepping) {
+          l.t += dt / STEP;
+          const e = l.t >= 1 ? 1 : 1 - Math.pow(1 - l.t, 3);
+          l.x = l.sx + (l.tx - l.sx) * e;
+          l.y = l.sy + (l.ty - l.sy) * e;
+          if (l.t >= 1) l.stepping = false;
+          continue;
+        }
+        const lag = Math.hypot(ideal.x - l.x, ideal.y - l.y);
+        if ((lag > THRESH * U && !air[1 - l.group]) || lag > THRESH * U * 2.4) {
+          l.stepping = true; l.t = 0; l.sx = l.x; l.sy = l.y; l.tx = ideal.x; l.ty = ideal.y;
+          air[l.group] = true;
+        }
+      }
+
+      // Flies wander with a buzzy jitter.
+      for (const f of s.flies) {
+        if (!f.alive) {
+          if (now > f.respawn) spawn(f, true);
+          continue;
+        }
+        if (f === T.fly) continue;
+        if (Math.hypot(f.tx - f.x, f.ty - f.y) < 24 || Math.random() < dt * 0.4) newTarget(f);
+        f.vx += ((f.tx - f.x) * 1.6 + (Math.random() - 0.5) * 1400) * dt;
+        f.vy += ((f.ty - f.y) * 1.6 + (Math.random() - 0.5) * 1400) * dt;
+        const damp = Math.exp(-2.4 * dt);
+        f.vx *= damp;
+        f.vy *= damp;
+        const sp = Math.hypot(f.vx, f.vy);
+        if (sp > 240) {
+          f.vx *= 240 / sp;
+          f.vy *= 240 / sp;
+        }
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+      }
+
+      // A fly within reach gets licked, now and then.
+      if (T.phase === 0 && !s.hop && s.sleep < 0.5 && now - s.lastLick > 2600) {
+        const m = mouth();
+        const prey = s.flies.find((f) => f.alive && Math.hypot(f.x - m.x, f.y - m.y) < R * 0.8);
+        if (prey) shoot(prey.x, prey.y, null, prey);
+      }
+
+      // Tongue: the tip follows a timed path; the rope between is verlet so it whips and sags.
+      if (T.phase !== 0) {
+        if (T.el) {
+          if (!T.el.isConnected) T.el = null;
+          else {
+            const r = rel(T.el);
+            T.tx = r.left + T.ox;
+            T.ty = r.top + T.oy;
+          }
+        }
+        if (T.phase === 1) s.th += angDiff(s.th, Math.atan2(T.ty - s.fy, T.tx - s.fx)) * Math.min(1, dt * 30);
+        const dur = T.phase === 1 ? OUT : T.phase === 2 ? (T.el ? 0.2 : 0.04) : BACK;
+        T.t += dt / dur;
+        const k = Math.min(1, T.t);
+        const m = mouth();
+        let tx = T.tx;
+        let ty = T.ty;
+        if (T.phase === 1) {
+          const e = 1 - Math.pow(1 - k, 3);
+          tx = m.x + (T.tx - m.x) * e;
+          ty = m.y + (T.ty - m.y) * e;
+        } else if (T.phase === 3) {
+          const e = k * k;
+          tx = T.tx + (m.x - T.tx) * e;
+          ty = T.ty + (m.y - T.ty) * e;
+        }
+        if (T.fly && T.phase > 1) {
+          T.fly.x = tx;
+          T.fly.y = ty;
+        }
+        if (T.t >= 1) {
+          T.t = 0;
+          if (T.phase === 1) {
+            T.phase = 2;
+            if (T.el) tug(T.el);
+          } else if (T.phase === 2) T.phase = 3;
+          else {
+            T.phase = 0;
+            if (T.fly) {
+              T.fly.alive = false;
+              T.fly.respawn = now + 3000 + Math.random() * 4000;
+              s.gulp = 0.35;
+            }
+            T.fly = null;
+            T.el = null;
+          }
+        }
+        T.xs[0] = m.x; T.ys[0] = m.y;
+        T.xs[N - 1] = tx; T.ys[N - 1] = ty;
+        for (let i = 1; i < N - 1; i++) {
+          const vx = (T.xs[i] - T.pxs[i]) * 0.88;
+          const vy = (T.ys[i] - T.pys[i]) * 0.88;
+          T.pxs[i] = T.xs[i];
+          T.pys[i] = T.ys[i];
+          T.xs[i] += vx;
+          T.ys[i] += vy;
+        }
+        const rest = (Math.hypot(tx - m.x, ty - m.y) / (N - 1)) * 1.04;
+        for (let it = 0; it < 6; it++) {
+          for (let i = 0; i < N - 1; i++) {
+            const ax = T.xs[i + 1] - T.xs[i];
+            const ay = T.ys[i + 1] - T.ys[i];
+            const len = Math.hypot(ax, ay) || 1e-6;
+            const diff = (len - rest) / len;
+            // Ends are pinned: only inner points move.
+            const wa = i === 0 ? 0 : i + 1 === N - 1 ? 1 : 0.5;
+            const wb = i + 1 === N - 1 ? 0 : i === 0 ? 1 : 0.5;
+            T.xs[i] += ax * diff * wa;
+            T.ys[i] += ay * diff * wa;
+            T.xs[i + 1] -= ax * diff * wb;
+            T.ys[i + 1] -= ay * diff * wb;
+          }
+        }
+      }
+
+      // ---------- draw ----------
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, s.w, s.h);
+
+
+      // Fly shadows sit on the page; the flies themselves are drawn last, above everything.
+      for (const f of s.flies) {
+        if (!f.alive || f === T.fly) continue;
+        softEllipse(ctx, f.x + 7, f.y + 12, 3.5, 2.5, 0, 0.12);
+      }
+      softEllipse(ctx, s.fx + z * S * 0.25, s.fy + z * S * 0.45 + 3 * U, S * 0.44 * (1 - 0.25 * z), S * 0.32 * (1 - 0.25 * z), s.th, 0.24 * (1 - 0.5 * z));
+      drawLegs(ctx, s.legs, s.fx, s.fy, s.th, U, o.color);
+
+      if (T.phase !== 0) drawTongue(ctx, T.xs, T.ys, U, o.tongueColor);
+
+      const lookX = s.inside ? s.px : T.phase ? T.tx : s.fx + Math.cos(s.th) * 100;
+      const lookY = s.inside ? s.py : T.phase ? T.ty : s.fy + Math.sin(s.th) * 100;
+      const blink = s.blinkT > 0 ? Math.sin(Math.PI * (1 - s.blinkT / 0.16)) : 0;
+      const gulp = s.gulp > 0 ? Math.sin((Math.PI * s.gulp) / 0.35) : 0;
+      const cu = s.wind > 0 ? 1 - s.wind / WIND : 0;
+      const crouch = 1 - Math.pow(1 - cu, 2); // eases down into the squat
+      const lu = s.land > 0 ? 1 - s.land / LAND : 1;
+      const land = s.land > 0 ? -Math.sin(Math.PI * 2 * lu) * (1 - lu) * 0.22 : 0; // squash, then a small rebound
+      drawFrog(ctx, {
+        x: s.fx, y: s.fy, th: s.th, U,
+        scale: 1 + 0.5 * z,
+        sx: 1 + crouch * 0.12 + 0.16 * z - land * 0.5,
+        sy: (1 - crouch * 0.2 - 0.06 * z + land) * (1 + 0.025 * Math.sin(now * 0.004 * (1 - 0.5 * s.sleep))),
+        lid: Math.max(blink, s.sleep * 0.92, gulp * 0.6),
+        gulp,
+        lookX, lookY,
+        color: o.color, eyeColor: o.eyeColor,
+      });
+
+      for (const f of s.flies) if (f.alive) drawFly(ctx, f, now);
+    };
+
+    const tug = (el: HTMLElement) => {
+      const r = rel(el);
+      const a = Math.atan2(s.fy - (r.top + r.height / 2), s.fx - (r.left + r.width / 2));
+      el.animate(
+        [
+          { transform: "translate(0px, 0px)" },
+          { transform: `translate(${Math.cos(a) * 8}px, ${Math.sin(a) * 8}px)`, offset: 0.3 },
+          { transform: `translate(${-Math.cos(a) * 2}px, ${-Math.sin(a) * 2}px)`, offset: 0.65 },
+          { transform: "translate(0px, 0px)" },
+        ],
+        { duration: 520, easing: "ease-out", composite: "add" },
+      );
+    };
+
+    raf = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [on, inView]);
+
+  const place = (clientX: number, clientY: number) => {
+    const W = wrapRef.current!.getBoundingClientRect();
+    const s = sim.current;
+    s.px = clientX - W.left;
+    s.py = clientY - W.top;
+    s.inside = true;
+    s.lastMove = performance.now();
+  };
+
+  return (
+    <div
+      ref={wrapRef}
+      onPointerMove={(e) => {
+        onPointerMove?.(e);
+        if (on && e.pointerType === "mouse") place(e.clientX, e.clientY);
+      }}
+      onPointerLeave={(e) => {
+        onPointerLeave?.(e);
+        sim.current.inside = false;
+      }}
+      onPointerDown={(e) => {
+        onPointerDown?.(e);
+        const s = sim.current;
+        if (!on || e.button !== 0 || s.hop || s.tongue.phase !== 0) return;
+        place(e.clientX, e.clientY);
+        const m = mouth();
+        if (Math.hypot(s.px - m.x, s.py - m.y) > opts.current.reach * opts.current.size) return;
+        const fly = s.flies.find((f) => f.alive && Math.hypot(f.x - s.px, f.y - s.py) < 26);
+        const hit = (e.target as Element).closest<HTMLElement>(GRAB);
+        const el = hit && e.currentTarget.contains(hit) ? hit : null;
+        if (fly) shoot(fly.x, fly.y, null, fly);
+        else shoot(s.px, s.py, el, null);
+      }}
+      onFocus={(e) => {
+        onFocus?.(e);
+        // Keyboard users get the same show: the frog hops over to whatever gets focus.
+        const t = e.target as HTMLElement;
+        if (!on || !t.matches(":focus-visible")) return;
+        const r = t.getBoundingClientRect();
+        place(r.left + r.width / 2, r.bottom + 24);
+      }}
+      className={cn("relative overflow-hidden", className)}
+      {...props}
+    >
+      {children}
+      {on && (
+        <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-50 size-full" />
+      )}
+    </div>
+  );
+}
+
+/** A soft-edged shadow ellipse. */
+function softEllipse(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, rot: number, alpha: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(rx, ry);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, `rgba(0,0,0,${alpha})`);
+  g.addColorStop(0.6, `rgba(0,0,0,${alpha * 0.6})`);
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(0, 0, 1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function ropePath(ctx: CanvasRenderingContext2D, xs: number[], ys: number[]) {
+  ctx.beginPath();
+  ctx.moveTo(xs[0], ys[0]);
+  for (let i = 1; i < xs.length - 1; i++) {
+    ctx.quadraticCurveTo(xs[i], ys[i], (xs[i] + xs[i + 1]) / 2, (ys[i] + ys[i + 1]) / 2);
+  }
+  ctx.lineTo(xs[xs.length - 1], ys[ys.length - 1]);
+}
+
+function drawTongue(ctx: CanvasRenderingContext2D, xs: number[], ys: number[], U: number, color: string) {
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ropePath(ctx, xs, ys);
+  ctx.strokeStyle = mix(color, -0.35);
+  ctx.lineWidth = 5.2 * U;
+  ctx.stroke();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3.8 * U;
+  ctx.stroke();
+  ctx.strokeStyle = mix(color, 0.5);
+  ctx.globalAlpha = 0.7;
+  ctx.lineWidth = 1.1 * U;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  // The sticky pad on the end.
+  const x = xs[xs.length - 1];
+  const y = ys[ys.length - 1];
+  const g = ctx.createRadialGradient(x - 1.2 * U, y - 1.2 * U, 0, x, y, 4.6 * U);
+  g.addColorStop(0, mix(color, 0.45));
+  g.addColorStop(0.6, color);
+  g.addColorStop(1, mix(color, -0.35));
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, 4.6 * U, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawFly(ctx: CanvasRenderingContext2D, f: Fly, now: number) {
+  const a = Math.atan2(f.vy, f.vx);
+  const flap = 0.5 + 0.45 * Math.sin(now * 0.09 + f.seed);
+  ctx.save();
+  ctx.translate(f.x, f.y);
+  ctx.rotate(a);
+  ctx.fillStyle = "rgba(205,225,255,0.6)";
+  ctx.strokeStyle = "rgba(110,120,140,0.7)";
+  ctx.lineWidth = 0.6;
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    ctx.ellipse(-1, side * 2.6, 3.4, 1.7, side * flap, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#4b5563";
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 3.4, 2.1, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = "#9f1239";
+  ctx.beginPath();
+  ctx.arc(2.6, -1, 0.9, 0, Math.PI * 2);
+  ctx.arc(2.6, 1, 0.9, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+type FrogPose = {
+  x: number; y: number; th: number; U: number;
+  scale: number; sx: number; sy: number;
+  lid: number; gulp: number;
+  lookX: number; lookY: number;
+  color: string; eyeColor: string;
+};
+
+type P = [number, number];
+const lerpP = (a: P, b: P, t: number, sgn: number): P => [a[0] + (b[0] - a[0]) * t, (a[1] + (b[1] - a[1]) * t) * sgn];
+
+function limb(ctx: CanvasRenderingContext2D, pts: P[], w: number, dark: string, light: string) {
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.strokeStyle = dark;
+  ctx.lineWidth = w;
+  ctx.stroke();
+  ctx.strokeStyle = light;
+  ctx.lineWidth = w * 0.45;
+  ctx.stroke();
+}
+
+/** The frog is drawn in its own frame, 64 units long, head toward +x. */
+function drawFrog(ctx: CanvasRenderingContext2D, f: FrogPose) {
+  const dark = mix(f.color, -0.38);
+  const light = mix(f.color, 0.28);
+  const pad = mix(f.color, 0.45);
+
+  ctx.save();
+  ctx.translate(f.x, f.y);
+  ctx.rotate(f.th);
+  ctx.scale(f.U * f.scale * f.sx, f.U * f.scale * f.sy);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  // Light comes from the top-left of the page, whichever way the frog faces.
+  const c = Math.cos(-f.th);
+  const s = Math.sin(-f.th);
+  const lx = -5 * c + 7 * s;
+  const ly = -5 * s - 7 * c;
+
+  // Body and head share one gradient, so they read as one rounded form.
+  const skin = ctx.createRadialGradient(lx, ly, 1, 0, 0, 27);
+  skin.addColorStop(0, light);
+  skin.addColorStop(0.45, f.color);
+  skin.addColorStop(1, dark);
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.ellipse(-5, 0, 19, 15.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(12, 0, 13.5, 12.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Spots and the two ridges down the back.
+  ctx.fillStyle = mix(f.color, -0.3);
+  ctx.globalAlpha = 0.55;
+  for (const [x, y, r] of [[-12, -5, 4.5], [-4, 6, 3.5], [-17, 7, 3], [2, -7, 2.8], [-21, -1, 2.4], [6, 3, 2]]) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 0.8, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 0.4;
+  ctx.strokeStyle = light;
+  ctx.lineWidth = 1.4;
+  for (const sgn of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(16, sgn * 6);
+    ctx.quadraticCurveTo(-2, sgn * 11, -20, sgn * 8);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Nostrils.
+  ctx.fillStyle = dark;
+  for (const sgn of [-1, 1]) {
+    ctx.beginPath();
+    ctx.arc(23.5, sgn * 3.2, 0.9, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Eyes: domes with a gold iris and a slit pupil that follows the pointer.
+  // Frogs push their eyes down to swallow, so they sink on a gulp.
+  const er = 5.8 * (1 - 0.22 * f.gulp);
+  const sc = Math.cos(f.th);
+  const ss = Math.sin(f.th);
+  const wx = (f.lookX - f.x) * sc + (f.lookY - f.y) * ss;
+  const wy = -(f.lookX - f.x) * ss + (f.lookY - f.y) * sc;
+  const wl = Math.hypot(wx, wy) || 1;
+  const look = Math.min(1, wl / 120) * 1.8;
+  for (const sgn of [-1, 1]) {
+    const ex = 14;
+    const ey = sgn * 10;
+    const bump = ctx.createRadialGradient(ex + lx * 0.2, ey + ly * 0.2, 0, ex, ey, er + 2);
+    bump.addColorStop(0, light);
+    bump.addColorStop(1, f.color);
+    ctx.fillStyle = bump;
+    ctx.beginPath();
+    ctx.arc(ex, ey, er + 1.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    const iris = ctx.createRadialGradient(ex + lx * 0.15, ey + ly * 0.15, 0, ex, ey, er);
+    iris.addColorStop(0, mix(f.eyeColor, 0.45));
+    iris.addColorStop(0.55, f.eyeColor);
+    iris.addColorStop(1, mix(f.eyeColor, -0.45));
+    ctx.fillStyle = iris;
+    ctx.beginPath();
+    ctx.arc(ex, ey, er, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#111";
+    ctx.beginPath();
+    ctx.ellipse(ex + (wx / wl) * look, ey + (wy / wl) * look, 1.7, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.beginPath();
+    ctx.arc(ex + lx * 0.28, ey + ly * 0.28, 1.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (f.lid > 0.01) {
+      // The lid slides over from the back of the eye.
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ex, ey, er + 0.3, 0, Math.PI * 2);
+      ctx.clip();
+      const edge = ex - er + 2 * er * f.lid;
+      ctx.fillStyle = mix(f.color, 0.1);
+      ctx.fillRect(ex - er - 1, ey - er - 1, edge - (ex - er - 1), 2 * er + 2);
+      ctx.strokeStyle = dark;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(edge, ey - er);
+      ctx.lineTo(edge, ey + er);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.strokeStyle = "rgba(0,0,0,0.3)";
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(ex, ey, er, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+/** Legs are solved in page space: two segments, the knee bends away from the body. */
+function drawLegs(ctx: CanvasRenderingContext2D, legs: Leg[], x: number, y: number, th: number, U: number, color: string) {
+  const dark = mix(color, -0.38);
+  const pad = mix(color, 0.45);
+  const c = Math.cos(th);
+  const sn = Math.sin(th);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  for (const l of legs) {
+    const h = bodyPoint(l.hx, l.hy, th, U, x, y);
+    const seg = l.seg * U;
+    const dx = l.x - h.x;
+    const dy = l.y - h.y;
+    const full = Math.hypot(dx, dy) || 1;
+    const d = clamp(full, 0.001, seg * 2 - 0.5);
+    const base = Math.atan2(dy, dx);
+    const a = Math.acos(clamp(d / (2 * seg), -1, 1));
+    // Back legs tuck the knee forward and out, like a folded thigh. Front legs keep the elbow back and in.
+    const back = l.w > 1;
+    const lat = (ang: number) => {
+      const fwd = Math.cos(ang) * c + Math.sin(ang) * sn;
+      return (-Math.cos(ang) * sn + Math.sin(ang) * c) * l.side + (back ? 1.6 * fwd : -1.4 * fwd);
+    };
+    const bend = lat(base + a) > lat(base - a) ? a : -a;
+    const kx = h.x + Math.cos(base + bend) * seg;
+    const ky = h.y + Math.sin(base + bend) * seg;
+    const fx = h.x + (dx / full) * d;
+    const fy = h.y + (dy / full) * d;
+    const thick = l.w * 9 * U;
+    // Thigh wide, shin slimmer, a knob at the knee and ankle.
+    for (const [w, col] of [[1, dark], [0.55, color]] as const) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = thick * w;
+      ctx.beginPath();
+      ctx.moveTo(h.x, h.y);
+      ctx.lineTo(kx, ky);
+      ctx.stroke();
+      ctx.lineWidth = thick * w * 0.62;
+      ctx.beginPath();
+      ctx.moveTo(kx, ky);
+      ctx.lineTo(fx, fy);
+      ctx.stroke();
+    }
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(kx, ky, thick * 0.42, 0, Math.PI * 2);
+    ctx.fill();
+    if (back) {
+      // Webbed foot: five long toes joined by skin, spread from the ankle.
+      const len = 14 * U;
+      const out = Math.atan2(fy - ky, fx - kx);
+      const spec: [number, number][] = [[-0.85, 0.6], [-0.42, 0.9], [0, 1], [0.42, 0.85], [0.85, 0.55]];
+      const tips = spec.map(([k, m]) => [fx + Math.cos(out + k) * len * m, fy + Math.sin(out + k) * len * m]);
+      ctx.fillStyle = mix(color, -0.12);
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      tips.forEach(([tx, ty], i) => {
+        ctx.lineTo(tx, ty);
+        if (i < tips.length - 1) ctx.lineTo((tx + tips[i + 1][0]) / 2 * 0.55 + fx * 0.45, (ty + tips[i + 1][1]) / 2 * 0.55 + fy * 0.45);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = dark;
+      ctx.lineWidth = 2.1 * U;
+      for (const [tx, ty] of tips) {
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+      }
+      ctx.fillStyle = pad;
+      for (const [tx, ty] of tips) {
+        ctx.beginPath();
+        ctx.arc(tx, ty, 2.1 * U, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      // Hand: four short fingers fanned forward, each with a round sticky pad.
+      for (const k of [-0.5, -0.17, 0.17, 0.5]) {
+        const ang = th + k + l.side * 0.35;
+        const tx = fx + Math.cos(ang) * 5.5 * U;
+        const ty = fy + Math.sin(ang) * 5.5 * U;
+        ctx.strokeStyle = dark;
+        ctx.lineWidth = 2.4 * U;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.2 * U;
+        ctx.stroke();
+        ctx.fillStyle = pad;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 2.3 * U, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+}
+41:T57db,"use client";
+
+import { useEffect, useRef, type PointerEvent } from "react";
+import { FrogStrideCursor } from "./component";
+
+type Wave = { x: number; y: number; born: number; hit: Set<Element> };
+const SPEED = 520; // px per second a ripple travels
+
+// Hand-built rounded lettering for the wordmark, so no font file is needed.
+const LETTERS = [
+  "M20 60V190 M20 90a30 30 0 1 1 0 40", // p
+  "M110 62v38a30 30 0 0 0 60 0V62 M170 62v68", // u
+  "M265 100a30 30 0 1 0 0 1 M265 10v120", // d
+  "M355 100a30 30 0 1 0 0 1 M355 10v120", // d
+  "M400 10v105q0 15 16 15", // l
+  "M445 98h60a30 32 0 1 0-8 24", // e
+];
+
+type Fish = { x: number; y: number; a: number; s: number; v: number; flee: number; phase: number; skin: number };
+
+const TAU = Math.PI * 2;
+// repeatable noise, so the pond looks the same on every visit
+const noise = (i: number) => Math.abs((Math.sin(i * 127.1) * 43758.5453) % 1);
+
+function sheet(w: number, h: number) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  return [c, c.getContext("2d")!] as const;
+}
+
+/** Sand, grit and lit pebbles, painted once per resize. */
+function paintBed(w: number, h: number) {
+  const [c, g] = sheet(w, h);
+  const unit = Math.max(w, h) / 1400;
+  const sand = g.createLinearGradient(0, 0, w, h);
+  sand.addColorStop(0, "#7d7454");
+  sand.addColorStop(0.5, "#a6936a");
+  sand.addColorStop(1, "#6d684c");
+  g.fillStyle = sand;
+  g.fillRect(0, 0, w, h);
+  for (let i = 0; i < (w * h) / 40; i++) {
+    g.fillStyle = i % 2 ? "rgba(48,38,20,.28)" : "rgba(255,238,190,.26)";
+    g.fillRect(noise(i) * w, noise(i + 9999) * h, 1.6, 1.6);
+  }
+  const stones = ["#a39a84", "#c4a878", "#857258", "#d3c29a", "#8a7a55", "#b08a62", "#6b6f62"];
+  const count = Math.round((w * h) / (2600 * unit * unit));
+  for (let i = 0; i < count; i++) {
+    const x = noise(i + 11) * w, y = noise(i + 7011) * h;
+    const r = (5 + noise(i + 301) ** 3 * 34) * unit;
+    const turn = noise(i + 87) * TAU;
+    const squash = 0.62 + noise(i + 45) * 0.3;
+    const trace = (dx: number, dy: number, grow = 1) => {
+      g.beginPath();
+      for (let k = 0; k <= 10; k++) {
+        const a = (k / 10) * TAU, rr = r * grow * (0.88 + noise(i * 13 + (k % 10)) * 0.24);
+        const px = Math.cos(a) * rr, py = Math.sin(a) * rr * squash;
+        const qx = x + dx + px * Math.cos(turn) - py * Math.sin(turn), qy = y + dy + px * Math.sin(turn) + py * Math.cos(turn);
+        if (k) g.lineTo(qx, qy);
+        else g.moveTo(qx, qy);
+      }
+      g.closePath();
+    };
+    trace(r * 0.28, r * 0.34, 1.08);
+    g.fillStyle = "rgba(20,18,8,.34)";
+    g.fill();
+    trace(0, 0);
+    g.fillStyle = stones[i % stones.length];
+    g.fill();
+    // light from the upper left, shade on the far side
+    const lit = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.05, x, y, r * 1.15);
+    lit.addColorStop(0, "rgba(255,246,215,.55)");
+    lit.addColorStop(0.45, "rgba(255,246,215,0)");
+    lit.addColorStop(1, "rgba(14,16,6,.55)");
+    g.fillStyle = lit;
+    g.fill();
+    g.save();
+    g.clip();
+    for (let k = 0; k < 9; k++) {
+      g.fillStyle = k % 2 ? "rgba(40,30,15,.3)" : "rgba(255,245,220,.3)";
+      g.fillRect(x + (noise(i * 31 + k) - 0.5) * r * 1.6, y + (noise(i * 37 + k) - 0.5) * r, 2 * unit, 2 * unit);
+    }
+    if (i % 6 === 0) {
+      g.fillStyle = "rgba(62,104,30,.5)";
+      g.fillRect(x - r, y - r, r * 1.3, r);
+    }
+    g.restore();
+  }
+  // deeper toward the middle
+  const deep = g.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.45, Math.max(w, h) * 0.6);
+  deep.addColorStop(0, "rgba(6,58,62,.42)");
+  deep.addColorStop(1, "rgba(6,58,62,.04)");
+  g.fillStyle = deep;
+  g.fillRect(0, 0, w, h);
+  return c;
+}
+
+/** One koi facing right, 260x120, rounded by shading. */
+function paintKoi(base: string, patch: string, seed: number) {
+  const [c, g] = sheet(260, 120);
+  g.translate(0, 60);
+  const fin = (path: Path2D, from: number, to: number) => {
+    const f = g.createLinearGradient(from, 0, to, 0);
+    f.addColorStop(0, base + "ee");
+    f.addColorStop(1, base + "40");
+    g.fillStyle = f;
+    g.fill(path);
+    g.save();
+    g.clip(path);
+    g.strokeStyle = "rgba(70,40,20,.22)";
+    g.lineWidth = 1;
+    for (let k = -12; k <= 12; k++) {
+      g.beginPath();
+      g.moveTo(from, k * 1.4);
+      g.lineTo(to, k * 6);
+      g.stroke();
+    }
+    g.restore();
+  };
+  fin(new Path2D("M70 -5C45 -12 25 -46 4 -44C18 -22 18 -8 30 0C18 8 18 22 4 44C25 46 45 12 70 5Z"), 70, 4);
+  for (const side of [-1, 1]) {
+    fin(new Path2D(`M176 ${20 * side}C168 ${48 * side} 140 ${58 * side} 122 ${52 * side}C134 ${36 * side} 150 ${22 * side} 160 ${18 * side}Z`), 176, 122);
+    fin(new Path2D(`M112 ${18 * side}C106 ${34 * side} 92 ${38 * side} 82 ${36 * side}C90 ${26 * side} 96 ${16 * side} 102 ${14 * side}Z`), 112, 82);
+  }
+  const body = new Path2D("M248 0C246 -20 216 -30 182 -29C138 -29 96 -15 60 -6L60 6C96 15 138 29 182 29C216 30 246 20 248 0Z");
+  g.fillStyle = base;
+  g.fill(body);
+  g.save();
+  g.clip(body);
+  for (let i = 0; i < 5; i++) {
+    const x = 82 + i * 34 + noise(seed + i) * 18, y = (noise(seed + i + 40) - 0.5) * 34;
+    g.fillStyle = i % 3 === 2 ? "#1c2430" : patch;
+    g.beginPath();
+    for (let k = 0; k <= 9; k++) {
+      const a = (k / 9) * TAU, r = (i % 3 === 2 ? 8 : 17) * (0.6 + noise(seed * 7 + i * 11 + (k % 9)) * 0.8);
+      if (k) g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      else g.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+    }
+    g.fill();
+  }
+  g.lineWidth = 1;
+  for (let x = 74; x < 204; x += 8) {
+    for (let y = -30 + ((x / 8) % 2) * 4.5; y < 30; y += 9) {
+      g.strokeStyle = "rgba(60,30,10,.22)";
+      g.beginPath();
+      g.arc(x, y, 5.5, -1.2, 1.2);
+      g.stroke();
+      g.strokeStyle = "rgba(255,255,255,.22)";
+      g.beginPath();
+      g.arc(x + 1.5, y, 5.5, -1, 1);
+      g.stroke();
+    }
+  }
+  const round = g.createLinearGradient(0, -30, 0, 30);
+  round.addColorStop(0, "rgba(10,20,30,.62)");
+  round.addColorStop(0.32, "rgba(10,20,30,0)");
+  round.addColorStop(0.45, "rgba(255,255,255,.38)");
+  round.addColorStop(0.62, "rgba(10,20,30,0)");
+  round.addColorStop(1, "rgba(10,20,30,.62)");
+  g.fillStyle = round;
+  g.fillRect(0, -40, 260, 80);
+  g.strokeStyle = "rgba(60,30,10,.35)";
+  g.lineWidth = 1.5;
+  g.beginPath();
+  g.arc(184, 0, 30, -0.9, 0.9);
+  g.stroke();
+  g.restore();
+  for (const side of [-1, 1]) {
+    g.fillStyle = "#e8b84a";
+    g.beginPath();
+    g.arc(228, side * 17, 6, 0, TAU);
+    g.fill();
+    g.fillStyle = "#0b0d10";
+    g.beginPath();
+    g.arc(229, side * 17.5, 4, 0, TAU);
+    g.fill();
+    g.fillStyle = "#fff";
+    g.beginPath();
+    g.arc(230.5, side * 17.5 - 1.5, 1.4, 0, TAU);
+    g.fill();
+    g.strokeStyle = "rgba(120,70,30,.7)";
+    g.lineWidth = 1.6;
+    g.beginPath();
+    g.moveTo(242, side * 9);
+    g.quadraticCurveTo(256, side * 12, 254, side * 22);
+    g.stroke();
+  }
+  // a soft silhouette for the shadow it throws on the bed
+  const [shadow, sg] = sheet(260, 120);
+  sg.filter = "blur(7px)";
+  sg.drawImage(c, 0, 0);
+  sg.filter = "none";
+  sg.globalCompositeOperation = "source-in";
+  sg.fillStyle = "#02141a";
+  sg.fillRect(0, 0, 260, 120);
+  return [c, shadow] as const;
+}
+
+/** Draws a sprite in slices, waving more toward the tail, so the body swims. */
+function swim(g: CanvasRenderingContext2D, img: HTMLCanvasElement, beat: number) {
+  const n = 26, w = img.width / n;
+  for (let i = 0; i < n; i++) {
+    const back = 1 - i / n;
+    g.drawImage(img, i * w, 0, w, img.height, -img.width / 2 + i * w, -img.height / 2 + Math.sin(beat + back * 3.4) * back * back * 13, w + 0.35, img.height);
+  }
+}
+
+const WATER = `precision mediump float;
+uniform sampler2D scene; uniform vec2 size; uniform float time; uniform vec4 waves[5]; uniform float dpr;
+float surface(vec2 p) {
+  float h = sin(p.x * .021 + time * 1.1) * .7 + sin(p.y * .027 - time * .9) * .7 + sin((p.x + p.y) * .014 + time * .7);
+  for (int i = 0; i < 5; i++) {
+    float age = waves[i].z;
+    if (age < 0.) continue;
+    float d = distance(p, waves[i].xy), front = age * 520. * dpr;
+    float band = exp(-pow((d - front + 45.) / 55., 2.)) * max(1. - age / 3.2, 0.);
+    h += sin((d - front) * .11) * band * 7.;
+  }
+  return h;
+}
+// light focused by waves forms a net of bright cell edges, not stripes
+float caustic(vec2 p) {
+  vec2 q = p / (95. * dpr) + vec2(sin(p.y * .008 + time * .5), cos(p.x * .007 - time * .4)) * .35;
+  vec2 cell = floor(q), f = fract(q);
+  float near = 8., next = 8.;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 g = vec2(float(x), float(y));
+    vec2 o = fract(sin(vec2(dot(cell + g, vec2(127.1, 311.7)), dot(cell + g, vec2(269.5, 183.3)))) * 43758.5453);
+    float d = length(g + .5 + .42 * sin(time * .8 + 6.2831 * o) - f);
+    if (d < near) { next = near; near = d; } else if (d < next) next = d;
+  }
+  return pow(1. - clamp(next - near, 0., 1.), 7.);
+}
+void main() {
+  vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+  float h = surface(p);
+  vec2 slope = vec2(surface(p + vec2(3., 0.)) - h, surface(p + vec2(0., 3.)) - h) / 3.;
+  vec3 normal = normalize(vec3(-slope * 2.2, 1.));
+  vec2 uv = (p + slope * 46.) / size;
+  vec3 col = texture2D(scene, uv).rgb;
+  col += vec3(.85, 1., .78) * caustic(p + slope * 120.) * .19;
+  col = mix(col, vec3(.02, .3, .32), .07);
+  vec3 sun = normalize(vec3(-.45, -.6, .66));
+  float shine = pow(max(dot(reflect(-sun, normal), vec3(0., 0., 1.)), 0.), 42.);
+  col += vec3(1., .97, .88) * shine * .75;
+  float sky = clamp(length(slope) * 2.4, 0., 1.);
+  col = mix(col, vec3(.72, .87, .95), sky * .42 + (1. - p.y / size.y) * .1);
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+/** Returns a painter that shows the scene through rippling water, or null without WebGL. */
+function water(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext("webgl");
+  if (!gl) return null;
+  const program = gl.createProgram()!;
+  for (const [type, source] of [[gl.VERTEX_SHADER, "attribute vec2 at; void main() { gl_Position = vec4(at, 0., 1.); }"], [gl.FRAGMENT_SHADER, WATER]] as const) {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(program, "at");
+  gl.enableVertexAttribArray(at);
+  gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const u = (name: string) => gl.getUniformLocation(program, name);
+  const [size, time, waves, dpr] = [u("size"), u("time"), u("waves"), u("dpr")];
+  return (scene: HTMLCanvasElement, t: number, ripples: Float32Array, ratio: number) => {
+    if (canvas.width !== scene.width || canvas.height !== scene.height) {
+      canvas.width = scene.width;
+      canvas.height = scene.height;
+      gl.viewport(0, 0, scene.width, scene.height);
+    }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, scene);
+    gl.uniform2f(size, scene.width, scene.height);
+    gl.uniform1f(time, t);
+    gl.uniform4fv(waves, ripples);
+    gl.uniform1f(dpr, ratio);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+}
+
+/** A round lily leaf with veins, a waxy sheen and drops of water. */
+function Pad({ className, flower }: { className: string; flower?: boolean }) {
+  return (
+    <div data-float aria-hidden {...(flower ? {} : { "data-frog-rest": true })} className={`absolute ${className} drop-shadow-[0_22px_16px_rgba(0,18,22,.55)]`}>
+      <svg viewBox="-100 -100 200 200" className="block size-full">
+        <defs>
+          <radialGradient id="leaf" cx="35%" cy="30%" r="85%">
+            <stop offset="0" stopColor="#8fbf4a" />
+            <stop offset=".55" stopColor="#3f7d2c" />
+            <stop offset="1" stopColor="#1d4a1f" />
+          </radialGradient>
+          <filter id="grain">
+            <feTurbulence baseFrequency=".09" numOctaves="3" />
+            <feColorMatrix values="0 0 0 0 0.05 0 0 0 0 0.15 0 0 0 0 0 0 0 0 .55 0" />
+            <feComposite in2="SourceGraphic" operator="atop" />
+          </filter>
+        </defs>
+        <path id="blade" d="M0 0 62-72C92-48 100-8 94 30 82 78 40 97-6 96-60 92-95 52-96 2-97-52-58-95-4-96 14-96 26-94 36-90Z" fill="url(#leaf)" />
+        <use href="#blade" filter="url(#grain)" />
+        <g fill="none" stroke="#cde58a" strokeLinecap="round" opacity=".55">
+          {[-118, -150, 178, 146, 114, 82, 50, 18, -16].map((deg) => (
+            <path key={deg} d="M0 0Q40 -9 88 0M38 -5l20 -15M52 -5l22 14" transform={`rotate(${deg})`} strokeWidth="1.5" />
+          ))}
+        </g>
+        <path d="M-88 -30C-72 -72-30-92 8-90" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".28" />
+        {[[-42, 24, 7], [30, 52, 4.5], [-18, -54, 3.5]].map(([x, y, r]) => (
+          <g key={x}>
+            <circle cx={x + 2} cy={y + 2.5} r={r} fill="#0c2a12" opacity=".5" />
+            <circle cx={x} cy={y} r={r} fill="#bfe0a0" opacity=".55" />
+            <circle cx={x - r * 0.35} cy={y - r * 0.35} r={r * 0.32} fill="#fff" />
+          </g>
+        ))}
+        {flower &&
+          [[12, 62, "#f6b8c8"], [8, 46, "#fbd3dd"], [6, 30, "#fff1f4"]].map(([n, r, fill], layer) => (
+            <g key={layer} fill={fill as string} stroke="#c9607e" strokeWidth=".8">
+              {Array.from({ length: n as number }, (_, i) => (
+                <path key={i} d={`M0 0C${+r * 0.45} ${-+r * 0.3} ${+r * 0.85} ${-+r * 0.16} ${r} 0C${+r * 0.85} ${+r * 0.16} ${+r * 0.45} ${+r * 0.3} 0 0Z`} transform={`rotate(${(i * 360) / (n as number) + layer * 17})`} />
+              ))}
+            </g>
+          ))}
+        {flower && <circle r="11" fill="#f2b632" stroke="#a86f0d" strokeWidth="3" strokeDasharray="2 3" />}
+      </svg>
+    </div>
+  );
+}
+
+/** A pond seen from above: pebbles, weed and koi under glossy water that ripples where you click. */
+export default function Demo() {
+  const root = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const waves = useRef<Wave[]>([]);
+
+  useEffect(() => {
+    const el = canvas.current!;
+    const paint = water(el);
+    const flat = paint ? null : el.getContext("2d");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [scene, g] = sheet(1, 1);
+    const skins = [paintKoi("#f4efe2", "#e2541c", 3), paintKoi("#e8a01f", "#f6e3b0", 8), paintKoi("#dfe7ea", "#4a6d8c", 14), paintKoi("#e5561f", "#f7ece0", 21)];
+    const fish: Fish[] = Array.from({ length: 7 }, (_, i) => ({ x: noise(i + 3) * 1300, y: 120 + noise(i + 23) * 600, a: noise(i + 43) * TAU, s: 0.5 + noise(i + 63) * 0.34, v: 26 + noise(i + 83) * 26, flee: 0, phase: i * 2.1, skin: i % skins.length }));
+    const ripples = new Float32Array(20);
+    let w = 0, h = 0, d = 1, bed = scene, frame = 0;
+
+    const size = () => {
+      d = Math.min(1.5, window.devicePixelRatio || 1);
+      w = el.clientWidth;
+      h = el.clientHeight;
+      scene.width = Math.round(w * d);
+      scene.height = Math.round(h * d);
+      bed = paintBed(scene.width, scene.height);
+      if (flat) { el.width = scene.width; el.height = scene.height; }
+    };
+    const ro = new ResizeObserver(size);
+    ro.observe(el);
+    size();
+
+    let last = performance.now();
+    function draw(now: number) {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const t = still ? 0 : now / 1000;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.drawImage(bed, 0, 0);
+      g.setTransform(d, 0, 0, d, 0, 0);
+
+      // weed: clumps of tapered blades around the banks
+      g.lineCap = "round";
+      for (let c = 0; c < 12; c++) {
+        const cx = (c % 2 ? noise(c + 5) * 0.2 : 1 - noise(c + 5) * 0.2) * w;
+        const cy = noise(c + 55) * h;
+        const push = waves.current.reduce((sum, v) => sum + Math.max(0, 1 - Math.abs(Math.hypot(cx - v.x, cy - v.y) - ((now - v.born) / 1000) * SPEED) / 110) * 0.5, 0);
+        for (let i = 0; i < 26; i++) {
+          const a = noise(c * 40 + i) * TAU;
+          const len = 34 + noise(c * 40 + i + 7) * 74;
+          const bend = Math.sin(t * 1.1 + i * 0.7 + c) * 0.22 + push * Math.sin(i);
+          const tx = cx + Math.cos(a + bend) * len, ty = cy + Math.sin(a + bend) * len;
+          const mx = cx + Math.cos(a) * len * 0.55, my = cy + Math.sin(a) * len * 0.55;
+          const nx = -Math.sin(a) * 3.4, ny = Math.cos(a) * 3.4;
+          g.fillStyle = ["#2c5a22", "#457a2b", "#66973a", "#8cb14a"][i % 4];
+          g.beginPath();
+          g.moveTo(cx + nx, cy + ny);
+          g.quadraticCurveTo(mx + nx, my + ny, tx, ty);
+          g.quadraticCurveTo(mx - nx, my - ny, cx - nx, cy - ny);
+          g.fill();
+        }
+      }
+
+      // koi wander, and dart away from a passing ripple
+      for (const f of fish) {
+        for (const v of waves.current) {
+          if (Math.abs(Math.hypot(f.x - v.x, f.y - v.y) - ((now - v.born) / 1000) * SPEED) < 24) {
+            f.a = Math.atan2(f.y - v.y, f.x - v.x);
+            f.flee = 1;
+          }
+        }
+        f.flee = Math.max(0, f.flee - dt * 0.7);
+        f.a += Math.sin(t * 0.4 + f.phase) * dt * 0.45;
+        const speed = still ? 0 : f.v * (1 + f.flee * 4) * dt;
+        f.x = ((f.x + 150 + Math.cos(f.a) * speed + w + 300) % (w + 300)) - 150;
+        f.y = ((f.y + 100 + Math.sin(f.a) * speed + h + 200) % (h + 200)) - 100;
+        f.phase += still ? 0 : dt * (4.5 + f.flee * 11);
+      }
+      for (const lift of [1, 0]) {
+        for (const f of fish) {
+          g.save();
+          g.translate(f.x + lift * 34, f.y + lift * 46);
+          g.rotate(f.a);
+          g.scale(f.s, f.s);
+          g.globalAlpha = lift ? 0.38 : 0.97;
+          swim(g, skins[f.skin][lift], f.phase);
+          g.restore();
+        }
+      }
+
+      waves.current = waves.current.filter((v) => now - v.born < 3200);
+      ripples.fill(-1);
+      const box = el.getBoundingClientRect();
+      waves.current.slice(-5).forEach((v, i) => ripples.set([v.x * d, v.y * d, still ? 9 : (now - v.born) / 1000, 0], i * 4));
+      // the things floating on the water bob as each ripple passes
+      for (const v of waves.current) {
+        const r = ((now - v.born) / 1000) * SPEED;
+        const fade = 1 - (now - v.born) / 3200;
+        root.current!.querySelectorAll("[data-float]").forEach((item) => {
+          const b = item.getBoundingClientRect();
+          const x = b.left + b.width / 2 - box.left;
+          const y = b.top + b.height / 2 - box.top;
+          const dist = Math.hypot(x - v.x, y - v.y) || 1;
+          if (still || v.hit.has(item) || dist > r) return;
+          v.hit.add(item);
+          const k = (16 * fade) / dist;
+          item.animate(
+            [{ translate: "0 0", rotate: "0deg" }, { translate: `${(x - v.x) * k}px ${(y - v.y) * k}px`, rotate: "3deg" }, { translate: `${-(x - v.x) * k * 0.4}px ${-(y - v.y) * k * 0.4}px`, rotate: "-2deg" }, { translate: "0 0", rotate: "0deg" }],
+            { duration: 900, easing: "ease-out" },
+          );
+        });
+      }
+
+      if (paint) paint(scene, t, ripples, d);
+      else flat!.drawImage(scene, 0, 0);
+      frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
+  }, []);
+
+  function splash(e: PointerEvent<HTMLDivElement>) {
+    const b = canvas.current!.getBoundingClientRect();
+    waves.current = [...waves.current.slice(-4), { x: e.clientX - b.left, y: e.clientY - b.top, born: performance.now(), hit: new Set() }];
+  }
+
+  return (
+    <FrogStrideCursor flies={6} size={72} color="#3f9d5a" className="min-h-screen text-[#eaf8ff]">
+      <div ref={root} onPointerDown={splash} className="relative min-h-screen overflow-hidden [text-shadow:0_2px_14px_rgba(0,20,28,.55)] [font-family:'Iowan_Old_Style','Palatino_Linotype',Georgia,serif]">
+        <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_40%_at_50%_30%,rgba(3,30,38,.5),transparent),linear-gradient(to_top,rgba(3,30,38,.6),transparent_35%)]" />
+        <header className="relative z-10 flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8">
+          <p data-float className="text-xl italic">puddle</p>
+          <nav className="flex gap-2 text-base italic">
+            {["work", "say hi"].map((l) => (
+              <a key={l} data-float href={`#${l}`} className="rounded-full border border-[#eaf8ff]/60 px-5 py-1.5 outline-none transition-colors hover:bg-[#eaf8ff] hover:text-[#0a4f7a] focus-visible:ring-2 focus-visible:ring-[#eaf8ff]">
+                {l}
+              </a>
+            ))}
+          </nav>
+        </header>
+
+        <div className="relative z-10 mt-[10vh] px-6 text-center">
+          <p data-float className="mx-auto max-w-md text-3xl italic leading-tight sm:text-5xl">Small things that jump.</p>
+          <button data-float className="mt-8 h-12 rounded-full bg-[#eaf8ff] px-8 text-base italic text-[#0a4f7a] shadow-[0_14px_28px_rgba(0,18,22,.45)] outline-none [text-shadow:none] focus-visible:ring-2 focus-visible:ring-[#eaf8ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a4f7a]">
+            Catch me
+          </button>
+          <p data-float className="mt-6 text-sm text-[#eaf8ff]/75">Click anywhere on the water.</p>
+        </div>
+
+        <Pad className="bottom-[30vh] left-[7vw] size-36 sm:size-52" />
+        <Pad flower className="right-[6vw] top-[24vh] size-28 rotate-[35deg] sm:size-48" />
+        <Pad className="-left-10 top-[20vh] size-24 -rotate-[70deg] sm:size-32" />
+        <Pad className="bottom-[36vh] right-[16vw] hidden size-24 rotate-[140deg] sm:block" />
+
+        <h1 aria-label="puddle" className="pointer-events-none absolute inset-x-[8vw] bottom-[5vh]">
+          <svg viewBox="0 0 530 205" aria-hidden className="mx-auto block w-full max-w-4xl fill-none stroke-[#eaf8ff] [stroke-linecap:round] [stroke-linejoin:round]" strokeWidth={17}>
+            {LETTERS.map((d, i) => (
+              <path key={i} d={d} data-float />
+            ))}
+          </svg>
+        </h1>
+      </div>
+    </FrogStrideCursor>
+  );
+}
+37:["$","$L3f",null,{"slug":"frog-stride-cursor","name":"Frog Stride Cursor","theme":"dark","component":"$40","demo":"$41","assets":[]}]
+30:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+42:I[27201,["$2"],"IconMark"]
+34:[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L42","3",{}]]
+39:null

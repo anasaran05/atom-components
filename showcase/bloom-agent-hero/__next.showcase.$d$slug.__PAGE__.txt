@@ -1,0 +1,310 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T260b,"use client";
+
+import * as React from "react";
+import { motion, useInView, useMotionValue, useReducedMotion, useSpring, type MotionValue } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export type BloomLogo = { name: string; icon?: React.ReactNode };
+
+export interface BloomAgentHeroProps extends React.ComponentProps<"section"> {
+  /** Sky, full card size. */
+  backgroundSrc: string;
+  /** Transparent image of the figure, waist up. */
+  characterSrc: string;
+  /** One transparent image per loose scrap of paper. */
+  scrapSrcs?: string[];
+  characterAlt?: string;
+  stat?: { value: string; label: string };
+  aside?: { title: string; text: string };
+  logos?: BloomLogo[];
+  /** How far the scraps are blown away from the pointer, in px. 0 keeps them drifting only. */
+  scatter?: number;
+  /** Seconds for one pass of the logo strip. */
+  marqueeSeconds?: number;
+}
+
+// Where each scrap hangs around the head: card position (%), width (% of card), tilt, depth (bigger = nearer, moves more).
+const SPOTS = [
+  { x: 36, y: 22, w: 4.2, r: -24, d: 1.0 },
+  { x: 62, y: 18, w: 3.4, r: 18, d: 0.8 },
+  { x: 30, y: 38, w: 3.0, r: 40, d: 1.2 },
+  { x: 70, y: 32, w: 4.0, r: -12, d: 1.1 },
+  { x: 44, y: 11, w: 2.6, r: 60, d: 0.7 },
+  { x: 57, y: 9, w: 3.2, r: -35, d: 0.9 },
+  { x: 24, y: 26, w: 2.4, r: 12, d: 0.6 },
+  { x: 76, y: 44, w: 2.6, r: 30, d: 1.3 },
+  { x: 66, y: 52, w: 3.4, r: -50, d: 1.0 },
+  { x: 33, y: 52, w: 2.8, r: 25, d: 1.2 },
+  { x: 82, y: 22, w: 2.2, r: -20, d: 0.6 },
+  { x: 18, y: 44, w: 3.0, r: -8, d: 0.8 },
+  { x: 88, y: 56, w: 2.4, r: 45, d: 0.5 },
+  { x: 10, y: 66, w: 2.0, r: 70, d: 0.5 },
+];
+const HEAD = { x: 48, y: 34 }; // where the scraps burst out of
+const EASE = [0.22, 1, 0.36, 1] as const;
+const REACH = 240; // px around the pointer that scraps react in
+
+function Rise({ children, delay, live, className }: { children: React.ReactNode; delay: number; live: boolean; className?: string }) {
+  return (
+    <motion.p
+      className={className}
+      initial={live ? { opacity: 0, y: 22, filter: "blur(8px)" } : false}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      transition={{ duration: 0.9, delay, ease: EASE }}
+    >
+      {children}
+    </motion.p>
+  );
+}
+
+function Scrap({ src, spot, i, px, py, live, drift, scatter }: { src: string; spot: (typeof SPOTS)[number]; i: number; px: MotionValue<number>; py: MotionValue<number>; live: boolean; drift: boolean; scatter: number }) {
+  const box = React.useRef<HTMLDivElement>(null);
+  const spring = { stiffness: 120, damping: 14, mass: 0.7 };
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
+  const rot = useSpring(0, spring);
+
+  React.useEffect(() => {
+    if (!live || !scatter) return;
+    const push = () => {
+      const el = box.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - px.get();
+      const dy = r.top + r.height / 2 - py.get();
+      const dist = Math.hypot(dx, dy) || 1;
+      const k = dist < REACH ? (1 - dist / REACH) ** 2 : 0;
+      x.set((dx / dist) * k * scatter * spot.d);
+      y.set((dy / dist) * k * scatter * spot.d);
+      rot.set(k * spot.d * 70 * (i % 2 ? 1 : -1));
+    };
+    const a = px.on("change", push);
+    const b = py.on("change", push);
+    return () => {
+      a();
+      b();
+    };
+  }, [live, scatter, px, py, x, y, rot, spot.d, i]);
+
+  return (
+    <motion.div
+      ref={box}
+      aria-hidden
+      className="pointer-events-none absolute"
+      style={{ width: `${spot.w}%` }}
+      initial={live ? { left: `${HEAD.x}%`, top: `${HEAD.y}%`, scale: 0.15, opacity: 0, rotate: 0 } : false}
+      animate={{ left: `${spot.x}%`, top: `${spot.y}%`, scale: 1, opacity: 1, rotate: spot.r }}
+      transition={{ duration: 1.3, delay: 0.75 + i * 0.045, ease: EASE }}
+    >
+      <motion.div style={{ x, y, rotate: rot }}>
+        <motion.img
+          src={src}
+          alt=""
+          draggable={false}
+          className="block h-auto w-full select-none drop-shadow-[0_6px_10px_rgba(0,20,80,0.35)]"
+          animate={drift ? { y: [0, -10 * spot.d, 0], rotate: [-4, 5, -4] } : undefined}
+          transition={{ duration: 4 + (i % 5) * 0.9, ease: "easeInOut", repeat: Infinity, delay: i * 0.17 }}
+        />
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export function BloomAgentHero({
+  backgroundSrc,
+  characterSrc,
+  scrapSrcs = [],
+  characterAlt = "",
+  stat,
+  aside,
+  logos = [],
+  scatter = 90,
+  marqueeSeconds = 30,
+  className,
+  ...props
+}: BloomAgentHeroProps) {
+  const reduce = useReducedMotion();
+  const live = !reduce;
+  const card = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(card);
+  const px = useMotionValue(-9999);
+  const py = useMotionValue(-9999);
+
+  const strip = logos.length ? [...logos, ...logos] : [];
+
+  return (
+    <section className={cn("w-full bg-background p-3 sm:p-5", className)} {...props}>
+      <div
+        ref={card}
+        onPointerMove={(e) => {
+          px.set(e.clientX);
+          py.set(e.clientY);
+        }}
+        onPointerLeave={() => {
+          px.set(-9999);
+          py.set(-9999);
+        }}
+        className="relative isolate h-[calc(100svh-1.5rem)] min-h-[36rem] w-full overflow-hidden rounded-[2rem] bg-[#0a3ea8] sm:h-[calc(100svh-2.5rem)] sm:rounded-[2.75rem]"
+      >
+        <motion.img
+          src={backgroundSrc}
+          alt=""
+          aria-hidden
+          draggable={false}
+          initial={live ? { scale: 1.12 } : false}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.2, ease: EASE }}
+          className="pointer-events-none absolute inset-0 size-full object-cover"
+        />
+
+        {/* The figure, waist up and perfectly still. Only the paper around the head reacts. */}
+        <div className="pointer-events-none absolute bottom-[-8%] left-1/2 aspect-[857/1226] h-[88%] -translate-x-1/2">
+          <motion.img
+            src={characterSrc}
+            alt={characterAlt}
+            draggable={false}
+            initial={live ? { y: "42%", opacity: 0 } : false}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 1.25, ease: EASE, opacity: { duration: 0.6 } }}
+            className="size-full max-w-none select-none"
+          />
+        </div>
+
+        {scrapSrcs.map((src, i) => (
+          <Scrap key={src} src={src} spot={SPOTS[i % SPOTS.length]} i={i} px={px} py={py} live={live} drift={live && inView} scatter={scatter} />
+        ))}
+
+        {stat && (
+          <div className="absolute left-6 top-6 text-white sm:left-14 sm:top-12">
+            <p aria-label={stat.value} className="flex overflow-hidden pb-[0.08em] text-6xl font-extrabold tracking-[-0.05em] tabular-nums sm:text-8xl">
+              {[...stat.value].map((ch, i) => (
+                <motion.span
+                  key={i}
+                  aria-hidden
+                  className="inline-block whitespace-pre"
+                  initial={live ? { y: "110%" } : false}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.9, delay: 0.35 + i * 0.06, ease: EASE }}
+                >
+                  {ch}
+                </motion.span>
+              ))}
+            </p>
+            <Rise delay={0.75} live={live} className="mt-2 max-w-[10rem] text-sm text-white/90 sm:text-base">
+              {stat.label}
+            </Rise>
+          </div>
+        )}
+        {aside && (
+          <div className="absolute bottom-24 right-6 max-w-[13rem] text-right text-white sm:bottom-28 sm:right-14">
+            <Rise delay={1.1} live={live} className="text-2xl font-bold leading-[0.95] tracking-[-0.03em] sm:text-3xl">
+              {aside.title}
+            </Rise>
+            <Rise delay={1.3} live={live} className="mt-2 text-sm text-white/90">
+              {aside.text}
+            </Rise>
+          </div>
+        )}
+
+        {strip.length > 0 && (
+          <div className="absolute bottom-0 left-1/2 w-[min(94%,46rem)] -translate-x-1/2">
+            <motion.div
+              className="flex items-end"
+              initial={live ? { y: "101%" } : false}
+              animate={{ y: 0 }}
+              transition={{ duration: 1.1, delay: 1.0, ease: EASE }}
+            >
+            {/* Wide S-curve shoulders: one smooth line from the card floor up to the notch top. */}
+            <svg aria-hidden viewBox="0 0 72 60" preserveAspectRatio="none" className="h-[60px] w-[72px] shrink-0 fill-background">
+              <path d="M0 60C34 60 34 0 72 0V60Z" />
+            </svg>
+            <div className="h-[60px] min-w-0 flex-1 overflow-hidden bg-background">
+              <div className="h-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_9%,#000_91%,transparent)]">
+                <motion.ul
+                  aria-label="Integrations"
+                  className="flex h-full w-max items-center"
+                  animate={live && inView ? { x: ["0%", "-50%"] } : undefined}
+                  transition={{ duration: marqueeSeconds, ease: "linear", repeat: Infinity }}
+                >
+                  {strip.map((l, i) => (
+                    <li key={i} aria-hidden={i >= logos.length} className="flex shrink-0 items-center gap-2.5 whitespace-nowrap pr-14 text-[0.95rem] font-bold tracking-tight text-foreground">
+                      {l.icon}
+                      {l.name}
+                    </li>
+                  ))}
+                </motion.ul>
+              </div>
+            </div>
+            <svg aria-hidden viewBox="0 0 72 60" preserveAspectRatio="none" className="h-[60px] w-[72px] shrink-0 fill-background">
+              <path d="M72 60C38 60 38 0 0 0V60Z" />
+            </svg>
+            </motion.div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+15:T45d,import { FileText, Inbox, Receipt, Mail, Archive } from "lucide-react";
+import { BloomAgentHero } from "./component";
+
+const icon = "size-[1.15rem]";
+
+export default function Demo() {
+  return (
+    <BloomAgentHero
+      backgroundSrc="/atom-components/library-file/bloom-agent-hero/background.jpg"
+      characterSrc="/atom-components/library-file/bloom-agent-hero/character.webp"
+      scrapSrcs={Array.from({ length: 14 }, (_, i) => `/atom-components/library-file/bloom-agent-hero/scrap-${i}.webp`)}
+      stat={{ value: "12 hrs", label: "Of paperwork cleared every week" }}
+      aside={{ title: "Every note, filed", text: "Receipts, emails and scribbles become one clean, searchable record." }}
+      logos={[
+        { name: "Receipts", icon: <Receipt className={icon} aria-hidden /> },
+        { name: "Inbox", icon: <Inbox className={icon} aria-hidden /> },
+        { name: "Contracts", icon: <FileText className={icon} aria-hidden /> },
+        { name: "Mail", icon: <Mail className={icon} aria-hidden /> },
+        { name: "Archive", icon: <Archive className={icon} aria-hidden /> },
+      ]}
+    />
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"bloom-agent-hero","name":"Bloom Agent Hero","theme":"dark","component":"$14","demo":"$15","assets":["background.jpg","character.webp","scrap-0.webp","scrap-1.webp","scrap-10.webp","scrap-11.webp","scrap-12.webp","scrap-13.webp","scrap-2.webp","scrap-3.webp","scrap-4.webp","scrap-5.webp","scrap-6.webp","scrap-7.webp","scrap-8.webp","scrap-9.webp"]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"bloom-agent-hero","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

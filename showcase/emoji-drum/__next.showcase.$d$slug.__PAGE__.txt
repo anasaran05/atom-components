@@ -1,0 +1,447 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T4247,"use client";
+
+import * as React from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUp, Smile } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type DrumEmoji = { char: string; name: string };
+
+const RAW =
+  "😀 grin happy smile|😂 joy laugh tears|🥹 holding back tears grateful|😊 blush smile|😍 heart eyes love|🤩 star struck wow|😎 cool sunglasses|🤔 thinking hmm|" +
+  "😴 sleep tired|🥳 party celebrate|😭 cry sob sad|😡 angry mad|🤯 mind blown|😅 sweat relief|🙃 upside down silly|😇 angel innocent|" +
+  "👋 wave hello bye|👍 thumbs up yes|👎 thumbs down no|👏 clap applause|🙌 raised hands hooray|🙏 pray thanks please|💪 muscle strong|✌️ peace victory|" +
+  "🤝 handshake deal|👀 eyes look|🫶 heart hands love|🤞 fingers crossed luck|👌 ok perfect|🫡 salute respect|🤷 shrug dunno|🙋 raising hand question|" +
+  "🧑‍🍳 cook chef kitchen|👨‍🍳 man cook chef|👩‍🍳 woman cook chef|🍳 cooking egg pan breakfast|🥘 paella pan cook|🍲 stew pot cook soup|🔪 knife cook kitchen|🧂 salt cook seasoning|" +
+  "🍕 pizza slice|🍔 burger hamburger|🌮 taco|🍣 sushi|🍜 ramen noodles|🥐 croissant bakery|🍩 donut doughnut|🍰 cake slice dessert|" +
+  "☕ coffee hot drink|🍵 tea matcha|🍷 wine glass|🍺 beer|🧋 bubble tea boba|🥂 cheers toast|🍿 popcorn movie|🧁 cupcake|" +
+  "🐶 dog puppy|🐱 cat kitten|🦊 fox|🐼 panda|🐸 frog|🦉 owl|🐙 octopus|🦋 butterfly|" +
+  "🌸 cherry blossom flower|🌻 sunflower|🌵 cactus desert|🍀 four leaf clover luck|🌊 wave ocean sea|🔥 fire hot lit|⭐ star|🌙 moon night|" +
+  "☀️ sun sunny|🌈 rainbow|❄️ snow cold|⚡ lightning zap|☔ rain umbrella|🌍 earth world globe|🪐 planet saturn|☁️ cloud|" +
+  "❤️ red heart love|🧡 orange heart|💛 yellow heart|💚 green heart|💙 blue heart|💜 purple heart|🖤 black heart|💔 broken heart|" +
+  "🎉 party popper tada|🎂 birthday cake|🎁 gift present|🎈 balloon|🏆 trophy win|🎯 target bullseye|🎵 music note|🎮 game controller|" +
+  "🚀 rocket launch ship|✈️ plane travel flight|🚗 car drive|🚲 bike bicycle|🏠 house home|🏖️ beach holiday|⛰️ mountain|🗺️ map trip|" +
+  "💡 idea bulb|📌 pin|📎 paperclip attach|✅ check done|❌ cross no|⏰ alarm clock time|📅 calendar date|💬 speech chat message";
+
+export const DEFAULT_EMOJI: DrumEmoji[] = RAW.split("|").map((s) => {
+  const i = s.indexOf(" ");
+  return { char: s.slice(0, i), name: s.slice(i + 1) };
+});
+
+export type EmojiDrumProps = Omit<React.ComponentProps<"form">, "onSubmit"> & {
+  /** Emoji with search words, spread evenly over the globe. */
+  emojis?: DrumEmoji[];
+  /** Idle spin in radians per second; 0 turns it off. */
+  spinSpeed?: number;
+  placeholder?: string;
+  /** Where the globe opens. "right" needs about 360px free beside the box; narrow screens fall back to "top". */
+  side?: "top" | "right";
+  onSend?: (text: string) => void;
+};
+
+const RADIUS = 124;
+
+type Mat = number[]; // 3x3 rotation, row-major
+
+/** Rotate m in place about axis (x, y, z) by angle, in screen space (y down, z toward the viewer). */
+function turn(m: Mat, x: number, y: number, z: number, angle: number) {
+  let len = Math.hypot(x, y, z);
+  if (!angle) return;
+  if (!len) [x, y, z, len] = [0, 1, 0, 1];
+  x /= len;
+  y /= len;
+  z /= len;
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const t = 1 - c;
+  const r = [
+    t * x * x + c, t * x * y - s * z, t * x * z + s * y,
+    t * x * y + s * z, t * y * y + c, t * y * z - s * x,
+    t * x * z - s * y, t * y * z + s * x, t * z * z + c,
+  ];
+  const o = m.slice();
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 3; j++) m[i * 3 + j] = r[i * 3] * o[j] + r[i * 3 + 1] * o[3 + j] + r[i * 3 + 2] * o[6 + j];
+}
+
+const apply = (m: Mat, p: number[]) => [
+  m[0] * p[0] + m[1] * p[1] + m[2] * p[2],
+  m[3] * p[0] + m[4] * p[1] + m[5] * p[2],
+  m[6] * p[0] + m[7] * p[1] + m[8] * p[2],
+];
+
+export function EmojiDrum({
+  emojis = DEFAULT_EMOJI,
+  spinSpeed = 0.18,
+  placeholder = "Message",
+  side = "top",
+  onSend,
+  className,
+  ...props
+}: EmojiDrumProps) {
+  const reduce = useReducedMotion();
+  const uid = React.useId();
+  const [text, setText] = React.useState("");
+  const [open, setOpen] = React.useState(false);
+  const [query, setQuery] = React.useState("");
+  const [active, setActive] = React.useState(0);
+
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const toggleRef = React.useRef<HTMLButtonElement>(null);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const items = React.useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Fibonacci sphere: even spacing for any count.
+  const points = React.useMemo(() => {
+    const n = emojis.length;
+    return emojis.map((_, i) => {
+      const y = 1 - (2 * (i + 0.5)) / n;
+      const r = Math.sqrt(1 - y * y);
+      const a = i * 2.399963;
+      return [Math.cos(a) * r, y, Math.sin(a) * r];
+    });
+  }, [emojis]);
+
+  const q = query.trim().toLowerCase();
+  const matches = React.useMemo(
+    () => (q ? emojis.flatMap((e, i) => (e.name.includes(q) ? [i] : [])) : []),
+    [emojis, q],
+  );
+  const current = matches.length ? matches[Math.min(active, matches.length - 1)] : -1;
+
+  // Globe state lives in refs: the loop writes transforms straight to the DOM.
+  const rot = React.useRef<Mat>([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+  const vel = React.useRef([0, 0]); // screen px per second, decays after a fling
+  const target = React.useRef<number | null>(null); // emoji index to bring to the front
+  const hold = React.useRef(false);
+  const drag = React.useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const dim = React.useRef<Set<number> | null>(null);
+  dim.current = q ? new Set(matches) : null;
+
+  React.useEffect(() => {
+    target.current = current >= 0 ? current : null;
+  }, [current]);
+
+  /** Spin by a screen-space drag of (dx, dy) px: the surface follows the pointer. */
+  const roll = (dx: number, dy: number) => turn(rot.current, -dy, dx, 0, Math.hypot(dx, dy) / RADIUS);
+
+  React.useEffect(() => {
+    if (!open) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (t: number) => {
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      const m = rot.current;
+      if (target.current !== null && points[target.current]) {
+        // Turn the shortest way until the target sits at the front (0, 0, 1).
+        const [px, py, pz] = apply(m, points[target.current]);
+        const angle = Math.acos(Math.max(-1, Math.min(1, pz)));
+        turn(m, py, -px, 0, reduce ? angle : angle * Math.min(1, dt * 9));
+        vel.current = [0, 0]; // a leftover fling would carry it off the target
+        if (angle < 0.002) target.current = null;
+      } else if (!drag.current) {
+        const [vx, vy] = vel.current;
+        roll(vx * dt, vy * dt);
+        const k = Math.pow(0.05, dt);
+        vel.current = [vx * k, vy * k];
+        if (!hold.current && !reduce && !dim.current) turn(m, 0.25, 1, 0, spinSpeed * dt);
+      }
+      items.current.forEach((el, i) => {
+        if (!el || !points[i]) return;
+        const [px, py, z] = apply(m, points[i]);
+        const depth = (z + 1) / 2;
+        const x = px * RADIUS;
+        const y = py * RADIUS;
+        const lit = !dim.current || dim.current.has(i);
+        el.style.transform = `translate(-50%,-50%) translate3d(${x}px,${y}px,0) scale(${0.45 + 0.55 * depth})`;
+        el.style.opacity = String(Math.max(0, z) ** 0.6 * (lit ? 1 : 0.14));
+        el.style.zIndex = String(Math.round(depth * 100));
+        el.style.pointerEvents = z > 0.35 ? "auto" : "none";
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- roll only touches refs
+  }, [open, reduce, points, spinSpeed]);
+
+  // Close on outside press.
+  React.useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => {
+      const n = e.target as Node;
+      if (!panelRef.current?.contains(n) && !toggleRef.current?.contains(n)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", down);
+    return () => document.removeEventListener("pointerdown", down);
+  }, [open]);
+
+  const insert = (char: string) => {
+    const el = inputRef.current;
+    const s = el?.selectionStart ?? text.length;
+    const e = el?.selectionEnd ?? text.length;
+    setText(text.slice(0, s) + char + text.slice(e));
+    requestAnimationFrame(() => el?.setSelectionRange(s + char.length, s + char.length));
+  };
+
+  const close = () => {
+    setOpen(false);
+    toggleRef.current?.focus();
+  };
+
+  const onSearchKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const dir = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (dir) {
+      e.preventDefault();
+      if (matches.length) setActive((a) => (Math.min(a, matches.length - 1) + dir + matches.length) % matches.length);
+      else {
+        // No search: arrows nudge the globe (a short fling, about 25 degrees).
+        const kick = -dir * RADIUS * 1.4;
+        vel.current = e.key === "ArrowUp" || e.key === "ArrowDown" ? [0, kick] : [kick, 0];
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (current >= 0) insert(emojis[current].char);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+    }
+  };
+
+  return (
+    <form
+      {...props}
+      className={cn("relative w-full max-w-sm", className)}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!text.trim()) return;
+        onSend?.(text);
+        setText("");
+      }}
+    >
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-label="Emoji picker"
+            className={cn(
+              "absolute bottom-full right-0 mb-3 w-80 origin-bottom-right text-foreground",
+              side === "right" &&
+                "min-[1104px]:bottom-0 min-[1104px]:left-full min-[1104px]:right-auto min-[1104px]:mb-0 min-[1104px]:ml-10 min-[1104px]:origin-bottom-left",
+            )}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 6 }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            onKeyDown={(e) => e.key === "Escape" && close()}
+          >
+            <div
+              id={`${uid}-list`}
+              role="listbox"
+              aria-label="Emoji"
+              className="relative h-[18rem] w-full touch-none select-none cursor-grab active:cursor-grabbing"
+              onMouseDown={(e) => e.preventDefault()} // keep focus in search while spinning or picking
+              onPointerEnter={() => (hold.current = true)}
+              onPointerLeave={() => (hold.current = false)}
+              onPointerDown={(e) => {
+                drag.current = { x: e.clientX, y: e.clientY, moved: false };
+                target.current = null;
+                vel.current = [0, 0];
+              }}
+              onPointerMove={(e) => {
+                const d = drag.current;
+                if (!d) return;
+                const dx = e.clientX - d.x;
+                const dy = e.clientY - d.y;
+                if (Math.hypot(dx, dy) > 3 && !d.moved) {
+                  d.moved = true;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }
+                if (!d.moved) return;
+                d.x = e.clientX;
+                d.y = e.clientY;
+                roll(dx, dy);
+                vel.current = [dx * 60, dy * 60];
+              }}
+              onPointerUp={() => {
+                // Leave `moved` readable for the click that follows a drag.
+                setTimeout(() => (drag.current = null));
+              }}
+              onPointerCancel={() => (drag.current = null)}
+              onWheel={(e) => {
+                target.current = null;
+                roll(-e.deltaX / 2, -e.deltaY / 2);
+              }}
+            >
+              {/* Frosted backdrop, masked so it fades out with no visible edge. */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full backdrop-blur-md [mask-image:radial-gradient(closest-side,black_60%,transparent)]"
+                style={{ width: RADIUS * 2 + 64, height: RADIUS * 2 + 64 }}
+              />
+              {/* Only a soft blurred halo: the emoji float in space, no globe surface or rim. */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/10 blur-3xl"
+                style={{ width: RADIUS * 2 + 40, height: RADIUS * 2 + 40 }}
+              />
+              {emojis.map((em, i) => (
+                <button
+                  key={i}
+                  id={`${uid}-${i}`}
+                  ref={(el) => {
+                    items.current[i] = el;
+                  }}
+                  type="button"
+                  role="option"
+                  aria-selected={i === current}
+                  aria-label={em.name.split(" ")[0]}
+                  tabIndex={-1}
+                  onClick={() => !drag.current?.moved && insert(em.char)}
+                  className={cn(
+                    "absolute left-1/2 top-1/2 grid size-9 place-items-center rounded-xl text-2xl leading-none opacity-0 transition-colors hover:bg-muted",
+                    i === current && "bg-background ring-2 ring-primary",
+                  )}
+                >
+                  {em.char}
+                </button>
+              ))}
+            </div>
+            {/* Search line under the globe: no box, only a fading underline. */}
+            <div className="relative mx-auto flex w-52 items-center gap-2 py-1.5 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-muted-foreground after:to-transparent focus-within:after:h-0.5 focus-within:after:via-ring">
+              <span className="w-10 shrink-0" aria-hidden />
+              <input
+                autoFocus
+                role="combobox"
+                aria-expanded={matches.length > 0}
+                aria-controls={`${uid}-list`}
+                aria-activedescendant={current >= 0 ? `${uid}-${current}` : undefined}
+                aria-label="Search emoji"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActive(0);
+                }}
+                onKeyDown={onSearchKey}
+                placeholder="type to find"
+                className="min-w-0 flex-1 bg-transparent text-center text-base tracking-wide outline-none placeholder:text-muted-foreground"
+              />
+              <span className="w-10 shrink-0 text-right text-xs tabular-nums text-muted-foreground" aria-live="polite">
+                {q ? (matches.length ? `${Math.min(active, matches.length - 1) + 1}/${matches.length}` : "none") : ""}
+              </span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="flex items-center gap-1 rounded-full border border-border bg-card py-1.5 pl-4 pr-1.5 shadow-sm focus-within:ring-2 focus-within:ring-ring">
+        <input
+          ref={inputRef}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder={placeholder}
+          aria-label={placeholder}
+          className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+        />
+        <button
+          ref={toggleRef}
+          type="button"
+          aria-label={open ? "Close emoji picker" : "Open emoji picker"}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className={cn(
+            "grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            open && "bg-muted text-foreground",
+          )}
+        >
+          <Smile className="size-[18px]" />
+        </button>
+        <button
+          type="submit"
+          aria-label="Send"
+          disabled={!text.trim()}
+          className="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+        >
+          <ArrowUp className="size-4" />
+        </button>
+      </div>
+    </form>
+  );
+}
+15:T4e3,"use client";
+
+import * as React from "react";
+import { EmojiDrum } from "./component";
+
+const START = [
+  { me: false, text: "Dinner at mine on Friday? I'm trying the miso ramen recipe 🍜" },
+  { me: true, text: "Yes! I'll bring dessert 🍰" },
+  { me: false, text: "Perfect. Who's cooking the eggs though?" },
+];
+
+export default function Demo() {
+  const [messages, setMessages] = React.useState(START);
+
+  return (
+    <div className="flex min-h-screen items-end justify-center p-8 pt-96">
+      <div className="flex w-full max-w-sm flex-col gap-3">
+        {messages.map((m, i) => (
+          <p
+            key={i}
+            className={
+              m.me
+                ? "max-w-[80%] self-end rounded-2xl rounded-br-md bg-primary px-3.5 py-2 text-sm text-primary-foreground"
+                : "max-w-[80%] self-start rounded-2xl rounded-bl-md bg-muted px-3.5 py-2 text-sm text-foreground"
+            }
+          >
+            {m.text}
+          </p>
+        ))}
+        <EmojiDrum className="mt-2" side="right" onSend={(text) => setMessages((ms) => [...ms, { me: true, text }])} />
+        <p className="text-center text-xs text-muted-foreground">Open the picker, spin the globe, or search “cook”.</p>
+      </div>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"emoji-drum","name":"Emoji Globe","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"emoji-drum","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

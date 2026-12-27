@@ -1,0 +1,302 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T257c,"use client";
+
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { BadgeCheck, Check } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+// A card plays these when it comes into view; children take turns.
+const card = { off: {}, on: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } } };
+const rise = { off: { opacity: 0, y: 14 }, on: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 380, damping: 30 } } };
+const pop = { off: { opacity: 0, scale: 0.5 }, on: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 420, damping: 20 } } };
+const tick = { off: { scale: 0, rotate: -90 }, on: { scale: 1, rotate: 0, transition: { type: "spring" as const, stiffness: 480, damping: 22 } } };
+const zoom = { off: { scale: 1.25 }, on: { scale: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const } } };
+
+export type Plan = {
+  id: string;
+  name: string;
+  price: string;
+  was?: string;
+  period?: string;
+  note?: string;
+  perks: string[];
+  /** Cover picture across the top of the card. */
+  image?: string;
+  /** Short figures shown side by side, such as limits. */
+  specs?: { label: string; value: string }[];
+  cta: string;
+  /** Shows the seal on the member while this plan is in view. */
+  seal?: boolean;
+};
+
+export type PlanPassProps = {
+  /** Order from smallest to biggest: the ring around the member fills with each one. */
+  plans: Plan[];
+  member: { name: string; avatar?: string };
+  onSelect?: (planId: string) => void;
+  title?: string;
+  description?: string;
+  footnote?: string;
+  className?: string;
+};
+
+export function PlanPass({ plans, member, onSelect, title, description, footnote, className }: PlanPassProps) {
+  const track = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const last = Math.max(plans.length - 1, 1);
+
+  // Everything follows the swipe itself, so it moves under the finger rather than after it.
+  const { scrollXProgress } = useScroll({ container: track });
+  useMotionValueEvent(scrollXProgress, "change", (p) => setActive(Math.round(p * last)));
+  const ring = useTransform(scrollXProgress, [0, 1], [1 / plans.length, 1]);
+  const thumb = useTransform(scrollXProgress, (p) => `${p * (plans.length - 1) * 100}%`);
+
+  const goTo = (i: number) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: (i / last) * (el.scrollWidth - el.clientWidth), behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const plan = plans[active];
+
+  return (
+    <div className={cn("w-full max-w-md text-foreground", className)}>
+      {title && <h2 className="text-balance px-6 text-center text-3xl font-bold tracking-tight">{title}</h2>}
+      {description && <p className="mt-2 text-balance px-6 text-center text-sm text-muted-foreground">{description}</p>}
+      <div className={cn("flex flex-col items-center", (title || description) && "mt-6")}>
+        <div className="relative h-28 w-28">
+          <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 -rotate-90">
+            <circle cx="50" cy="50" r="46" fill="none" strokeWidth="5" className="stroke-muted" />
+            <motion.circle cx="50" cy="50" r="46" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-primary" style={{ pathLength: ring }} />
+          </svg>
+          <motion.span
+            key={active}
+            initial={reduce ? false : { scale: 0.88 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 400, damping: 18 }}
+            className="absolute inset-2.5 flex items-center justify-center overflow-hidden rounded-full bg-muted text-3xl font-semibold">
+            {member.avatar ? <img src={member.avatar} alt="" className="h-full w-full object-cover" /> : member.name.charAt(0)}
+          </motion.span>
+          <AnimatePresence initial={false}>
+            {plan?.seal && (
+              <motion.span
+                aria-hidden
+                className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-background"
+                initial={reduce ? { opacity: 0 } : { scale: 2.2, rotate: -40, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { scale: 0, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 420, damping: 22 }}
+              >
+                <BadgeCheck className="h-6 w-6" />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+        <p className="mt-3 text-lg font-semibold tracking-tight">{member.name}</p>
+        <p aria-live="polite" className="text-sm text-muted-foreground">
+          {plan?.name} pass
+        </p>
+      </div>
+
+      <div role="group" aria-label="Choose a plan" className="relative mx-6 mt-5 flex rounded-full bg-muted p-1">
+        <span aria-hidden className="pointer-events-none absolute inset-1">
+          <motion.span className="block h-full rounded-full bg-background shadow-sm" style={{ width: `${100 / plans.length}%`, x: thumb }} />
+        </span>
+        {plans.map((p, i) => (
+          <button
+            key={p.id}
+            type="button"
+            aria-pressed={i === active}
+            onClick={() => goTo(i)}
+            className={cn(
+              "relative flex-1 rounded-full py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+              i === active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+
+      <div ref={track} className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7%] py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {plans.map((p, i) => (
+          <motion.section
+            key={p.id}
+            variants={card}
+            // reduced motion: stay in the finished state, never replay
+            initial={reduce ? false : "off"}
+            animate={reduce || i === active ? "on" : "off"}
+            aria-label={p.name}
+            onFocus={() => i !== active && goTo(i)}
+            className={cn("flex w-full shrink-0 snap-center flex-col rounded-3xl border border-border bg-card text-card-foreground transition-opacity", i !== active && "opacity-50")}
+          >
+            {p.image && (
+              <div className="h-32 overflow-hidden rounded-t-[calc(1.5rem-1px)]">
+                <motion.img variants={zoom} src={p.image} alt="" className="h-full w-full object-cover" />
+              </div>
+            )}
+            <div className="p-6 pb-4">
+              <h3 className="text-sm font-medium text-muted-foreground">{p.name}</h3>
+              <motion.p variants={rise} className="mt-1 flex items-baseline gap-2 tabular-nums">
+                <span className="text-4xl font-bold tracking-tight">{p.price}</span>
+                {p.period && <span className="text-sm text-muted-foreground">{p.period}</span>}
+                {p.was && <s className="text-sm text-muted-foreground">{p.was}</s>}
+              </motion.p>
+              {p.note && <p className="mt-1 text-sm text-muted-foreground">{p.note}</p>}
+            </div>
+
+            {/* ticket tear line */}
+            <div aria-hidden className="relative -mx-px flex items-center">
+              <span className="h-5 w-2.5 rounded-r-full border border-l-0 border-border bg-background" />
+              <span className="mx-2 flex-1 border-t-2 border-dashed border-border" />
+              <span className="h-5 w-2.5 rounded-l-full border border-r-0 border-border bg-background" />
+            </div>
+
+            {p.specs && (
+              <dl className="mx-6 mt-4 grid auto-cols-fr grid-flow-col divide-x divide-border rounded-2xl bg-muted py-3 text-center">
+                {p.specs.map((s) => (
+                  <motion.div key={s.label} variants={pop} className="flex flex-col-reverse px-2">
+                    <dt className="text-xs text-muted-foreground">{s.label}</dt>
+                    <dd className="text-lg font-semibold tabular-nums">{s.value}</dd>
+                  </motion.div>
+                ))}
+              </dl>
+            )}
+
+            <ul className="flex-1 space-y-3 p-6 pt-4">
+              {p.perks.map((perk) => (
+                <motion.li key={perk} variants={rise} className="flex gap-3 text-sm">
+                  <motion.span aria-hidden variants={tick} className="mt-0.5 shrink-0">
+                    <Check className="h-4 w-4 text-primary" />
+                  </motion.span>
+                  {perk}
+                </motion.li>
+              ))}
+            </ul>
+
+            <div className="px-6 pb-6">
+              <motion.button
+                type="button"
+                whileHover={reduce ? undefined : { scale: 1.02 }}
+                whileTap={reduce ? undefined : { scale: 0.97 }}
+                onClick={() => onSelect?.(p.id)}
+                className="w-full rounded-full bg-primary py-3 text-sm font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              >
+                {p.cta}
+              </motion.button>
+            </div>
+          </motion.section>
+        ))}
+      </div>
+      {footnote && <p className="mt-4 px-6 text-center text-xs text-muted-foreground">{footnote}</p>}
+    </div>
+  );
+}
+15:T1349,"use client";
+
+import { PlanPass, type Plan } from "./component";
+
+// Drawn here so the demo needs no image files. Swap in real photos.
+const art = (viewBox: string, shapes: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${shapes}</svg>`)}`;
+
+const portrait = art("0 0 100 100", '<rect width="100" height="100" fill="#f6c9a8"/><path d="M16 100c2-24 16-34 34-34s32 10 34 34z" fill="#2f5d62"/><path d="M24 70c-8-30 2-54 26-54s34 24 26 54c-8 4-14 2-18-2H42c-4 4-10 6-18 2z" fill="#2b1d1a"/><rect x="43" y="56" width="14" height="16" rx="7" fill="#b9775a"/><circle cx="50" cy="44" r="18" fill="#c98a68"/><path d="M31 40c4-18 34-22 39 2-14 0-24-5-28-12-2 5-6 9-11 10z" fill="#2b1d1a"/><g fill="#2b1d1a"><circle cx="43" cy="46" r="2"/><circle cx="57" cy="46" r="2"/></g><path d="M44 54q6 5 12 0" fill="none" stroke="#2b1d1a" stroke-width="2" stroke-linecap="round"/>');
+
+const coffee = art("0 0 400 140", '<rect width="400" height="140" fill="#fbe8c8"/><circle cx="320" cy="40" r="26" fill="#f4a259"/><rect y="104" width="400" height="36" fill="#d98e5b"/><path d="M90 62h56v24a28 24 0 0 1-56 0z" fill="#2f5d62"/><path d="M146 68c20 0 18 26-4 26" fill="none" stroke="#2f5d62" stroke-width="7"/><path d="M108 52q-8-12 2-22M126 52q-8-12 2-22" fill="none" stroke="#a9714b" stroke-width="4" stroke-linecap="round"/><rect x="200" y="84" width="70" height="20" rx="4" fill="#fff"/><path d="M212 92h46M212 98h28" stroke="#c9b8a0" stroke-width="3"/>');
+
+const evening = art("0 0 400 140", '<rect width="400" height="140" fill="#cfe3f5"/><path d="M0 24q100 40 200 8t200 6" fill="none" stroke="#5b7a99" stroke-width="2"/><g fill="#f4a259"><circle cx="50" cy="42" r="6"/><circle cx="120" cy="46" r="6"/><circle cx="195" cy="38" r="6"/><circle cx="275" cy="30" r="6"/><circle cx="350" cy="38" r="6"/></g><rect x="60" y="104" width="280" height="10" rx="5" fill="#2f5d62"/><g fill="#e76f51"><circle cx="110" cy="76" r="14"/><path d="M90 104c0-26 40-26 40 0z"/></g><g fill="#2a9d8f"><circle cx="200" cy="72" r="14"/><path d="M180 104c0-28 40-28 40 0z"/></g><g fill="#6d597a"><circle cx="290" cy="76" r="14"/><path d="M270 104c0-26 40-26 40 0z"/></g>');
+
+const dinner = art("0 0 400 140", '<rect width="400" height="140" fill="#e9dcf5"/><ellipse cx="200" cy="112" rx="170" ry="34" fill="#fff"/><g fill="none" stroke="#6d597a" stroke-width="4"><circle cx="100" cy="108" r="18"/><circle cx="300" cy="108" r="18"/></g><path d="M188 104V70h24v34z" fill="#e76f51"/><path d="M200 70V52" stroke="#2b1d1a" stroke-width="2"/><path d="M200 30q14 18 0 24q-14-6 0-24z" fill="#f4a259"/><g fill="#2f5d62"><path d="M140 66h24q0 22-12 22t-12-22zM150 88h4v18h-4z"/><path d="M236 66h24q0 22-12 22t-12-22zM246 88h4v18h-4z"/></g>');
+
+const plans: Plan[] = [
+  {
+    id: "guest",
+    name: "Guest",
+    price: "$0",
+    period: "forever",
+    note: "Look around before you commit.",
+    image: coffee,
+    specs: [{ label: "intros / month", value: "3" }, { label: "board posts", value: "1" }, { label: "event discount", value: "0%" }],
+    perks: ["Public meetups and open talks", "Read every post on the member board", "A basic profile in the directory", "Monthly newsletter with new faces", "Recordings of the free sessions"],
+    cta: "Stay a guest",
+  },
+  {
+    id: "member",
+    name: "Member",
+    price: "$8",
+    period: "a month",
+    was: "$12",
+    note: "Billed yearly. Cancel anytime.",
+    image: evening,
+    specs: [{ label: "intros / month", value: "20" }, { label: "board posts", value: "8" }, { label: "event discount", value: "15%" }],
+    perks: ["Everything in Guest", "Members-only evenings, every other week", "Seal on your profile", "Listed above guests in search", "Private group chat for members", "Full library of talks and playbooks"],
+    cta: "Become a member",
+    seal: true,
+  },
+  {
+    id: "patron",
+    name: "Patron",
+    price: "$24",
+    period: "a month",
+    note: "For people who host and back others.",
+    image: dinner,
+    specs: [{ label: "intros / month", value: "\u221e" }, { label: "board posts", value: "\u221e" }, { label: "event discount", value: "30%" }],
+    perks: ["Everything in Member", "Host your own events on the calendar", "First seat at every founders' dinner", "Top of the directory", "A yearly one-to-one with the organisers", "Bring a guest to any evening"],
+    cta: "Become a patron",
+    seal: true,
+  },
+];
+
+export default function Demo() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+      <PlanPass
+        title="Pick your pass"
+        description="One room for founders, makers and the people who back them. Swipe to see what each pass opens."
+        footnote="Prices include tax. Discounts apply to ticketed events. Change or cancel your pass whenever you like."
+        plans={plans}
+        member={{ name: "Priya Raman", avatar: portrait }}
+      />
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"plan-pass","name":"Plan Pass","theme":"light","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"plan-pass","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

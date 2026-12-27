@@ -1,0 +1,184 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T1139,"use client";
+
+import * as React from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { cn } from "@/lib/utils";
+
+function useFinePointer() {
+  const [fine, setFine] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+const TARGETS = '[data-cursor="target"], a, button, [role="button"]';
+type Box = { x: number; y: number; w: number; h: number; r: number };
+
+export interface CompassCursorProps extends React.ComponentProps<"div"> {
+  /** Distance in px at which the arrow turns into a ring around its target. */
+  snap?: number;
+  /** Any CSS colour. */
+  color?: string;
+}
+
+/** Wrap any area. The cursor is an arrow that points at the nearest button or link, then rings it when close. */
+export function CompassCursor({ snap = 70, color = "#f43f5e", className, children, ...props }: CompassCursorProps) {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const on = fine && !reduce;
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [box, setBox] = React.useState<Box | null>(null);
+  const [shown, setShown] = React.useState(false);
+
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const x = useSpring(rx, { stiffness: 600, damping: 40, mass: 0.5 });
+  const y = useSpring(ry, { stiffness: 600, damping: 40, mass: 0.5 });
+  const rot = useMotionValue(0);
+  const srot = useSpring(rot, { stiffness: 260, damping: 26 });
+
+  const move = (e: React.PointerEvent<HTMLDivElement>) => {
+    const wrap = ref.current;
+    if (!wrap) return;
+    const wr = wrap.getBoundingClientRect();
+    rx.set(e.clientX - wr.left);
+    ry.set(e.clientY - wr.top);
+
+    let best: { d: number; r: DOMRect; radius: number } | null = null;
+    for (const el of Array.from(wrap.querySelectorAll<HTMLElement>(TARGETS))) {
+      const r = el.getBoundingClientRect();
+      const d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
+      if (!best || d < best.d) best = { d, r, radius: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0 };
+    }
+    if (!best) return setBox(null);
+
+    const { r } = best;
+    const target = (Math.atan2(r.top + r.height / 2 - e.clientY, r.left + r.width / 2 - e.clientX) * 180) / Math.PI;
+    // Take the short way round so the arrow never spins a full turn.
+    const cur = rot.get();
+    rot.set(cur + ((((target - cur) % 360) + 540) % 360) - 180);
+
+    if (best.d > snap) return setBox(null);
+    const pad = 6;
+    setBox({ x: r.left - wr.left - pad, y: r.top - wr.top - pad, w: r.width + pad * 2, h: r.height + pad * 2, r: best.radius + pad });
+  };
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={(e) => {
+        if (!on) return;
+        move(e);
+        if (!shown) {
+          x.jump(rx.get());
+          y.jump(ry.get());
+          setShown(true);
+        }
+      }}
+      onPointerLeave={() => {
+        setShown(false);
+        setBox(null);
+      }}
+      className={cn("relative overflow-hidden", on && "cursor-none [&_*]:cursor-none", className)}
+      {...props}
+    >
+      {children}
+      {on && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-50" style={{ color }}>
+          <motion.div
+            initial={false}
+            animate={{ opacity: box ? 1 : 0, x: box?.x ?? 0, y: box?.y ?? 0, width: box?.w ?? 0, height: box?.h ?? 0, borderRadius: box?.r ?? 0 }}
+            transition={{ type: "spring", stiffness: 420, damping: 32 }}
+            className="absolute left-0 top-0 border-2 border-current"
+          />
+          <motion.div style={{ x, y }} className="absolute left-0 top-0">
+            <motion.div
+              initial={false}
+              animate={{ opacity: shown && !box ? 1 : 0, scale: box ? 0.4 : 1 }}
+              style={{ rotate: srot }}
+              className="-ml-3 -mt-3"
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="white" strokeWidth="1.2" strokeLinejoin="round">
+                <path d="M3 4l18 8-18 8 4-8z" />
+              </svg>
+            </motion.div>
+          </motion.div>
+        </div>
+      )}
+    </div>
+  );
+}
+15:T57c,import { CompassCursor } from "./component";
+
+const pills = [
+  { label: "Deploy", pos: "left-[8%] top-[14%]", tone: "bg-lime-400 text-lime-950" },
+  { label: "Read the docs", pos: "right-[8%] top-[22%]", tone: "bg-sky-400 text-sky-950" },
+  { label: "Invite team", pos: "left-[12%] bottom-[16%]", tone: "bg-orange-400 text-orange-950" },
+  { label: "Settings", pos: "right-[10%] bottom-[12%]", tone: "bg-rose-400 text-rose-950" },
+];
+
+export default function Demo() {
+  return (
+    <CompassCursor className="min-h-screen bg-background text-foreground">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_45%,color-mix(in_oklab,#f43f5e_14%,transparent),transparent)]" />
+      <div className="relative flex min-h-screen items-center justify-center px-6 text-center">
+        <div className="max-w-md">
+          <h1 className="text-balance text-4xl font-semibold tracking-tighter sm:text-5xl">
+            Mission control for your next release.
+          </h1>
+          <p className="mt-4 text-muted-foreground">Wander off. The arrow always knows where the next action is.</p>
+        </div>
+        {pills.map((p) => (
+          <button key={p.label} className={`absolute rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg ${p.pos} ${p.tone}`}>
+            {p.label}
+          </button>
+        ))}
+      </div>
+    </CompassCursor>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"compass-cursor","name":"Compass Cursor","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"compass-cursor","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

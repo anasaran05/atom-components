@@ -1,0 +1,693 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T5a90,"use client";
+
+import * as React from "react";
+import * as THREE from "three";
+import { useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export interface PounceCatCursorProps extends React.ComponentProps<"div"> {
+  /** Length of the cat's body, in px. */
+  size?: number;
+  /** Fur colour. */
+  color?: string;
+  /** Muzzle, paws and inner ears. */
+  accentColor?: string;
+  /** Iris colour. */
+  eyeColor?: string;
+  /** Leave paw prints that fade. */
+  prints?: boolean;
+  /** Milliseconds without pointer movement before the cat lies down to sleep. */
+  sleepAfter?: number;
+}
+
+const EL = (55 * Math.PI) / 180; // camera elevation: the page is the floor, seen from above at an angle
+const SIN_EL = Math.sin(EL);
+const TAIL = 9;
+const PRINTS = 32;
+const GRAB = "button, a, [data-cat-grab]";
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const angDiff = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+
+function useFinePointer() {
+  const [fine, setFine] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(pointer: fine)");
+    const update = () => setFine(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return fine;
+}
+
+/** Short strokes on a canvas: tabby coat for the skin, or speckle to cut the fuzzy outer shells. */
+function furTexture(speckle: boolean) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  g.fillStyle = speckle ? "#000" : "#dcdcdc";
+  g.fillRect(0, 0, 256, 256);
+  if (!speckle) {
+    // broken, soft tabby bands
+    g.filter = "blur(5px)";
+    g.strokeStyle = "rgba(40,30,22,.55)";
+    g.lineWidth = 9;
+    for (let x = 10; x < 256; x += 34) {
+      g.beginPath();
+      for (let y = 0; y <= 256; y += 16) g.lineTo(x + Math.sin(y * 0.09 + x) * 7, y);
+      g.stroke();
+    }
+    g.filter = "none";
+  }
+  for (let i = 0; i < (speckle ? 2600 : 5200); i++) {
+    const x = Math.random() * 256;
+    const y = Math.random() * 256;
+    g.strokeStyle = speckle ? "#fff" : Math.random() < 0.5 ? "rgba(255,255,255,.35)" : "rgba(30,20,12,.28)";
+    g.lineWidth = speckle ? 1.6 : 0.9;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + (Math.random() - 0.5) * 3, y + 2 + Math.random() * 5);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (!speckle) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** Builds the cat from primitives. 1 unit = size / 100 px. +x is forward. */
+function buildCat(u: number, fur: string, accent: string, eye: string) {
+  const furC = new THREE.Color(fur);
+  const mat = (c: THREE.ColorRepresentation, rough = 0.85) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
+  const furM = mat(furC, 1);
+  furM.map = furTexture(false);
+  const strands = furTexture(true);
+  strands.repeat.set(3, 2);
+  const stripeM = mat(furC.clone().multiplyScalar(0.55), 1);
+  const accentM = mat(accent);
+  const pinkM = mat("#e48b9a", 0.6);
+  const eyeM = mat(eye, 0.25);
+  const pupilM = mat("#111111", 0.2);
+  const shine = new THREE.MeshBasicMaterial({ color: "#ffffff" });
+
+  const mesh = (g: THREE.BufferGeometry, m: THREE.Material) => {
+    const o = new THREE.Mesh(g, m);
+    o.castShadow = true;
+    return o;
+  };
+
+  const root = new THREE.Group();
+  const torso = new THREE.Group(); // pivots at the hips, so sitting tips the front up
+  root.add(torso);
+
+  const body = mesh(new THREE.CapsuleGeometry(17 * u, 38 * u, 8, 20), furM);
+  body.rotation.z = Math.PI / 2;
+  body.position.x = 20 * u;
+  torso.add(body);
+
+  const head = new THREE.Group();
+  head.position.set(50 * u, 14 * u, 0);
+  torso.add(head);
+  const skull = mesh(new THREE.SphereGeometry(16 * u, 24, 18), furM);
+  skull.scale.set(1, 0.92, 1.08);
+  head.add(skull);
+  for (const s of [-1, 1]) {
+    const lobe = mesh(new THREE.SphereGeometry(6.5 * u, 14, 10), accentM);
+    lobe.position.set(12 * u, -5 * u, s * 4 * u);
+    head.add(lobe);
+  }
+  const nose = mesh(new THREE.SphereGeometry(2.3 * u, 10, 8), pinkM);
+  nose.position.set(17.5 * u, -1.5 * u, 0);
+  head.add(nose);
+
+  const eyes = new THREE.Group();
+  head.add(eyes);
+  for (const s of [-1, 1]) {
+    const ball = mesh(new THREE.SphereGeometry(4.2 * u, 16, 12), eyeM);
+    ball.position.set(11.5 * u, 3.5 * u, s * 7.5 * u);
+    const pupil = mesh(new THREE.SphereGeometry(2 * u, 10, 8), pupilM);
+    pupil.scale.set(0.5, 1.7, 0.6);
+    pupil.position.set(3.3 * u, 0, 0);
+    const glint = mesh(new THREE.SphereGeometry(0.8 * u, 6, 6), shine);
+    glint.position.set(3.4 * u, 1.6 * u, -s * 1 * u);
+    ball.add(pupil, glint);
+    eyes.add(ball);
+
+    const ear = mesh(new THREE.ConeGeometry(6.5 * u, 13 * u, 4), furM);
+    ear.position.set(-1 * u, 14 * u, s * 8.5 * u);
+    ear.rotation.set(s * -0.35, Math.PI / 4, -0.15);
+    const inner = mesh(new THREE.ConeGeometry(3.8 * u, 8 * u, 4), pinkM);
+    inner.position.set(1.6 * u, -1.5 * u, 1.6 * u);
+    ear.add(inner);
+    head.add(ear);
+  }
+
+  // Whiskers.
+  const wpts: number[] = [];
+  for (const s of [-1, 1]) {
+    for (let k = -1; k <= 1; k++) wpts.push(14 * u, -5 * u, s * 7 * u, 18 * u, (-5 + k * 3) * u, s * 24 * u);
+  }
+  const wg = new THREE.BufferGeometry();
+  wg.setAttribute("position", new THREE.Float32BufferAttribute(wpts, 3));
+  head.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: "#f5f0e8", transparent: true, opacity: 0.8 })));
+
+  // Legs: a pivot at the shoulder/hip, a capsule that stretches, and a paw that stays round.
+  type Leg = { pivot: THREE.Group; shin: THREE.Mesh; paw: THREE.Mesh; front: boolean; side: number; reach: number };
+  const legs: Leg[] = [];
+  for (const front of [true, false]) {
+    for (const side of [-1, 1]) {
+      const pivot = new THREE.Group();
+      pivot.position.set(front ? 38 * u : 2 * u, front ? -6 * u : -4 * u, side * (front ? 9 : 10) * u);
+      torso.add(pivot);
+      if (!front) {
+        const haunch = mesh(new THREE.SphereGeometry(11 * u, 16, 12), furM);
+        haunch.scale.set(1.1, 1, 0.75);
+        haunch.position.set(0, 2 * u, side * 2 * u);
+        pivot.add(haunch);
+      }
+      const reach = front ? 28 * u : 30 * u;
+      const shin = mesh(new THREE.CapsuleGeometry(5 * u, reach - 10 * u, 4, 10), furM);
+      shin.position.y = -reach / 2;
+      const paw = mesh(new THREE.SphereGeometry(6 * u, 12, 8), accentM);
+      paw.scale.set(1.35, 0.6, 1);
+      paw.position.set(2 * u, -reach, 0);
+      pivot.add(shin, paw);
+      legs.push({ pivot, shin, paw, front, side, reach });
+    }
+  }
+
+  // Tail: nested segments, each bending a little from the last, so it curves smoothly.
+  const tail: THREE.Group[] = [];
+  let parent: THREE.Object3D = torso;
+  for (let i = 0; i < TAIL; i++) {
+    const seg = new THREE.Group();
+    seg.position.set(i === 0 ? -16 * u : -7 * u, i === 0 ? 6 * u : 0, 0);
+    const r = lerp(4, 2.6, i / (TAIL - 1)) * u;
+    const piece = mesh(new THREE.CapsuleGeometry(r, 7 * u, 4, 8), i > TAIL - 3 ? stripeM : furM);
+    piece.rotation.z = Math.PI / 2;
+    piece.position.x = -3.5 * u;
+    seg.add(piece);
+    parent.add(seg);
+    tail.push(seg);
+    parent = seg;
+  }
+
+  // Fur: a few see-through shells just above each furry part soften the plastic outline.
+  const shells = [1.035, 1.07, 1.11].map((_, i) => new THREE.MeshStandardMaterial({ color: furC, map: furM.map, alphaMap: strands, alphaTest: 0.35 + i * 0.2, roughness: 1 }));
+  const furry: THREE.Mesh[] = [];
+  root.traverse((o) => {
+    if ((o as THREE.Mesh).material === furM) furry.push(o as THREE.Mesh);
+  });
+  for (const part of furry) {
+    shells.forEach((m, i) => {
+      const shell = new THREE.Mesh(part.geometry, m);
+      shell.scale.setScalar([1.035, 1.07, 1.11][i]);
+      part.add(shell);
+    });
+  }
+
+  return { root, torso, body, head, eyes, legs, tail };
+}
+
+/**
+ * Wrap any area. A 3D cat stalks the pointer across the page, wiggles and pounces when you hold still,
+ * and bats the button or link it lands on. It leaves fading paw prints and naps when you stop.
+ */
+export function PounceCatCursor({
+  size = 110,
+  color = "#a8917a",
+  accentColor = "#efe7dc",
+  eyeColor = "#d0a23c",
+  prints = true,
+  sleepAfter = 7000,
+  className,
+  children,
+  onPointerMove,
+  onPointerLeave,
+  onPointerDown,
+  onFocus,
+  ...props
+}: PounceCatCursorProps) {
+  const reduce = useReducedMotion();
+  const fine = useFinePointer();
+  const on = fine && !reduce;
+
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const inView = useInView(wrapRef);
+
+  const opts = React.useRef({ prints, sleepAfter });
+  opts.current = { prints, sleepAfter };
+
+  // Pointer and cat position, in page px, kept across scroll-out/scroll-in.
+  const st = React.useRef({
+    ready: false, w: 0, h: 0,
+    px: 0, py: 0, inside: false, lastMove: 0,
+    hoverEl: null as HTMLElement | null,
+    click: null as null | { x: number; y: number; el: HTMLElement | null },
+    cx: 0, cz: 0, th: -0.4,
+  });
+
+  React.useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!on || !inView || !wrap || !canvas) return;
+    const s = st.current;
+    const S = size;
+    const u = S / 100;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 6000);
+    camera.position.set(0, Math.sin(EL) * 2500, Math.cos(EL) * 2500);
+    camera.lookAt(0, 0, 0);
+
+    scene.add(new THREE.HemisphereLight("#ffffff", "#8a7a6a", 1.9));
+    const sun = new THREE.DirectionalLight("#fff4e6", 2.4);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.radius = 4;
+    const sc = sun.shadow.camera;
+    sc.left = sc.bottom = -S * 2.2;
+    sc.right = sc.top = S * 2.2;
+    sc.near = 1;
+    sc.far = 2000;
+    scene.add(sun, sun.target);
+
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.ShadowMaterial({ opacity: 0.22 }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const cat = buildCat(u, color, accentColor, eyeColor);
+    scene.add(cat.root);
+
+    // Paw prints: a small pool of flat pads + toes, recycled oldest first.
+    const padG = new THREE.CircleGeometry(3.6 * u, 14);
+    const toeG = new THREE.CircleGeometry(1.7 * u, 10);
+    const pool = Array.from({ length: PRINTS }, () => {
+      const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false });
+      const g = new THREE.Group();
+      const pad = new THREE.Mesh(padG, m);
+      pad.scale.set(1, 1.15, 1);
+      g.add(pad);
+      for (const [x, y] of [[-4.4, 4.4], [-1.5, 6.4], [1.5, 6.4], [4.4, 4.4]]) {
+        const t = new THREE.Mesh(toeG, m);
+        t.position.set(x * u, y * u, 0);
+        g.add(t);
+      }
+      g.rotation.x = -Math.PI / 2;
+      g.position.y = 0.3;
+      scene.add(g);
+      return { g, m, born: -1e9 };
+    });
+    let nextPrint = 0;
+
+    const size2 = () => {
+      s.w = wrap.clientWidth;
+      s.h = wrap.clientHeight;
+      renderer.setSize(s.w, s.h, false);
+      camera.left = -s.w / 2;
+      camera.right = s.w / 2;
+      camera.top = s.h / 2;
+      camera.bottom = -s.h / 2;
+      camera.updateProjectionMatrix();
+      if (!s.ready && s.w > 0) {
+        s.ready = true;
+        s.cx = s.w * 0.15;
+        s.cz = s.h * 0.8;
+        s.px = s.cx + 140;
+        s.py = s.cz - 60;
+      }
+    };
+    size2();
+    const ro = new ResizeObserver(size2);
+    ro.observe(wrap);
+
+    // Page px <-> floor: x maps 1:1, depth is foreshortened by the camera's tilt.
+    const toFloor = (x: number, y: number) => ({ x: x - s.w / 2, z: (y - s.h / 2) / SIN_EL });
+
+    const tug = (el: HTMLElement, th: number) => {
+      const dx = Math.cos(th);
+      const dy = Math.sin(th) * SIN_EL;
+      const l = Math.hypot(dx, dy) || 1;
+      const k = 9 / l;
+      el.animate(
+        [
+          { transform: "translate(0px, 0px) rotate(0deg)" },
+          { transform: `translate(${dx * k}px, ${dy * k}px) rotate(${dx > 0 ? 2 : -2}deg)`, offset: 0.25 },
+          { transform: `translate(${-dx * k * 0.25}px, ${-dy * k * 0.25}px) rotate(0deg)`, offset: 0.6 },
+          { transform: "translate(0px, 0px) rotate(0deg)" },
+        ],
+        { duration: 560, easing: "ease-out", composite: "add" },
+      );
+    };
+
+    type Mode = "walk" | "stalk" | "sit" | "wiggle" | "pounce" | "sleep";
+    let mode: Mode = "sit";
+    let modeT = 0;
+    let wiggleFor = 0.7;
+    let pounce = { sx: 0, sz: 0, tx: 0, tz: 0, el: null as HTMLElement | null };
+    let lastPounce = 0;
+    const pose = { crouch: 0, sit: 1, lie: 0, walk: 0, stretch: 0, hop: 0, phase: 0 };
+    let lastStep = 0;
+    let blinkAt = performance.now() + 2500;
+
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.033, (now - last) / 1000);
+      last = now;
+      modeT += dt;
+      const o = opts.current;
+
+      const p = toFloor(s.px, s.py);
+      // The cat's position is kept in page px (cx, cz); convert to floor for the scene.
+      const c = toFloor(s.cx, s.cz);
+      const fx = p.x - c.x;
+      const fz = p.z - c.z;
+      const d = Math.hypot(fx, fz);
+      const want = Math.atan2(fz, fx);
+      const still = now - s.lastMove;
+
+      const go = (m: Mode) => {
+        if (mode !== m) {
+          mode = m;
+          modeT = 0;
+        }
+      };
+
+      // A click within range jumps straight to a short wiggle and pounce on that spot.
+      if (s.click && mode !== "pounce") {
+        const k = toFloor(s.click.x, s.click.y);
+        if (Math.hypot(k.x - c.x, k.z - c.z) < S * 4) {
+          go("wiggle");
+          wiggleFor = 0.25;
+          pounce.el = s.click.el;
+        }
+        s.click = null;
+      }
+
+      if (mode === "pounce") {
+        const t = Math.min(1, modeT / 0.5);
+        const x = lerp(pounce.sx, pounce.tx, t);
+        const z = lerp(pounce.sz, pounce.tz, t);
+        s.cx = x + s.w / 2;
+        s.cz = z * SIN_EL + s.h / 2;
+        pose.hop = Math.sin(Math.PI * t) * 42 * u;
+        if (t >= 1) {
+          pose.hop = 0;
+          if (pounce.el?.isConnected) tug(pounce.el, s.th);
+          pounce.el = null;
+          lastPounce = now;
+          go("sit");
+        }
+      } else if (mode === "wiggle") {
+        s.th += angDiff(s.th, want) * Math.min(1, dt * 10);
+        if (modeT > wiggleFor) {
+          // Land with the front paws on the target, not the belly.
+          const reach = Math.max(0, d - 34 * u);
+          pounce = { ...pounce, sx: c.x, sz: c.z, tx: c.x + Math.cos(want) * reach, tz: c.z + Math.sin(want) * reach };
+          if (!pounce.el) pounce.el = s.hoverEl;
+          go("pounce");
+        }
+      } else {
+        const dozing = still > o.sleepAfter;
+        if (dozing) go("sleep");
+        else if (!s.inside) go("sit");
+        else if (d > S * 3) go("walk");
+        else if (d > S * 1.1) {
+          go("stalk");
+          if (still > 450 && now - lastPounce > 1200 && d < S * 2.6) {
+            wiggleFor = 0.7;
+            go("wiggle");
+          }
+        } else go("sit");
+
+        if (mode === "walk" || mode === "stalk") {
+          const speed = (mode === "walk" ? 2.6 : 0.8) * S * (1 - pose.lie);
+          const turn = mode === "walk" ? 5 : 3;
+          const da = angDiff(s.th, want);
+          s.th += clamp(da, -turn * dt, turn * dt);
+          const v = speed * Math.max(0, Math.cos(da)) * dt;
+          const m = S * 0.6;
+          const nx = clamp(c.x + Math.cos(s.th) * v, -s.w / 2 + m, s.w / 2 - m);
+          const nz = clamp(c.z + Math.sin(s.th) * v, (-s.h / 2 + m) / SIN_EL, (s.h / 2 - m * 0.4) / SIN_EL);
+          s.cx = nx + s.w / 2;
+          s.cz = nz * SIN_EL + s.h / 2;
+        } else if (mode === "sit" && s.inside && d > S * 0.3) {
+          const da = angDiff(s.th, want);
+          if (Math.abs(da) > 0.5) s.th += clamp(da, -2 * dt, 2 * dt);
+        }
+      }
+
+      // Blend the pose toward the mode's targets.
+      const k = Math.min(1, dt * 7);
+      const tgt = {
+        crouch: mode === "stalk" ? 1 : mode === "wiggle" ? 1.2 : 0,
+        sit: mode === "sit" ? 1 : 0,
+        lie: mode === "sleep" ? 1 : 0,
+        walk: mode === "walk" ? 1 : mode === "stalk" ? 0.6 : 0,
+        stretch: mode === "pounce" ? 1 : 0,
+      };
+      pose.crouch = lerp(pose.crouch, tgt.crouch, k);
+      pose.sit = lerp(pose.sit, tgt.sit, k * 0.8);
+      pose.lie = lerp(pose.lie, tgt.lie, mode === "sleep" ? dt * 1.5 : k);
+      pose.walk = lerp(pose.walk, tgt.walk, k);
+      pose.stretch = lerp(pose.stretch, tgt.stretch, Math.min(1, dt * 18));
+      pose.phase += dt * (mode === "walk" ? 10 : 5.5) * (pose.walk > 0.05 ? 1 : 0);
+
+      // ---------- apply pose ----------
+      const C = toFloor(s.cx, s.cz);
+      cat.root.position.set(C.x, 0, C.z);
+      cat.root.rotation.y = -s.th;
+      sun.position.set(C.x - 260, 700, C.z - 340);
+      sun.target.position.set(C.x, 0, C.z);
+
+      const hipY = 34 * u;
+      const breathe = Math.sin(now * 0.003) * (0.012 + 0.02 * pose.lie);
+      const ty = hipY * (1 - 0.3 * pose.crouch) - pose.sit * 11 * u - pose.lie * 17 * u + pose.hop;
+      const rz = pose.sit * 0.55 - pose.crouch * 0.07 + pose.stretch * 0.12 - pose.lie * 0.06;
+      cat.torso.position.set(-20 * u, ty, 0);
+      cat.torso.rotation.z = rz;
+      // The wiggle: hips sway side to side before the pounce.
+      cat.torso.rotation.x = mode === "wiggle" ? Math.sin(modeT * 34) * 0.07 : 0;
+      cat.body.scale.set(1, 1 + breathe, 1 + breathe);
+
+      for (const leg of cat.legs) {
+        const off = (leg.front ? 0 : Math.PI) + (leg.side > 0 ? Math.PI : 0);
+        const swing = Math.sin(pose.phase + off) * 0.55 * pose.walk;
+        const ox = leg.pivot.position.x;
+        const oy = leg.pivot.position.y;
+        const shoulder = ty + ox * Math.sin(rz) + oy * Math.cos(rz);
+        let sy = clamp(shoulder / leg.reach, 0.25, 2.2);
+        let rot = -rz + swing;
+        if (leg.front) {
+          rot += pose.stretch * 1.15;
+          // Sleeping: front legs stretch out flat in front, sphinx style.
+          rot = lerp(rot, 1.45, pose.lie);
+          sy = lerp(sy, 0.75, pose.lie);
+        } else {
+          rot -= pose.stretch * 0.9;
+          sy = lerp(sy, 0.3, pose.lie);
+        }
+        leg.pivot.rotation.z = rot;
+        leg.shin.scale.y = sy;
+        leg.shin.position.y = (-leg.reach / 2) * sy;
+        leg.paw.position.y = -leg.reach * sy;
+      }
+
+      // Paw prints: front paws land on each half-stride (the back paws step into the same prints).
+      const stepIdx = Math.floor(pose.phase / Math.PI);
+      if (o.prints && pose.walk > 0.3 && stepIdx !== lastStep && pose.hop === 0) {
+        const side = stepIdx % 2 ? 1 : -1;
+        const lx = 20 * u;
+        const lz = side * 9 * u;
+        const pr = pool[nextPrint];
+        nextPrint = (nextPrint + 1) % PRINTS;
+        pr.g.position.x = C.x + Math.cos(s.th) * lx - Math.sin(s.th) * lz;
+        pr.g.position.z = C.z + Math.sin(s.th) * lx + Math.cos(s.th) * lz;
+        pr.g.rotation.z = -s.th - Math.PI / 2;
+        pr.born = now;
+      }
+      lastStep = stepIdx;
+      for (const pr of pool) pr.m.opacity = 0.4 * clamp(1 - (now - pr.born) / 4000, 0, 1);
+
+      // Head turns toward the pointer; drops onto the paws to sleep.
+      const rel = angDiff(s.th, want);
+      const look = s.inside ? clamp(-rel, -0.8, 0.8) : 0;
+      cat.head.rotation.y = lerp(cat.head.rotation.y, look * (1 - pose.lie), k);
+      cat.head.rotation.z = -rz * 0.6 - pose.crouch * 0.15 - pose.lie * 0.3;
+      cat.head.position.y = (14 - pose.lie * 7 - pose.crouch * 4) * u;
+
+      if (now > blinkAt) blinkAt = now + 2500 + Math.random() * 4000;
+      const blink = blinkAt - now > 3000 ? 0 : clamp(1 - Math.abs(blinkAt - now - 80) / 80, 0, 1);
+      cat.eyes.scale.y = Math.max(0.1, 1 - Math.max(blink, pose.lie * 0.95));
+
+      // Tail: held up and swaying; twitching fast in the wiggle; curled round the body asleep.
+      const sway = mode === "wiggle" ? 1 : mode === "stalk" ? 0.5 : 0.25;
+      const freq = mode === "wiggle" ? 14 : 2.2;
+      cat.tail.forEach((seg, i) => {
+        const up = i === 0 ? -0.75 : 0.1;
+        const down = i === 0 ? 0.65 : 0.02;
+        seg.rotation.z = lerp(lerp(up, i === 0 ? -0.15 : 0, pose.stretch), down, pose.lie);
+        seg.rotation.y = lerp(Math.sin(now * 0.001 * freq - i * 0.55) * 0.14 * sway, 0.34, pose.lie);
+      });
+
+      renderer.render(scene, camera);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      scene.traverse((obj) => {
+        const m = obj as THREE.Mesh;
+        m.geometry?.dispose();
+        const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
+        mats.forEach((x) => {
+          const fur = x as THREE.MeshStandardMaterial;
+          fur.map?.dispose();
+          fur.alphaMap?.dispose();
+          x.dispose();
+        });
+      });
+      renderer.dispose();
+    };
+  }, [on, inView, size, color, accentColor, eyeColor]);
+
+  const place = (clientX: number, clientY: number) => {
+    const W = wrapRef.current!.getBoundingClientRect();
+    const s = st.current;
+    s.px = clientX - W.left;
+    s.py = clientY - W.top;
+    s.inside = true;
+    s.lastMove = performance.now();
+  };
+  const grabbable = (t: EventTarget, root: HTMLElement) => {
+    const el = (t as Element).closest?.<HTMLElement>(GRAB) ?? null;
+    return el && root.contains(el) ? el : null;
+  };
+
+  return (
+    <div
+      ref={wrapRef}
+      onPointerMove={(e) => {
+        onPointerMove?.(e);
+        if (!on || e.pointerType !== "mouse") return;
+        place(e.clientX, e.clientY);
+        st.current.hoverEl = grabbable(e.target, e.currentTarget);
+      }}
+      onPointerLeave={(e) => {
+        onPointerLeave?.(e);
+        st.current.inside = false;
+        st.current.hoverEl = null;
+      }}
+      onPointerDown={(e) => {
+        onPointerDown?.(e);
+        if (!on || e.button !== 0) return;
+        place(e.clientX, e.clientY);
+        st.current.click = { x: st.current.px, y: st.current.py, el: grabbable(e.target, e.currentTarget) };
+      }}
+      onFocus={(e) => {
+        onFocus?.(e);
+        // Keyboard users get the same show: the cat stalks over to whatever gets focus.
+        const t = e.target as HTMLElement;
+        if (!on || !t.matches(":focus-visible")) return;
+        const r = t.getBoundingClientRect();
+        place(r.left + r.width / 2, r.bottom + 30);
+        st.current.hoverEl = grabbable(t, e.currentTarget);
+      }}
+      className={cn("relative overflow-hidden", className)}
+      {...props}
+    >
+      {children}
+      {on && <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-50 size-full" />}
+    </div>
+  );
+}
+15:T7ff,import { PounceCatCursor } from "./component";
+
+const ROOM = "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=2200&q=80";
+const rooms = [
+  { name: "Window seat", price: "₹900", note: "Morning sun, one cat" },
+  { name: "The quiet room", price: "₹1,400", note: "For shy or older cats" },
+  { name: "Two together", price: "₹2,100", note: "Siblings share a shelf" },
+];
+
+export default function Demo() {
+  return (
+    <PounceCatCursor className="min-h-screen bg-[#dfe1e2] text-[#1f2421]">
+      <img src={ROOM} alt="" className="absolute inset-0 size-full object-cover object-bottom" />
+      <div className="relative flex min-h-screen flex-col justify-between gap-10 px-6 py-10 sm:px-12 [font-family:'Iowan_Old_Style','Palatino_Linotype',Georgia,serif]">
+        <header className="flex flex-col items-center gap-5 text-center">
+          <p className="text-base italic">The Long Nap, a boarding house for cats</p>
+          <h1 className="max-w-3xl text-balance text-4xl leading-[1.05] tracking-tight sm:text-6xl">Go on your trip. Someone here will sit with them.</h1>
+          <p className="max-w-md text-lg italic">Hold your pointer still near a button.</p>
+          <button className="h-12 rounded-full bg-[#1f2421] px-7 text-base text-[#f4f1ea] outline-none focus-visible:ring-2 focus-visible:ring-[#1f2421] focus-visible:ring-offset-2">
+            Ask about dates
+          </button>
+        </header>
+        <div className="mx-auto grid w-full max-w-3xl gap-3 sm:grid-cols-3">
+          {rooms.map((r) => (
+            <div key={r.name} data-cat-grab className="rounded-2xl bg-white/85 p-4 shadow-lg backdrop-blur">
+              <p className="text-sm italic">{r.name}</p>
+              <p className="mt-1 text-2xl tabular-nums">
+                {r.price}
+                <span className="text-sm"> / night</span>
+              </p>
+              <p className="mt-1 text-sm text-[#4b524d]">{r.note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </PounceCatCursor>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"pounce-cat-cursor","name":"Pounce Cat Cursor","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"pounce-cat-cursor","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

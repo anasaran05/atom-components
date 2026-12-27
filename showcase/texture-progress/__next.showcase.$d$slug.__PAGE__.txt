@@ -1,0 +1,468 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T3592,"use client";
+
+import * as React from "react";
+import {
+  useInView,
+  useMotionValueEvent,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
+import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type TextureVariant = "aurora" | "silk" | "chrome" | "threads" | "fizz" | "ascii";
+
+export interface TextureProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Progress from 0 to 100. */
+  value: number;
+  variant?: TextureVariant;
+  label: string;
+  /** Small line under the label, e.g. "24 of 57 clips". */
+  detail?: string;
+  /** Shown in place of the detail at 100%. */
+  doneLabel?: string;
+  /** Spring stiffness for the fill; higher catches up faster. */
+  stiffness?: number;
+}
+
+const COLOR: Record<TextureVariant, string> = {
+  aurora: "#5eead4",
+  silk: "#f9a8d4",
+  threads: "#60a5fa",
+  chrome: "#e2e8f0",
+  fizz: "#3fe0c5",
+  ascii: "#7dffb0",
+};
+
+const TINT: Record<TextureVariant, string> = {
+  aurora: "#06110f",
+  silk: "#12070e",
+  threads: "#070b18",
+  chrome: "#0d1016",
+  fizz: "#08131a",
+  ascii: "#07110c",
+};
+
+/** Stable 0..1 noise per cell, so textures don't flicker between frames. */
+function hash(i: number, j: number) {
+  let n = Math.imul(i, 374761393) + Math.imul(j, 668265263);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+/** The spring can settle a hair short of 100%, so treat the last pixel as full. */
+const full = (w: number, edge: number) => edge >= w - 1;
+
+type Draw = (c: CanvasRenderingContext2D, w: number, h: number, edge: number, t: number) => void;
+
+/** Shows the texture up to the edge with a soft (or wavy) front and a glow, like light catching it. */
+function reveal(c: CanvasRenderingContext2D, w: number, h: number, edge: number, t: number, glow: string, wave = 0) {
+  if (full(w, edge)) return;
+  c.globalCompositeOperation = "destination-in";
+  if (wave) {
+    c.beginPath();
+    c.moveTo(0, 0);
+    for (let y = 0; y <= h; y += 2) c.lineTo(edge + Math.sin((y / h) * Math.PI * 2 + t * 2.2) * wave, y);
+    c.lineTo(0, h);
+    c.closePath();
+    c.fillStyle = "#000";
+    c.fill();
+  } else {
+    const soft = Math.min(36, Math.max(1, edge));
+    const m = c.createLinearGradient(edge - soft, 0, edge, 0);
+    m.addColorStop(0, "#000");
+    m.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = m;
+    c.fillRect(0, 0, w, h);
+  }
+  c.globalCompositeOperation = "lighter";
+  const g = c.createLinearGradient(edge - 26, 0, edge + 8, 0);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(0.75, glow);
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  c.globalAlpha = 0.55;
+  c.fillStyle = g;
+  c.fillRect(edge - 26, 0, 34, h);
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = "source-over";
+}
+
+const DRAW: Record<TextureVariant, Draw> = {
+  // Curtains of light drifting over a deep green sky.
+  aurora(c, w, h, edge, t) {
+    if (edge <= 0) return;
+    const base = c.createLinearGradient(0, 0, w, h);
+    base.addColorStop(0, "#04261f");
+    base.addColorStop(1, "#0b3b3a");
+    c.fillStyle = base;
+    c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = "lighter";
+    c.lineCap = "round";
+    ["#34d399", "#22d3ee", "#a78bfa"].forEach((col, k) => {
+      c.beginPath();
+      for (let x = -10; x <= w + 10; x += 6) {
+        c.lineTo(x, h * (0.3 + k * 0.2) + Math.sin(x * 0.011 + t * 0.6 + k * 2) * h * 0.2);
+      }
+      c.strokeStyle = col;
+      // Wide faint strokes under narrow bright ones make a soft glowing ribbon.
+      for (const [lw, al] of [[h * 0.5, 0.07], [h * 0.3, 0.1], [h * 0.14, 0.16], [h * 0.05, 0.3]]) {
+        c.lineWidth = lw;
+        c.globalAlpha = al;
+        c.stroke();
+      }
+    });
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = "source-over";
+    reveal(c, w, h, edge, t, COLOR.aurora);
+  },
+  // Fine woven lines with a sheen sliding across, like silk catching light.
+  silk(c, w, h, edge, t) {
+    if (edge <= 0) return;
+    const base = c.createLinearGradient(0, 0, w, 0);
+    base.addColorStop(0, "#3b0a2a");
+    base.addColorStop(1, "#9d2a68");
+    c.fillStyle = base;
+    c.fillRect(0, 0, w, h);
+    c.strokeStyle = "rgba(255,200,230,0.28)";
+    c.lineWidth = 1;
+    const n = 30;
+    for (let i = 0; i < n; i++) {
+      c.beginPath();
+      for (let x = 0; x <= w; x += 6) {
+        c.lineTo(x, ((i + 0.5) / n) * h + Math.sin(x * 0.018 + i * 0.22 + t * 0.9) * 6);
+      }
+      c.stroke();
+    }
+    const sx = ((t * 90) % (w + 240)) - 120;
+    const sheen = c.createLinearGradient(sx - 120, 0, sx + 120, h);
+    sheen.addColorStop(0, "rgba(255,255,255,0)");
+    sheen.addColorStop(0.5, "rgba(255,220,240,0.35)");
+    sheen.addColorStop(1, "rgba(255,255,255,0)");
+    c.globalCompositeOperation = "lighter";
+    c.fillStyle = sheen;
+    c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = "source-over";
+    reveal(c, w, h, edge, t, COLOR.silk);
+  },
+  // Hairlines racing ahead of and falling behind the edge, with bright tips.
+  threads(c, w, h, edge, t) {
+    if (edge <= 0) return;
+    const done = full(w, edge);
+    const end = done ? w : edge;
+    const g = c.createLinearGradient(0, 0, Math.max(end, 1), 0);
+    g.addColorStop(0, "rgba(30,58,138,0.3)");
+    g.addColorStop(1, COLOR.threads);
+    const lines = Math.floor(h / 2.5);
+    for (let l = 0; l < lines; l++) {
+      const y = l * 2.5 + 0.75;
+      const len = done ? w : Math.min(w, edge + (hash(l, 3) - 0.5) * 0.18 * w + Math.sin(t * 2 + l * 0.7) * 4);
+      if (len <= 0) continue;
+      c.fillStyle = g;
+      c.fillRect(0, y, len, 1);
+      if (done) continue;
+      const tip = c.createLinearGradient(len - 14, 0, len, 0);
+      tip.addColorStop(0, "rgba(255,255,255,0)");
+      tip.addColorStop(1, "rgba(224,242,254,0.95)");
+      c.fillStyle = tip;
+      c.fillRect(len - 14, y, 14, 1);
+    }
+  },
+  // Brushed metal: fine horizontal grain with a stretched highlight gliding along it.
+  chrome(c, w, h, edge, t) {
+    if (edge <= 0) return;
+    const base = c.createLinearGradient(0, 0, 0, h);
+    base.addColorStop(0, "#5b6473");
+    base.addColorStop(0.45, "#8a94a3");
+    base.addColorStop(1, "#3c4350");
+    c.fillStyle = base;
+    c.fillRect(0, 0, w, h);
+    // One hairline per row with its own brightness: the brushed grain.
+    for (let y = 0; y < h; y++) {
+      const k = hash(y, 11);
+      c.fillStyle = k > 0.5 ? `rgba(255,255,255,${(k - 0.5) * 0.22})` : `rgba(0,0,0,${(0.5 - k) * 0.3})`;
+      c.fillRect(0, y, w, 1);
+    }
+    // A wide, flat highlight, the way light streaks across brushed steel.
+    const cx = w * 0.5 + Math.sin(t * 0.5) * w * 0.4;
+    c.save();
+    c.translate(cx, h * 0.4);
+    c.scale(6, 1);
+    const hl = c.createRadialGradient(0, 0, 0, 0, 0, h * 0.7);
+    hl.addColorStop(0, "rgba(255,255,255,0.45)");
+    hl.addColorStop(1, "rgba(255,255,255,0)");
+    c.globalCompositeOperation = "lighter";
+    c.fillStyle = hl;
+    c.fillRect(-h, -h, h * 2, h * 2);
+    c.restore();
+    c.globalCompositeOperation = "source-over";
+    // Dim it so the white text keeps its contrast.
+    c.fillStyle = "rgba(8,10,16,0.35)";
+    c.fillRect(0, 0, w, h);
+    reveal(c, w, h, edge, t, "#f1f5f9", 4);
+  },
+  // Sparkling water with bubbles rising through the filled part.
+  fizz(c, w, h, edge, t) {
+    if (edge <= 0) return;
+    const g = c.createLinearGradient(0, h, 0, 0);
+    g.addColorStop(0, "#0b6e68");
+    g.addColorStop(1, COLOR.fizz);
+    c.fillStyle = g;
+    c.fillRect(0, 0, full(w, edge) ? w : edge, h);
+    c.strokeStyle = "rgba(255,255,255,0.7)";
+    c.lineWidth = 1;
+    for (let k = 0; k < 46; k++) {
+      const x = hash(k, 1) * edge + Math.sin(t * 3 + k) * 1.5;
+      const r = 0.8 + hash(k, 4) * 2.2;
+      const y = h + 6 - ((t * (18 + hash(k, 2) * 40) + hash(k, 3) * (h + 12)) % (h + 12));
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.stroke();
+    }
+    if (full(w, edge)) return;
+    c.fillStyle = "#e6fffb";
+    for (let k = 0; k < 10; k++) {
+      c.globalAlpha = (Math.sin(t * 9 + k * 2.1) + 1) / 2;
+      c.fillRect(edge - hash(k, 7) * 4, hash(k, 8) * h, 1.5, 1.5);
+    }
+    c.globalAlpha = 1;
+  },
+  // Characters get denser towards the front and flicker as they are typed in.
+  ascii(c, w, h, edge, t) {
+    const chars = " .:-=+*#%@";
+    const cw = 7;
+    const ch = 11;
+    const fade = w * 0.3;
+    const e = full(w, edge) ? w + fade : (edge / w) * (w + fade);
+    c.font = "600 10px ui-monospace, SFMono-Regular, Menlo, monospace";
+    c.textBaseline = "top";
+    c.fillStyle = COLOR.ascii;
+    c.globalAlpha = 0.75;
+    const tick = Math.floor(t * 12);
+    for (let i = 0; i * cw < w; i++) {
+      const d = clamp01((e - i * cw) / fade);
+      if (d <= 0) break;
+      for (let j = 0; j * ch < h; j++) {
+        const jitter = (hash(i, j + (d < 1 ? tick : 0)) - 0.5) * 0.35;
+        // Capped below "@" so the label stays readable over a full card.
+        const k = Math.round(clamp01(d * 0.8 + jitter) * (chars.length - 1));
+        if (k) c.fillText(chars[k], i * cw, j * ch + 1);
+      }
+    }
+    c.globalAlpha = 1;
+  },
+};
+
+/** A progress card whose fill is a living texture, with digits that roll as the number changes. */
+export function TextureProgress({
+  value,
+  variant = "aurora",
+  label,
+  detail,
+  doneLabel = "Complete",
+  stiffness = 60,
+  className,
+  ...props
+}: TextureProgressProps) {
+  const reduce = useReducedMotion();
+  const root = React.useRef<HTMLDivElement>(null);
+  const canvas = React.useRef<HTMLCanvasElement>(null);
+  const inView = useInView(root);
+  const clamped = Math.min(100, Math.max(0, value));
+  const p = useSpring(clamped, { stiffness, damping: 20 });
+  const [shown, setShown] = React.useState(Math.round(clamped));
+  useMotionValueEvent(p, "change", (v) => setShown(Math.round(v)));
+
+  React.useEffect(() => {
+    if (reduce) p.jump(clamped);
+    else p.set(clamped);
+  }, [clamped, reduce, p]);
+
+  React.useEffect(() => {
+    const cv = canvas.current;
+    if (!cv || !inView) return;
+    const c = cv.getContext("2d")!;
+    let w = 0;
+    let h = 0;
+    const fit = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = cv.clientWidth;
+      h = cv.clientHeight;
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(cv);
+    let raf = 0;
+    const start = performance.now();
+    const frame = (now: number) => {
+      c.clearRect(0, 0, w, h);
+      // Same rounding as the number: once it reads 100, the fill is full.
+      const v = p.get() >= 99.5 ? 100 : p.get();
+      DRAW[variant](c, w, h, (v / 100) * w, reduce ? 0 : (now - start) / 1000);
+      if (!reduce) raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    // Reduced motion draws once per value change instead of every frame.
+    const unsub = reduce ? p.on("change", () => requestAnimationFrame(frame)) : undefined;
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      unsub?.();
+    };
+  }, [variant, inView, reduce, p]);
+
+  const done = shown >= 100;
+
+  return (
+    <div
+      ref={root}
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(clamped)}
+      aria-valuetext={clamped >= 100 ? `${label}: ${doneLabel}` : `${label}: ${Math.round(clamped)}%`}
+      style={{ backgroundColor: TINT[variant] }}
+      className={cn(
+        // Always a dark surface: the textures are light accents and need it in both themes.
+        "relative isolate flex h-24 w-full items-center justify-between overflow-hidden rounded-2xl border border-white/10 px-5 text-white shadow-lg",
+        className,
+      )}
+      {...props}
+    >
+      <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full" />
+      <div className="min-w-0 [text-shadow:0_1px_3px_rgb(0_0_0/0.6)]">
+        <p className="truncate text-xs font-bold uppercase tracking-[0.16em]">{label}</p>
+        <p className="mt-1 flex h-4 items-center gap-1.5 text-[11px] font-medium text-white/85">
+          {done ? (
+            <>
+              <span className="grid size-3.5 place-items-center rounded-full" style={{ backgroundColor: COLOR[variant] }}>
+                <Check className="size-2.5 text-black" strokeWidth={3} aria-hidden />
+              </span>
+              {doneLabel}
+            </>
+          ) : (
+            detail
+          )}
+        </p>
+      </div>
+      <p aria-hidden className="flex items-baseline text-4xl font-extrabold tracking-tight tabular-nums [text-shadow:0_1px_4px_rgb(0_0_0/0.5)]">
+        <RollingNumber value={shown} reduce={!!reduce} />
+        <span className="ml-0.5 text-base font-bold text-white/60">%</span>
+      </p>
+    </div>
+  );
+}
+
+function RollingNumber({ value, reduce }: { value: number; reduce: boolean }) {
+  return (
+    <span className="flex">
+      {String(value)
+        .split("")
+        .map((d, i, all) => (
+          // Key by place value so the ones column stays the ones column when the number gains a digit.
+          <span key={all.length - i} className="inline-block h-[1.1em] w-[0.62em] overflow-hidden text-center leading-[1.1em]">
+            {/* A 0-9 strip that slides, so fast changes glide instead of stacking up. */}
+            <span
+              className={cn("flex flex-col", !reduce && "transition-transform duration-300 ease-out")}
+              style={{ transform: `translateY(-${Number(d) * 10}%)` }}
+            >
+              {"0123456789".split("").map((n) => (
+                <span key={n}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ))}
+    </span>
+  );
+}
+15:T764,"use client";
+
+import * as React from "react";
+import { TextureProgress, type TextureVariant } from "./component";
+
+const JOBS: { variant: TextureVariant; name: string; label: string; detail: string; rate: number }[] = [
+  { variant: "aurora", name: "Aurora", label: "Exporting video", detail: "24 of 57 clips", rate: 7 },
+  { variant: "silk", name: "Silk", label: "Rendering frames", detail: "Frame 412 of 1450", rate: 5 },
+  { variant: "chrome", name: "Chrome", label: "Uploading assets", detail: "3.1 of 4.6 GB", rate: 9 },
+  { variant: "threads", name: "Threads", label: "Stitching panorama", detail: "18 of 42 shots", rate: 6 },
+  { variant: "fizz", name: "Fizz", label: "Installing packages", detail: "412 of 980", rate: 8 },
+  { variant: "ascii", name: "ASCII", label: "Compiling shaders", detail: "88 of 240", rate: 7 },
+];
+
+export default function Demo() {
+  const [values, setValues] = React.useState(() => JOBS.map(() => 0));
+
+  React.useEffect(() => {
+    let hold = 0;
+    const id = setInterval(() => {
+      setValues((v) => {
+        if (v.every((x) => x >= 100)) {
+          // Rest on "Complete" for a moment, then start the batch again.
+          if (++hold < 4) return v;
+          hold = 0;
+          return v.map(() => 0);
+        }
+        return v.map((x, i) => Math.min(100, x + JOBS[i].rate * (0.4 + Math.random())));
+      });
+    }, 700);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center p-8">
+      <div className="grid w-full max-w-3xl gap-x-6 gap-y-5 sm:grid-cols-2">
+        {JOBS.map((job, i) => (
+          <div key={job.variant}>
+            <TextureProgress value={values[i]} variant={job.variant} label={job.label} detail={job.detail} />
+            <p className="mt-2 pl-1 text-xs text-muted-foreground">{job.name}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"texture-progress","name":"Texture Progress","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"texture-progress","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

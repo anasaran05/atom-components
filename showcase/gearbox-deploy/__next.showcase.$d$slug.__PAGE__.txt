@@ -1,0 +1,434 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1c:"ViewportBoundary"
+1d:I[97367,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$4"],"$1e"]
+20:"$Sreact.suspense"
+21:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T4904,"use client";
+
+import * as React from "react";
+import {
+  animate,
+  motion,
+  useAnimationFrame,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { Check, LoaderCircle, Lock, Power } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export interface GearboxDeployProps extends React.ComponentProps<"div"> {
+  /** The three stages, one per gear, taken in order. */
+  stages?: [string, string, string];
+  /** Runs a stage when its gear is taken. Reject to fail it: the lever drops back. */
+  onStage?: (index: number) => void | Promise<unknown>;
+  /** Runs when the start button is pressed in top gear. */
+  onDeploy?: () => void | Promise<unknown>;
+}
+
+/* ---- isometric camera: x runs along the shafts, y toward the viewer, z up ---- */
+const A = (28 * Math.PI) / 180;
+const E = (26 * Math.PI) / 180;
+type V = [number, number, number];
+const project = ([x, y, z]: V): [number, number] => [
+  x * Math.cos(A) - y * Math.sin(A),
+  (x * Math.sin(A) + y * Math.cos(A)) * Math.sin(E) - z * Math.cos(E),
+];
+const d2 = (points: [number, number][]) => "M" + points.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L");
+const line = (points: V[]) => d2(points.map(project));
+const poly = (points: V[]) => line(points) + "Z";
+
+/** Silhouette of any convex solid: the hull of its projected points. */
+function hull(points: V[]) {
+  const p = points.map(project).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = (list: [number, number][]) => {
+    const out: [number, number][] = [];
+    for (const c of list) {
+      while (out.length > 1) {
+        const [a, b] = out.slice(-2);
+        if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0) break;
+        out.pop();
+      }
+      out.push(c);
+    }
+    return out.slice(0, -1);
+  };
+  return d2([...half(p), ...half([...p].reverse())]) + "Z";
+}
+
+const turn = (i: number) => (i / 24) * 2 * Math.PI;
+const circleX = (x: number, y: number, z: number, r: number): V[] => Array.from({ length: 24 }, (_, i) => [x, y + r * Math.cos(turn(i)), z + r * Math.sin(turn(i))]);
+const circleZ = (x: number, y: number, z: number, r: number): V[] => Array.from({ length: 24 }, (_, i) => [x + r * Math.cos(turn(i)), y + r * Math.sin(turn(i)), z]);
+
+const TOP = "fill-[color-mix(in_oklab,var(--foreground)_5%,var(--card))]";
+const LIGHT = "fill-[color-mix(in_oklab,var(--foreground)_11%,var(--card))]";
+const MID = "fill-[color-mix(in_oklab,var(--foreground)_19%,var(--card))]";
+const DARK = "fill-[color-mix(in_oklab,var(--foreground)_32%,var(--card))]";
+
+function Box({ x, y, z, tones = [LIGHT, MID, TOP] }: { x: [number, number]; y: [number, number]; z: [number, number]; tones?: string[] }) {
+  const [x0, x1] = x, [y0, y1] = y, [z0, z1] = z;
+  return (
+    <g>
+      <path className={tones[0]} d={poly([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]])} />
+      <path className={tones[1]} d={poly([[x1, y1, z0], [x1, y0, z0], [x1, y0, z1], [x1, y1, z1]])} />
+      <path className={tones[2]} d={poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]])} />
+    </g>
+  );
+}
+
+function Shaft({ x0, x1, z, r }: { x0: number; x1: number; z: number; r: number }) {
+  return (
+    <g>
+      <path className={MID} d={hull([...circleX(x0, 0, z, r), ...circleX(x1, 0, z, r)])} />
+      <path className={LIGHT} d={poly(circleX(x1, 0, z, r))} />
+    </g>
+  );
+}
+
+/* Module 2 gears, so pitch radius = teeth. Every pair has 40 teeth, so every pair spans the same 40 units. */
+const PAIRS = [
+  { drive: 14, driven: 26 },
+  { drive: 18, driven: 22 },
+  { drive: 22, driven: 18 },
+];
+const LAY_Z = 34;
+const MAIN_Z = LAY_Z + 40;
+const gx = (i: number) => 34 + i * 58;
+
+function toothed(x: number, z: number, teeth: number, a: number): V[] {
+  return Array.from({ length: teeth * 4 }, (_, i) => {
+    const r = i % 4 < 2 ? teeth + 2 : teeth - 2;
+    const t = a + ((i + 0.5) / (teeth * 4)) * 2 * Math.PI;
+    return [x, r * Math.cos(t), z + r * Math.sin(t)];
+  });
+}
+
+function Gear({ x, z, teeth, angle, rate, phase = 0, lit }: { x: number; z: number; teeth: number; angle: MotionValue<number>; rate: number; phase?: number; lit?: boolean }) {
+  const back = useTransform(angle, (a) => [0, 3, 6].map((o) => poly(toothed(x + o, z, teeth, a * rate + phase))).join(""));
+  const face = useTransform(angle, (a) => poly(toothed(x + 9, z, teeth, a * rate + phase)));
+  const holes = useTransform(angle, (a) =>
+    [0, 1, 2, 3].map((k) => {
+      const t = a * rate + phase + (k * Math.PI) / 2;
+      return poly(circleX(x + 9.2, teeth * 0.55 * Math.cos(t), z + teeth * 0.55 * Math.sin(t), teeth * 0.13));
+    }).join(""),
+  );
+  return (
+    <g>
+      <motion.path d={back} className={DARK} />
+      <motion.path d={face} className={lit ? "fill-amber-400" : LIGHT} />
+      <motion.path d={holes} className={DARK} />
+      <path d={poly(circleX(x + 9.4, 0, z, 8))} className={MID} />
+    </g>
+  );
+}
+
+/** Dog collar and its fork: slides back along the shaft to lock a gear to it. */
+function Collar({ i, engaged, reduce }: { i: number; engaged: boolean; reduce: boolean }) {
+  const slide = useMotionValue(0);
+  React.useEffect(() => {
+    if (reduce) return void slide.set(engaged ? 1 : 0);
+    const run = animate(slide, engaged ? 1 : 0, { type: "spring", stiffness: 300, damping: 24 });
+    return () => run.stop();
+  }, [engaged, reduce, slide]);
+  const x = useTransform(slide, (s) => project([-7 * s, 0, 0])[0]);
+  const y = useTransform(slide, (s) => project([-7 * s, 0, 0])[1]);
+  const at = gx(i) + 17;
+  return (
+    <motion.g style={{ x, y }}>
+      <path className={MID} d={hull([...circleX(at, 0, MAIN_Z, 12), ...circleX(at + 9, 0, MAIN_Z, 12)])} />
+      <path className={engaged ? "fill-amber-400" : LIGHT} d={poly(circleX(at + 9, 0, MAIN_Z, 12))} />
+      <path d={poly(circleX(at + 9.2, 0, MAIN_Z, 7))} className={DARK} />
+      <Box x={[at + 2, at + 7]} y={[-3, 3]} z={[MAIN_Z + 12, 128]} tones={[MID, DARK, LIGHT]} />
+    </motion.g>
+  );
+}
+
+/* gate positions on the shifter plate, as [x, y] offsets: neutral, then gears 1 to 3 */
+const GATE: [number, number][] = [[0, 0], [-20, -16], [-20, 16], [20, -16]];
+
+export function GearboxDeploy({
+  stages = ["Build", "Test", "Release"],
+  onStage,
+  onDeploy,
+  className,
+  ...props
+}: GearboxDeployProps) {
+  const reduce = !!useReducedMotion();
+  const root = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(root);
+  const [done, setDone] = React.useState(0); // stages passed
+  const [running, setRunning] = React.useState<number | null>(null); // 0..2 a stage, 3 the deploy
+  const [deployed, setDeployed] = React.useState(false);
+  const [failed, setFailed] = React.useState<string | null>(null);
+
+  const gear = running !== null && running < 3 ? running + 1 : done; // 0 is neutral
+  const ratio = gear ? PAIRS[gear - 1].drive / PAIRS[gear - 1].driven : 0;
+  const armed = done === 3;
+
+  const angle = useMotionValue(0.2); // layshaft
+  const output = useMotionValue(0);
+  useAnimationFrame((_, ms) => {
+    if (reduce || !inView) return;
+    const step = (Math.min(ms, 50) / 1000) * (running !== null || deployed ? 2.4 : 0.35);
+    angle.set(angle.get() + step);
+    output.set(output.get() + step * ratio);
+  });
+
+  const lx = useMotionValue(0);
+  const ly = useMotionValue(0);
+  const guard = useMotionValue(0); // 0 covering the button, 1 flipped open
+  const press = useMotionValue(0);
+  React.useEffect(() => {
+    const go = (v: MotionValue<number>, to: number) =>
+      reduce ? (v.set(to), undefined) : animate(v, to, { type: "spring", stiffness: 320, damping: 24 });
+    const runs = [
+      go(lx, GATE[gear][0]),
+      go(ly, GATE[gear][1]),
+      go(guard, armed ? 1 : 0),
+      go(press, running === 3 || deployed ? 1 : 0),
+    ];
+    return () => runs.forEach((r) => r?.stop());
+  }, [gear, armed, running, deployed, reduce, lx, ly, guard, press]);
+
+  const shift = async (i: number) => {
+    if (running !== null || i !== done) return;
+    setFailed(null);
+    setRunning(i);
+    try {
+      await onStage?.(i);
+      setDone(i + 1);
+    } catch {
+      setFailed(`${stages[i]} failed. Fix it and shift again.`);
+    }
+    setRunning(null);
+  };
+  const deploy = async () => {
+    if (!armed || running !== null || deployed) return;
+    setFailed(null);
+    setRunning(3);
+    try {
+      await onDeploy?.();
+      setDeployed(true);
+    } catch {
+      setFailed("Deploy failed. Press start to try again.");
+    }
+    setRunning(null);
+  };
+
+  const GATE_X = 264, GATE_Y = 0, GATE_Z = 96;
+  const lever = (lean: number): [V, V] => {
+    const x = lx.get(), y = ly.get();
+    return [[GATE_X + x, GATE_Y + y, GATE_Z], [GATE_X + x * lean, GATE_Y + y * lean, GATE_Z + 52]];
+  };
+  const stick = useTransform([lx, ly], () => {
+    const [foot, top] = lever(1.5);
+    return hull([...circleZ(...foot, 4), ...circleZ(...top, 3)]);
+  });
+  const boot = useTransform([lx, ly], () => {
+    const [foot] = lever(1);
+    return hull([...circleZ(...foot, 10), ...circleZ(foot[0], foot[1], foot[2] + 9, 5)]);
+  });
+  const knobX = useTransform([lx, ly], () => project(lever(1.5)[1])[0]);
+  const knobY = useTransform([lx, ly], () => project(lever(1.5)[1])[1]);
+
+  const BX = 264, BY = 44;
+  const cap = useTransform(press, (p) => hull([...circleZ(BX, BY, 26, 11), ...circleZ(BX, BY, 36 - 6 * p, 11)]));
+  const capTop = useTransform(press, (p) => poly(circleZ(BX, BY, 36 - 6 * p, 11)));
+  // the cover hinges on the button's far side and flips back once top gear is in
+  const cover = useTransform(guard, (g) => {
+    const a = g * 1.9;
+    const pt = (u: number, x: number): V => [x, BY - 15 + u * Math.cos(a), 40 + u * Math.sin(a)];
+    return poly([pt(0, BX - 15), pt(0, BX + 15), pt(30, BX + 15), pt(30, BX - 15)]);
+  });
+
+  const out = useTransform(output, (a) =>
+    [0, 1, 2, 3].map((k) => {
+      const t = a + (k * Math.PI) / 2;
+      return poly(circleX(212, 13 * Math.cos(t), MAIN_Z + 13 * Math.sin(t), 3));
+    }).join(""),
+  );
+
+  const corners: V[] = [-40, 312].flatMap((x) => [-52, 74].flatMap((y): V[] => [[x, y, -20], [x, y, 0]])).concat([[0, -40, 146], [GATE_X - 30, -40, 170]]);
+  const xs = corners.map((p) => project(p)[0]);
+  const ys = corners.map((p) => project(p)[1]);
+  const view = [Math.min(...xs) - 8, Math.min(...ys) - 8, Math.max(...xs) - Math.min(...xs) + 16, Math.max(...ys) - Math.min(...ys) + 16];
+
+  const status = failed
+    ?? (deployed ? "Deployed" : running === 3 ? "Deploying…" : running !== null ? `${stages[running]} running…` : armed ? "Top gear. Ready to start." : `Shift into ${done + 1} to ${stages[done].toLowerCase()}`);
+  const focus = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card";
+
+  return (
+    <div ref={root} className={cn("w-full max-w-2xl text-foreground", className)} {...props}>
+      <figure className="overflow-hidden rounded-xl border border-border bg-card">
+        <figcaption className="flex justify-between px-4 pt-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          <span>Fig 3</span>
+          <span>Three speed</span>
+        </figcaption>
+        <svg viewBox={view.join(" ")} className="block w-full select-none stroke-foreground/45 [stroke-linejoin:round] [stroke-width:0.7]" aria-hidden>
+          {/* base: feet, plate, groove, screws, label, ruler */}
+          {[[-30, -46], [286, -46], [-30, 52], [286, 52]].map(([x, y]) => (
+            <Box key={`${x}${y}`} x={[x, x + 16]} y={[y, y + 12]} z={[-20, -12]} tones={[MID, DARK, LIGHT]} />
+          ))}
+          <Box x={[-40, 312]} y={[-52, 74]} z={[-12, 0]} />
+          <path d={poly([[-33, -45, 0], [305, -45, 0], [305, 67, 0], [-33, 67, 0]])} className="fill-none stroke-foreground/25" />
+          {[[-27, -39], [298, -39], [-27, 61], [298, 61]].map(([x, y]) => (
+            <g key={`${x}${y}`}>
+              <path d={poly(circleZ(x, y, 0.5, 3.5))} className={MID} />
+              <path d={line([[x - 2.5, y, 1], [x + 2.5, y, 1]])} />
+            </g>
+          ))}
+          <path d={poly([[-18, 74, -10], [42, 74, -10], [42, 74, -2], [-18, 74, -2]])} className={TOP} />
+          {[-8, -6, -4].map((z) => <path key={z} d={line([[-12, 74, z], [z === -4 ? 18 : 36, 74, z]])} />)}
+          {Array.from({ length: 30 }, (_, i) => <path key={i} d={line([[66 + i * 6, 74, -1], [66 + i * 6, 74, i % 5 ? -4 : -7]])} />)}
+
+          {/* casing, cut open: back wall with inspection bolts */}
+          <Box x={[0, 196]} y={[-40, -34]} z={[0, 128]} />
+          {[[8, 10], [188, 10], [8, 118], [188, 118], [98, 118], [98, 10]].map(([x, z]) => (
+            <path key={`${x}${z}`} d={poly(Array.from({ length: 6 }, (_, k): V => [x + 4 * Math.cos(k), -34, z + 4 * Math.sin(k)]))} className={DARK} />
+          ))}
+          <Box x={[0, 8]} y={[-34, 14]} z={[0, 20]} tones={[MID, DARK, LIGHT]} />
+
+          {/* input, layshaft and output shaft, gear pairs left to right */}
+          <Shaft x0={-22} x1={gx(0)} z={LAY_Z} r={7} />
+          <Shaft x0={-4} x1={gx(0)} z={MAIN_Z} r={6} />
+          {PAIRS.map((p, i) => (
+            <g key={i}>
+              <Gear x={gx(i)} z={LAY_Z} teeth={p.drive} angle={angle} rate={1} />
+              {/* loose on the output shaft: turns opposite, by the tooth ratio */}
+              <Gear x={gx(i)} z={MAIN_Z} teeth={p.driven} angle={angle} rate={-p.drive / p.driven} phase={Math.PI / p.driven} lit={gear === i + 1} />
+              <Shaft x0={gx(i) + 9} x1={i === 2 ? 204 : gx(i + 1)} z={LAY_Z} r={7} />
+              <Shaft x0={gx(i) + 9} x1={i === 2 ? 204 : gx(i + 1)} z={MAIN_Z} r={6} />
+              <Collar i={i} engaged={gear === i + 1} reduce={reduce} />
+            </g>
+          ))}
+
+          {/* selector rail, end walls and output flange */}
+          <Box x={[0, 8]} y={[-34, 6]} z={[120, 138]} />
+          <Box x={[196, 204]} y={[-40, 6]} z={[120, 138]} />
+          <Box x={[4, 200]} y={[-4, 4]} z={[128, 134]} />
+          <path className={DARK} d={hull([...circleX(204, 0, MAIN_Z, 22), ...circleX(212, 0, MAIN_Z, 22)])} />
+          <path className={LIGHT} d={poly(circleX(212, 0, MAIN_Z, 22))} />
+          <motion.path d={out} className={DARK} />
+          <path className={TOP} d={poly(circleX(212.4, 0, MAIN_Z, 5))} />
+
+          {/* shifter: pedestal, gate plate, lever */}
+          <Box x={[GATE_X - 12, GATE_X + 12]} y={[-12, 12]} z={[0, GATE_Z - 8]} />
+          <Box x={[GATE_X - 34, GATE_X + 34]} y={[-30, 30]} z={[GATE_Z - 8, GATE_Z]} />
+          <path
+            d={[line([[GATE_X - 20, -16, GATE_Z], [GATE_X - 20, 16, GATE_Z]]), line([[GATE_X + 20, -16, GATE_Z], [GATE_X + 20, 0, GATE_Z]]), line([[GATE_X - 20, 0, GATE_Z], [GATE_X + 20, 0, GATE_Z]])].join("")}
+            className="fill-none stroke-foreground/60 [stroke-linecap:round]"
+            style={{ strokeWidth: 5 }}
+          />
+          {GATE.slice(1).map(([x, y], i) => (
+            <path key={i} d={poly(circleZ(GATE_X + x, y, GATE_Z + 0.3, 4))} className={done > i ? "fill-amber-400" : DARK} />
+          ))}
+          <motion.path d={boot} className={DARK} />
+          <motion.path d={stick} className={LIGHT} />
+          <motion.g style={{ x: knobX, y: knobY }} className={running === null && !armed ? "cursor-pointer" : ""} onClick={() => shift(done)}>
+            <circle r={11} className={gear ? "fill-amber-400" : MID} />
+            <circle r={6} cx={-2} cy={-2} className="fill-foreground/15 stroke-none" />
+            <text y={3.5} textAnchor="middle" className={cn("stroke-none font-mono text-[10px]", gear ? "fill-neutral-950" : "fill-foreground")}>
+              {gear || "N"}
+            </text>
+          </motion.g>
+
+          {/* guarded start button */}
+          <Box x={[BX - 18, BX + 18]} y={[BY - 18, BY + 18]} z={[0, 26]} />
+          <g className={armed ? "cursor-pointer" : ""} onClick={deploy}>
+            <motion.path d={cap} className={armed ? "fill-amber-600" : DARK} />
+            <motion.path d={capTop} className={armed ? "fill-amber-400" : MID} />
+          </g>
+          <motion.path d={cover} className="pointer-events-none fill-foreground/15" />
+        </svg>
+        <div className="flex justify-between gap-3 px-4 pb-3 font-mono text-[11px] text-muted-foreground">
+          <span>Shift up, then start</span>
+          <span className="tabular-nums text-foreground">
+            gear {gear || "N"} · ratio {ratio.toFixed(2)}
+          </span>
+        </div>
+      </figure>
+
+      <ol className="mt-4 grid grid-cols-3 gap-2">
+        {stages.map((name, i) => (
+          <li key={name}>
+            <button
+              type="button"
+              onClick={() => shift(i)}
+              aria-disabled={i !== done || running !== null}
+              className={cn(
+                "flex w-full items-center gap-2 rounded-md border border-border px-3 py-2 text-sm transition-colors",
+                i < done ? "bg-muted" : i === done && running === null ? "border-amber-500 hover:bg-accent" : "text-muted-foreground",
+                focus,
+              )}
+            >
+              <span className="font-mono text-xs">{i + 1}</span>
+              {name}
+              <span className="ml-auto">
+                {running === i ? <LoaderCircle aria-hidden className={cn("size-4", !reduce && "animate-spin")} /> : i < done ? <Check aria-hidden className="size-4" /> : i > done ? <Lock aria-hidden className="size-3.5" /> : null}
+              </span>
+              <span className="sr-only">{i < done ? "passed" : i > done ? "locked" : "next"}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <button
+        type="button"
+        onClick={deploy}
+        aria-disabled={!armed || running !== null || deployed}
+        className={cn(
+          "mt-2 flex w-full items-center justify-center gap-2 rounded-md py-2.5 text-sm font-medium transition-colors",
+          armed ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+          focus,
+        )}
+      >
+        {running === 3 ? <LoaderCircle aria-hidden className={cn("size-4", !reduce && "animate-spin")} /> : deployed ? <Check aria-hidden className="size-4" /> : <Power aria-hidden className="size-4" />}
+        {deployed ? "Deployed" : "Start deploy"}
+      </button>
+      <div className="mt-2 flex min-h-5 justify-between gap-3 text-xs">
+        <p role="status" className={failed ? "text-destructive" : "text-muted-foreground"}>{status}</p>
+        {done > 0 && running === null && (
+          <button type="button" onClick={() => { setDone(0); setDeployed(false); setFailed(null); }} className={cn("rounded-sm underline underline-offset-4", focus)}>
+            Back to neutral
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"gearbox-deploy","name":"Gearbox Deploy","theme":"dark","component":"$14","demo":"\"use client\";\n\nimport { GearboxDeploy } from \"./component\";\n\n// stands in for a real CI call\nconst wait = () => new Promise((resolve) => setTimeout(resolve, 1400));\n\nexport default function Demo() {\n  return (\n    <div className=\"flex min-h-screen items-center justify-center bg-background p-8\">\n      <GearboxDeploy onStage={wait} onDeploy={wait} />\n    </div>\n  );\n}\n","assets":[]}],["$L15","$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"gearbox-deploy","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+24:I[97367,["$4"],"OutletBoundary"]
+15:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+16:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+17:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+18:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+19:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+23:true
+9:300
+25:null
+9:C
+7:"$undefined"
+22:"$undefined"
+1b:"$undefined"

@@ -1,0 +1,306 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T1d9b,"use client";
+
+import { useEffect, useRef, type HTMLAttributes } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export type ThreadSamplerProps = HTMLAttributes<HTMLDivElement> & {
+  /** Picture to stitch. Needs CORS access. Without it, a sunburst is stitched. */
+  src?: string;
+  /** Thread colours, dark to light. */
+  colors?: string[];
+  /** Cloth seen between the stitches. */
+  linen?: string;
+  /** Stitch size in px. */
+  stitch?: number;
+  /** Swirl reach in px. */
+  radius?: number;
+  /** How far threads turn, in radians. */
+  twist?: number;
+};
+
+const SILKS = ["#141b3c", "#22316b", "#3550a0", "#a93a2a", "#dd6038", "#e9a23b", "#f3dfb0"];
+
+/** Small stable noise so the same cell always gets the same thread. */
+const noise = (x: number, y: number) => {
+  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+  return n - Math.floor(n);
+};
+
+/** 0..1 brightness of the built-in sunburst at (x, y) in -1..1. */
+function sunburst(x: number, y: number) {
+  const r = Math.hypot(x, y);
+  const ray = Math.cos(Math.atan2(y, x) * 12 + r * 3);
+  if (r < 0.34) return 0.98 - r * 0.6;
+  if (r < 0.42) return 0.1;
+  return ray > 0 ? 0.85 - r * 0.45 + ray * 0.1 : 0.32 - r * 0.2;
+}
+
+export function ThreadSampler({
+  src,
+  colors = SILKS,
+  linen = "#efe6d2",
+  stitch = 14,
+  radius = 130,
+  twist = 3.2,
+  className,
+  children,
+  ...props
+}: ThreadSamplerProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const inView = useInView(root);
+  const still = useReducedMotion();
+  const palette = colors.join();
+
+  useEffect(() => {
+    const el = root.current;
+    const cv = canvas.current;
+    const ctx = cv?.getContext("2d");
+    if (!el || !cv || !ctx || !inView) return;
+
+    const silks = palette.split(",");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // One pre-drawn bundle of strands per colour, so each frame is only drawImage calls.
+    const size = stitch * 1.25;
+    const sprites = silks.map((color) => {
+      const s = document.createElement("canvas");
+      s.width = s.height = Math.ceil(size * dpr);
+      const g = s.getContext("2d")!;
+      g.scale(dpr, dpr);
+      g.lineCap = "round";
+      const gap = size / 5;
+      for (let i = 0; i < 5; i++) {
+        const x = gap * (i + 0.5);
+        const strand = (style: string, width: number, dx: number) => {
+          g.strokeStyle = style;
+          g.lineWidth = width;
+          g.beginPath();
+          g.moveTo(x + dx, gap / 2);
+          g.lineTo(x + dx, size - gap / 2);
+          g.stroke();
+        };
+        strand(color, gap * 0.72, 0);
+        strand("rgba(255,255,255,0.22)", gap * 0.25, -gap * 0.15);
+      }
+      return s;
+    });
+
+    let w = 0;
+    let h = 0;
+    let cells: { x: number; y: number; c: number; a: number; v: number; s: number }[] = [];
+    let image: HTMLImageElement | null = null;
+    let pointer: { x: number; y: number } | null = null;
+    let frame = 0;
+
+    const build = () => {
+      w = el.clientWidth;
+      h = el.clientHeight;
+      if (!w || !h) return;
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      const cols = Math.ceil(w / stitch);
+      const rows = Math.ceil(h / stitch);
+
+      let pixels: Uint8ClampedArray | null = null;
+      if (image) {
+        const s = document.createElement("canvas");
+        s.width = cols;
+        s.height = rows;
+        const g = s.getContext("2d")!;
+        const k = Math.max(cols / image.width, rows / image.height);
+        g.drawImage(image, (cols - image.width * k) / 2, (rows - image.height * k) / 2, image.width * k, image.height * k);
+        pixels = g.getImageData(0, 0, cols, rows).data;
+      }
+
+      cells = [];
+      const half = Math.min(w, h) / 2;
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          const x = (i + 0.5) * stitch;
+          const y = (j + 0.5) * stitch;
+          const p = (j * cols + i) * 4;
+          const light = pixels
+            ? (pixels[p] * 0.21 + pixels[p + 1] * 0.72 + pixels[p + 2] * 0.07) / 255
+            : sunburst((x - w / 2) / half, (y - h / 2) / half);
+          const c = Math.round((light + (noise(i, j) - 0.5) * 0.18) * (silks.length - 1));
+          cells.push({ x, y, c: Math.max(0, Math.min(silks.length - 1, c)), a: 0, v: 0, s: 0 });
+        }
+      }
+    };
+
+    const draw = (now: number) => {
+      // With no pointer, a slow needle wanders the cloth; keyboard focus parks it on the centre.
+      let target = pointer;
+      if (!target && !still) {
+        const t = now / 2600;
+        const focused = el.contains(document.activeElement) && document.activeElement?.matches(":focus-visible");
+        target = focused
+          ? { x: w / 2, y: h / 2 }
+          : { x: w * (0.5 + 0.36 * Math.cos(t)), y: h * (0.5 + 0.36 * Math.sin(t * 1.3)) };
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = linen;
+      ctx.fillRect(0, 0, w, h);
+
+      for (const cell of cells) {
+        let goal = 0;
+        let pull = 0;
+        if (target && !still) {
+          const dx = cell.x - target.x;
+          const dy = cell.y - target.y;
+          const near = Math.max(0, 1 - Math.hypot(dx, dy) / radius);
+          if (near) {
+            // Turn toward the circle around the needle. Stripes repeat every half turn, so wrap to that.
+            let d = Math.atan2(dy, dx) % Math.PI;
+            if (d > Math.PI / 2) d -= Math.PI;
+            if (d < -Math.PI / 2) d += Math.PI;
+            goal = d * near * twist;
+            pull = Math.sin(near * Math.PI);
+          }
+        }
+        cell.v = (cell.v + (goal - cell.a) * 0.09) * 0.8;
+        cell.a += cell.v;
+        cell.s += (pull - cell.s) * 0.14;
+
+        const cos = Math.cos(cell.a) * dpr;
+        const sin = Math.sin(cell.a) * dpr;
+        ctx.setTransform(cos, sin, -sin, cos, cell.x * dpr, cell.y * dpr);
+        // Threads pulled by the needle draw out long and thin, opening the cloth between them.
+        const wide = size * (1 - cell.s * 0.3);
+        const long = size * (1 + cell.s * 1.1);
+        ctx.drawImage(sprites[cell.c], -wide / 2, -long / 2, wide, long);
+      }
+      if (!still) frame = requestAnimationFrame(draw);
+    };
+
+    const restart = () => {
+      cancelAnimationFrame(frame);
+      build();
+      frame = requestAnimationFrame(draw);
+    };
+
+    const move = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      pointer = { x: e.clientX - box.left, y: e.clientY - box.top };
+    };
+    const leave = () => {
+      pointer = null;
+    };
+
+    if (src) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        image = img;
+        restart();
+      };
+      img.src = src;
+    }
+
+    const observer = new ResizeObserver(restart);
+    observer.observe(el);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
+    el.addEventListener("pointercancel", leave);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+      el.removeEventListener("pointercancel", leave);
+    };
+  }, [src, palette, linen, stitch, radius, twist, inView, still]);
+
+  return (
+    <div ref={root} className={cn("relative isolate min-h-64 overflow-hidden rounded-2xl", className)} {...props}>
+      <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full" />
+      {children}
+    </div>
+  );
+}
+15:T76f,"use client";
+
+import { Play } from "lucide-react";
+import { ThreadSampler } from "./component";
+
+const points = ["Turn a photo into a stitch chart", "Match every colour to real floss", "Print the pattern on one page"];
+
+export default function Demo() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-muted p-4 sm:p-8">
+      <section className="grid w-full max-w-3xl gap-2 rounded-3xl bg-card p-2 text-card-foreground shadow-xl md:grid-cols-2">
+        <ThreadSampler className="aspect-[5/6] touch-none">
+          <button
+            type="button"
+            aria-label="Watch the tour"
+            className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-background text-foreground shadow-lg outline-none transition-transform hover:scale-105 focus-visible:ring-4 focus-visible:ring-ring"
+          >
+            <Play className="ml-1 size-6 fill-current" />
+          </button>
+        </ThreadSampler>
+        <div className="flex flex-col p-6">
+          <p className="text-sm text-muted-foreground">Welcome</p>
+          <h2 className="mt-1 text-3xl font-semibold tracking-tight">Sampler Studio</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Design your next cross-stitch before you cut the cloth.</p>
+          <ul className="mt-6 divide-y divide-border text-sm">
+            {points.map((point) => (
+              <li key={point} className="py-3">
+                {point}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="mt-auto self-end rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            Next
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"thread-sampler","name":"Thread Sampler","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"thread-sampler","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

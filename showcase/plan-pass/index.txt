@@ -1,0 +1,335 @@
+1:"$Sreact.fragment"
+2:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+6:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+7:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+8:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+9:I[96405,["$2","$6","$7","$8"],"Theme"]
+2e:"ViewportBoundary"
+2f:I[97367,["$2"],"$2e"]
+31:"MetadataBoundary"
+32:I[97367,["$2"],"$31"]
+33:"$Sreact.suspense"
+35:I[68027,["$2"],"default",1]
+:HL["/atom-components/_next/static/chunks/361w87mea3yxc.css","style"]
+:HL["/atom-components/_next/static/chunks/3qw2muafostnr.css","style"]
+:HL["/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","style"]
+:HL["/atom-components/_next/static/chunks/1xvra5t27-izw.css","style"]
+:HL["/atom-components/_next/static/chunks/295jc_9502ual.css","style"]
+:HL["/atom-components/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/atom-components/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2b:X
+2c:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L2d","p":false,"v":null}}]]
+29:[["children",{"s":{"n":"slug","t":"d","k":"plan-pass","s":[]},"h":512,"d":{"r":"$L2a","p":false,"v":"$2b"},"c":"$Q2c"}]]
+5:[["children",{"s":"showcase","h":512,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3b0lm0e56uh0d.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/1xvra5t27-izw.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","2",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/295jc_9502ual.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/2ow1-2pjraibc.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/35snl_o4rmee2.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/0m78hedm_iv3z.js","async":true,"nonce":"$undefined"}]],["$","$L9",null,{"theme":{"name":"neutral","__built":true,"tokens":{"--font-size-4xs":"0.375rem","--font-size-3xs":"0.4375rem","--font-size-2xs":"0.5rem","--font-size-xs":"0.625rem","--font-size-sm":"0.75rem","--font-size-base":"0.875rem","--font-size-lg":"1.0625rem","--font-size-xl":"1.25rem","--font-size-2xl":"1.5rem","--font-size-3xl":"1.8125rem","--font-size-4xl":"2.1875rem","--font-size-5xl":"2.625rem","--text-heading-1-size":"var(--font-size-2xl)","--text-heading-1-weight":"var(--font-weight-semibold)","--text-heading-1-leading":"1.3333","--text-heading-2-size":"var(--font-size-xl)","--text-heading-2-weight":"var(--font-weight-semibold)","--text-heading-2-leading":"1.4","--text-heading-3-size":"var(--font-size-lg)","--text-heading-3-weight":"var(--font-weight-bold)","--text-heading-3-leading":"1.4118","--text-heading-4-size":"var(--font-size-base)","--text-heading-4-weight":"var(--font-weight-bold)","--text-heading-4-leading":"1.4286","--text-heading-5-size":"var(--font-size-sm)","--text-heading-5-weight":"var(--font-weight-semibold)","--text-heading-5-leading":"1.6667","--text-heading-6-size":"var(--font-size-xs)","--text-heading-6-weight":"var(--font-weight-semibold)","--text-heading-6-leading":"1.6","--text-body-size":"var(--font-size-base)","--text-body-weight":"var(--font-weight-normal)","--text-body-leading":"1.4286","--text-large-size":"var(--font-size-lg)","--text-large-weight":"var(--font-weight-semibold)","--text-large-leading":"1.4118","--text-label-size":"var(--font-size-base)","--text-label-weight":"var(--font-weight-medium)","--text-label-leading":"1.4286","--text-code-size":"var(--font-size-base)","--text-code-weight":"var(--font-weight-normal)","--text-code-leading":"1.4286","--text-supporting-size":"var(--font-size-sm)","--text-supporting-weight":"var(--font-weight-normal)","--text-supporting-leading":"1.6667","--text-display-1-size":"var(--font-size-5xl)","--text-display-1-weight":"var(--font-weight-normal)","--text-display-1-leading":"1.2381","--text-display-2-size":"var(--font-size-4xl)","--text-display-2-weight":"var(--font-weight-normal)","--text-display-2-leading":"1.2571","--text-display-3-size":"var(--font-size-3xl)","--text-display-3-weight":"var(--font-weight-normal)","--text-display-3-leading":"1.3793","--duration-fast-min":"95ms","--duration-fast":"125ms","--duration-fast-max":"165ms","--duration-medium-min":"225ms","--duration-medium":"300ms","--duration-medium-max":"400ms","--duration-slow-min":"525ms","--duration-slow":"700ms","--duration-slow-max":"935ms","--_astryx-pre-tempo-duration-fast-min":"95ms","--_astryx-pre-tempo-duration-fast":"125ms","--_astryx-pre-tempo-duration-fast-max":"165ms","--_astryx-pre-tempo-duration-medium-min":"225ms","--_astryx-pre-tempo-duration-medium":"300ms","--_astryx-pre-tempo-duration-medium-max":"400ms","--_astryx-pre-tempo-duration-slow-min":"525ms","--_astryx-pre-tempo-duration-slow":"700ms","--_astryx-pre-tempo-duration-slow-max":"935ms","--_astryx-motion-tempo":"1","--font-family-body":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-heading":"Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","--font-family-code":"ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace","--color-syntax-keyword":"light-dark(#6b187c, #efa8ff)","--color-syntax-string":"light-dark(#0b5615, #a4d6a3)","--color-syntax-comment":"light-dark(#525252, #b9b9b9)","--color-syntax-number":"light-dark(#733100, #ffb37e)","--color-syntax-function":"light-dark(#00458c, #a1caff)","--color-syntax-type":"light-dark(#6b187c, #efa8ff)","--color-syntax-variable":"light-dark(#111111, #e2e2e2)","--color-syntax-operator":"light-dark(#525252, #b9b9b9)","--color-syntax-constant":"light-dark(#733100, #ffb37e)","--color-syntax-tag":"light-dark(#8a0011, #ffaea7)","--color-syntax-attribute":"light-dark(#584400, #eec448)","--color-syntax-property":"light-dark(#005348, #90d7c8)","--color-syntax-punctuation":"light-dark(#525252, #b9b9b9)","--color-syntax-background":"light-dark(#ffffff, #111111)","--color-syntax-added":"color-mix(in srgb, var(--color-success-muted) 25%, transparent)","--color-syntax-removed":"color-mix(in srgb, var(--color-error-muted) 25%, transparent)","--color-syntax-diff-header":"transparent","--color-syntax-added-marker":"var(--color-syntax-punctuation)","--color-syntax-removed-marker":"var(--color-syntax-punctuation)","--color-data-categorical-blue":"light-dark(#1e81f0, #5aa0f8)","--color-data-categorical-orange":"light-dark(#d97000, #eb9352)","--color-data-categorical-purple":"light-dark(#9f3cb5, #b870c9)","--color-data-categorical-green":"light-dark(#4a984c, #85bb85)","--color-data-categorical-pink":"light-dark(#e25796, #fd92bd)","--color-data-categorical-cyan":"light-dark(#00859d, #35a0b7)","--color-data-categorical-red":"light-dark(#ed5753, #ee736c)","--color-data-categorical-teal":"light-dark(#009986, #4fb1a0)","--color-data-categorical-brown":"light-dark(#9e5500, #c67e35)","--color-data-categorical-indigo":"light-dark(#7b80fa, #a8b2ff)","--color-data-neutral":"light-dark(#848484, #9e9e9e)","--color-data-blue-1":"light-dark(#d0e5ff, #d0e5ff)","--color-data-blue-2":"light-dark(#88bcff, #88bcff)","--color-data-blue-3":"light-dark(#348ffd, #4a92eb)","--color-data-blue-4":"light-dark(#0067ce, #346bb1)","--color-data-blue-5":"light-dark(#00458c, #2b486c)","--color-data-shamrock-1":"light-dark(#cbeeca, #ceecce)","--color-data-shamrock-2":"light-dark(#90ca90, #97c897)","--color-data-shamrock-3":"light-dark(#59a55b, #65a266)","--color-data-shamrock-4":"light-dark(#2f7d33, #497849)","--color-data-shamrock-5":"light-dark(#0b5615, #344e34)","--color-data-orange-1":"light-dark(#ffdac2, #ffdac2)","--color-data-orange-2":"light-dark(#ff9e55, #f7a266)","--color-data-orange-3":"light-dark(#d97000, #d1762b)","--color-data-orange-4":"light-dark(#a54f00, #9b5627)","--color-data-orange-5":"light-dark(#733100, #603d2a)","--color-data-pink-1":"light-dark(#ffd5e4, #ffd5e4)","--color-data-pink-2":"light-dark(#ff90bd, #fd92bd)","--color-data-pink-3":"light-dark(#e25796, #d76395)","--color-data-pink-4":"light-dark(#b52970, #a1476e)","--color-data-pink-5":"light-dark(#83004b, #663449)","--color-data-purple-1":"light-dark(#f7d5ff, #f7d5ff)","--color-data-purple-2":"light-dark(#e496f6, #de9ced)","--color-data-purple-3":"light-dark(#bb5fd1, #b870c9)","--color-data-purple-4":"light-dark(#9130a7, #895196)","--color-data-purple-5":"light-dark(#6b187c, #58395f)","--color-data-red-1":"light-dark(#ffd8d4, #ffd8d4)","--color-data-red-2":"light-dark(#ff9890, #ff9890)","--color-data-red-3":"light-dark(#ed5753, #e1645e)","--color-data-red-4":"light-dark(#c0262c, #a84743)","--color-data-red-5":"light-dark(#8a0011, #6b3431)","--color-data-teal-1":"light-dark(#c1eee4, #c6ece3)","--color-data-teal-2":"light-dark(#74ccbb, #81c9bb)","--color-data-teal-3":"light-dark(#01a894, #39a593)","--color-data-teal-4":"light-dark(#007c6d, #2d796c)","--color-data-teal-5":"light-dark(#005348, #2f4e48)","--color-data-yellow-1":"light-dark(#ffe193, #fae19e)","--color-data-yellow-2":"light-dark(#e2b623, #d7b554)","--color-data-yellow-3":"light-dark(#b18c00, #b18c00)","--color-data-yellow-4":"light-dark(#836700, #80681f)","--color-data-yellow-5":"light-dark(#584400, #524521)","--color-data-gray-1":"light-dark(#e2e2e2, #e2e2e2)","--color-data-gray-2":"light-dark(#b9b9b9, #b9b9b9)","--color-data-gray-3":"light-dark(#919191, #919191)","--color-data-gray-4":"light-dark(#6a6a6a, #6a6a6a)","--color-data-gray-5":"light-dark(#474747, #474747)","--color-background-surface":"light-dark(#ffffff, #262626)","--color-background-body":"light-dark(#f1f1f1, #1b1b1b)","--color-background-card":"light-dark(#ffffff, #1b1b1b)","--color-background-popover":"light-dark(#ffffff, #1b1b1b)","--color-background-muted":"light-dark(#f1f1f1, #1b1b1b)","--color-background-inverted":"light-dark(#1b1b1b, #ffffff)","--color-background-error-inverted":"light-dark(#af1320, #be4e49)","--color-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-accent-muted":"light-dark(#0000000e, #ffffff0c)","--color-neutral":"light-dark(#0000000F, #ffffff1A)","--color-overlay":"light-dark(#00000080, #000000CC)","--color-overlay-hover":"light-dark(#0000000D, #ffffff0D)","--color-overlay-pressed":"light-dark(#0000001A, #ffffff1A)","--color-text-primary":"light-dark(#000000, #ffffff)","--color-text-secondary":"light-dark(#474747, #9e9e9e)","--color-text-disabled":"light-dark(#919191, #525252)","--color-text-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-on-dark":"#ffffff","--color-on-light":"#111111","--color-on-accent":"light-dark(#ffffff, #111111)","--color-on-success":"light-dark(#ffffff, #111111)","--color-on-error":"light-dark(#ffffff, #111111)","--color-on-warning":"#111111","--color-info":"light-dark(#0074e2, #6d9cfe)","--color-info-muted":"light-dark(#b9d7ff, #88bcff3D)","--color-on-info":"light-dark(#ffffff, #111111)","--color-text-info":"light-dark(#0067ce, #a1caff)","--color-text-success":"light-dark(#2f7d33, #90ca90)","--color-text-warning":"light-dark(#836700, #eec448)","--color-text-error":"light-dark(#c0262c, #ffaea7)","--color-on-info-muted":"light-dark(#003978, #a1caff)","--color-on-success-muted":"light-dark(#00490b, #90ca90)","--color-on-warning-muted":"light-dark(#4b3900, #eec448)","--color-on-error-muted":"light-dark(#76000c, #ffaea7)","--color-icon-accent":"light-dark(#1b1b1b, #f1f1f1)","--color-icon-primary":"light-dark(#000000, #ffffff)","--color-icon-secondary":"light-dark(#6a6a6a, #9e9e9e)","--color-icon-disabled":"light-dark(#919191, #525252)","--color-success":"light-dark(#198100, #64af4c)","--color-warning":"#ffce2f","--color-error":"light-dark(#c9303a, #ff705d)","--color-success-muted":"light-dark(#bce0bb, #90ca903D)","--color-error-muted":"light-dark(#ffc4be, #ff98903D)","--color-warning-muted":"light-dark(#fae19e, #e2b6233D)","--color-border":"light-dark(#00000014, #ffffff1A)","--color-border-emphasized":"light-dark(#d4d4d4, #525252)","--color-border-control":"light-dark(#d4d4d4, #525252)","--color-skeleton":"light-dark(#d4d4d4, #525252)","--color-track":"light-dark(#c6c6c6, #5e5e5e)","--color-shadow":"light-dark(#0000001A, #0000004D)","--color-tint-hover":"light-dark(#000000, #ffffff)","--color-background-red":"light-dark(#ffc4be, #5b2b28)","--color-border-red":"light-dark(#ffaea7, #fa6762)","--color-icon-red":"light-dark(#76000c, #ff9890)","--color-text-red":"light-dark(#76000c, #ffaea7)","--color-background-orange":"light-dark(#ffc7a1, #503424)","--color-border-orange":"light-dark(#ffc7a1, #df843f)","--color-icon-orange":"light-dark(#622700, #ff9e55)","--color-text-orange":"light-dark(#622700, #ffb37e)","--color-background-yellow":"light-dark(#fae19e, #453a1c)","--color-border-yellow":"light-dark(#e3c36c, #c29900)","--color-icon-yellow":"light-dark(#4b3900, #e2b623)","--color-text-yellow":"light-dark(#4b3900, #eec448)","--color-background-green":"light-dark(#bce0bb, #2b422b)","--color-border-green":"light-dark(#aad4a9, #6ab26b)","--color-icon-green":"light-dark(#00490b, #90ca90)","--color-text-green":"light-dark(#00490b, #90ca90)","--color-background-teal":"light-dark(#a9e2d6, #28413c)","--color-border-teal":"light-dark(#90d7c8, #4fb1a0)","--color-icon-teal":"light-dark(#00463d, #81c9bb)","--color-text-teal":"light-dark(#00463d, #90d7c8)","--color-background-cyan":"light-dark(#9ae2f4, #274046)","--color-border-cyan":"light-dark(#85d5e9, #49adc4)","--color-icon-cyan":"light-dark(#004351, #71c7dd)","--color-text-cyan":"light-dark(#004351, #85d5e9)","--color-background-blue":"light-dark(#b9d7ff, #253c5a)","--color-border-blue":"light-dark(#a1caff, #5aa0f8)","--color-icon-blue":"light-dark(#003978, #88bcff)","--color-text-blue":"light-dark(#003978, #a1caff)","--color-background-purple":"light-dark(#f7d5ff, #4a2f51)","--color-border-purple":"light-dark(#f3bfff, #d885eb)","--color-icon-purple":"light-dark(#5c0e6c, #e496f6)","--color-text-purple":"light-dark(#5c0e6c, #eaacf8)","--color-background-pink":"light-dark(#ffc0d7, #572b3d)","--color-border-pink":"light-dark(#ffc0d7, #fc78b1)","--color-icon-pink":"light-dark(#70003f, #fd92bd)","--color-text-pink":"light-dark(#70003f, #ffa9ca)","--color-background-gray":"light-dark(#e2e2e2, #303030)","--color-border-gray":"light-dark(#d4d4d4, #262626)","--color-icon-gray":"light-dark(#474747, #9e9e9e)","--color-text-gray":"light-dark(#1b1b1b, #d4d4d4)","--radius-none":"0px","--radius-inner":"0.375rem","--radius-element":"0.625rem","--radius-container":"0.75rem","--radius-page":"1.75rem","--radius-chat":"28px","--radius-full":"9999px","--shadow-low":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))","--shadow-med":"0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%))","--shadow-high":"0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%))","--shadow-inset-hover":"inset 0px 0px 0px 2px #0074e24D","--shadow-inset-selected":"inset 0px 0px 0px 2px #0074e280","--shadow-inset-success":"inset 0px 0px 0px 2px #2f7d334D","--shadow-inset-warning":"inset 0px 0px 0px 2px #f8d36a4D","--shadow-inset-error":"inset 0px 0px 0px 2px #de47454D"},"localTokens":{"--astryx-theme-neutral-color-status-fill-accent":"light-dark(#0074e2, #6d9cfe)"},"__localTokenOwners":{"--astryx-theme-neutral-color-status-fill-accent":"neutral"},"__localTokenLineage":["neutral"],"components":{"heading":{"level:1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-1-size)","fontWeight":"var(--text-heading-1-weight)","lineHeight":"var(--text-heading-1-leading)"},"level:2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-2-size)","fontWeight":"var(--text-heading-2-weight)","lineHeight":"var(--text-heading-2-leading)"},"level:3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-3-size)","fontWeight":"var(--text-heading-3-weight)","lineHeight":"var(--text-heading-3-leading)"},"level:4":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-4-size)","fontWeight":"var(--text-heading-4-weight)","lineHeight":"var(--text-heading-4-leading)"},"level:5":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-5-size)","fontWeight":"var(--text-heading-5-weight)","lineHeight":"var(--text-heading-5-leading)"},"level:6":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-heading-6-size)","fontWeight":"var(--text-heading-6-weight)","lineHeight":"var(--text-heading-6-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"text":{"type:body":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-body-size)","lineHeight":"var(--text-body-leading)"},"type:large":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-large-size)","lineHeight":"var(--text-large-leading)"},"type:label":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-label-size)","lineHeight":"var(--text-label-leading)"},"type:code":{"fontFamily":"var(--font-family-code)","fontSize":"var(--text-code-size)","lineHeight":"var(--text-code-leading)"},"type:supporting":{"fontFamily":"var(--font-family-body)","fontSize":"var(--text-supporting-size)","lineHeight":"var(--text-supporting-leading)"},"type:display-1":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-1-size)","lineHeight":"var(--text-display-1-leading)"},"type:display-2":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-2-size)","lineHeight":"var(--text-display-2-leading)"},"type:display-3":{"fontFamily":"var(--font-family-heading)","fontSize":"var(--text-display-3-size)","lineHeight":"var(--text-display-3-leading)"}},"item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)",":where(:not(.astryx-checkbox-list-item, .astryx-radio-list-item))":{"fontWeight":"var(--font-weight-semibold)"}}},"command-palette-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item-label":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"tree-list-item":{"selected":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"file-input":{"mode:dropzone":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"citation":{"variant:number":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"}},"button":{"variant:destructive":{"backgroundColor":"var(--color-error-muted)","color":"var(--color-on-error-muted)"}},"badge":{"variant:neutral":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"},"variant:red":{"backgroundColor":"var(--color-background-red)","color":"var(--color-text-red)"},"variant:orange":{"backgroundColor":"var(--color-background-orange)","color":"var(--color-text-orange)"},"variant:yellow":{"backgroundColor":"var(--color-background-yellow)","color":"var(--color-text-yellow)"},"variant:green":{"backgroundColor":"var(--color-background-green)","color":"var(--color-text-green)"},"variant:teal":{"backgroundColor":"var(--color-background-teal)","color":"var(--color-text-teal)"},"variant:cyan":{"backgroundColor":"var(--color-background-cyan)","color":"var(--color-text-cyan)"},"variant:blue":{"backgroundColor":"var(--color-background-blue)","color":"var(--color-text-blue)"},"variant:purple":{"backgroundColor":"var(--color-background-purple)","color":"var(--color-text-purple)"},"variant:pink":{"backgroundColor":"var(--color-background-pink)","color":"var(--color-text-pink)"},"variant:gray":{"backgroundColor":"var(--color-background-gray)","color":"var(--color-text-gray)"}},"segmented-control":{"base":{"padding":"var(--spacing-1)"}},"segmented-control-item":{"base":{"--color-text-secondary":"light-dark(#474747, #c6c6c6)"},"size:sm":{"height":"max(calc(var(--size-element-sm) - 8px), 1lh)"},"size:md":{"height":"max(calc(var(--size-element-md) - 8px), 1lh)"},"size:lg":{"height":"max(calc(var(--size-element-lg) - 8px), 1lh)"},"selected":{"boxShadow":"none"}},"pagination-item":{"selected":{"fontWeight":"var(--font-weight-semibold)"}},"switch":{"base":{"--color-background-gray":"var(--color-border-emphasized)"}},"progress-bar":{"base":{"--color-background-muted":"var(--color-border-emphasized)"}},"progress-bar-fill":{"variant:neutral":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"},"variant:disabled":{"backgroundColor":"light-dark(var(--color-text-secondary), #b9b9b9)"}},"card":{"base":{"padding":"var(--spacing-3)"},"variant:blue":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:cyan":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:green":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:orange":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:pink":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:purple":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:red":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:teal":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"},"variant:yellow":{"--color-text-secondary":"light-dark(#474747, #b9b9b9)"}},"calendar-day":{"base":{":where(:not(:disabled, [aria-disabled=\"true\"], [data-in-range=\"in-range\"], [data-selected=\"selected\"]))":{"color":"var(--color-text-secondary)"},":hover:where(:not([data-selected=\"selected\"]))":{"color":"var(--color-text-primary)","fontWeight":"var(--font-weight-semibold)"}},"in-range":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"fontWeight":"var(--font-weight-semibold)"}}},"date-range-input-preset":{"base":{"fontWeight":"var(--font-weight-normal)",":hover":{"color":"var(--color-text-primary)","textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}},"selected":{":where(:not(:disabled, [aria-disabled=\"true\"]))":{"textShadow":"-0.017em 0 currentColor, 0.017em 0 currentColor"}}},"section":{"base":{"padding":"var(--spacing-3)"}}},"__onDark":{"tokens":{"color-scheme":"dark","--color-text-primary":"var(--color-on-dark)","--color-icon-primary":"var(--color-on-dark)","--color-accent":"var(--color-on-dark)"}},"__onLight":{"tokens":{"color-scheme":"light","--color-text-primary":"var(--color-on-light)","--color-icon-primary":"var(--color-on-light)","--color-accent":"var(--color-on-light)"}},"__adaptations":{"widthBreakpoints":{"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536},"rules":[{"when":{"pointer":"coarse","width":{"below":"lg"}},"value":{"typography":{"scale":{"base":16,"ratio":1.1736}}}}]},"__axes":{"typography":{"scale":{"base":14,"ratio":1.2},"body":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"},"heading":{"family":"Figtree","fallbacks":"-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif","weights":{"3":"bold","4":"bold"}},"code":{"family":"ui-monospace","fallbacks":"\"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"}},"motion":{"fast":125,"medium":300,"slow":700,"ratio":0.75}},"icons":{"close":"$La","chevronDown":"$Lb","chevronLeft":"$Lc","chevronRight":"$Ld","chevronsLeft":"$Le","chevronsRight":"$Lf","check":"$L10","success":"$L11","error":"$L12","warning":"$L13","info":"$L14","calendar":"$L15","clock":"$L16","externalLink":"$L17","menu":"$L18","moreHorizontal":"$L19","search":"$L1a","upload":"$L1b","arrowUp":"$L1c","arrowDown":"$L1d","arrowsUpDown":"$L1e","funnel":"$L1f","eyeSlash":"$L20","viewColumns":"$L21","copy":"$L22","checkDouble":"$L23","wrench":"$L24","stop":"$L25","microphone":"$L26","drag":"$L27"}},"mode":"light","children":"$L28"}]]}],"p":false,"v":null},"c":"$Q29"}]]
+0:{"P":null,"c":["","showcase","plan-pass",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"T19VSG_variable _8Li5zG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L2f",null,{"children":"$L30"}],["$","$L32",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$33",null,{"name":"Next.Metadata","children":"$L34"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$35",[["$","link","0",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/361w87mea3yxc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/atom-components/_next/static/chunks/3qw2muafostnr.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+36:I[5014,["$2","$6","$7","$8"],"default"]
+38:I[97367,["$2"],"OutletBoundary"]
+a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"x","size":24,"node":[["path",{"d":"M18 6 6 18","key":"1bl5f8"}],["path",{"d":"m6 6 12 12","key":"d8bk6v"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-down","size":24,"node":[["path",{"d":"m6 9 6 6 6-6","key":"qrunsl"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-left","size":24,"node":[["path",{"d":"m15 18-6-6 6-6","key":"1wnfg3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevron-right","size":24,"node":[["path",{"d":"m9 18 6-6-6-6","key":"mthhwq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-left","size":24,"node":[["path",{"d":"m11 17-5-5 5-5","key":"13zhaf"}],["path",{"d":"m18 17-5-5 5-5","key":"h8a8et"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"chevrons-right","size":24,"node":[["path",{"d":"m6 17 5-5-5-5","key":"xnjwq"}],["path",{"d":"m13 17 5-5-5-5","key":"17xmmf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+10:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check","size":24,"node":[["path",{"d":"M20 6 9 17l-5-5","key":"1gmf2c"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+11:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-check-big","size":24,"node":[["path",{"d":"M21.801 10A10 10 0 1 1 17 3.335","key":"yps3ct"}],["path",{"d":"m9 11 3 3L22 4","key":"1pflzl"}]],"aliases":["check-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+12:["$","$L36",null,{"ref":"$undefined","icon":{"name":"circle-x","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"m15 9-6 6","key":"1uzhvr"}],["path",{"d":"m9 9 6 6","key":"z0biqf"}]],"aliases":["x-circle"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+13:["$","$L36",null,{"ref":"$undefined","icon":{"name":"triangle-exclamation-point","size":24,"node":[["path",{"d":"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3","key":"wmoenq"}],["path",{"d":"M12 9v4","key":"juzpu7"}],["path",{"d":"M12 17h.01","key":"p32p05"}]],"aliases":["alert-triangle","triangle-alert"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+14:["$","$L36",null,{"ref":"$undefined","icon":{"name":"info","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 16v-4","key":"1dtifu"}],["path",{"d":"M12 8h.01","key":"e9boi3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+15:["$","$L36",null,{"ref":"$undefined","icon":{"name":"calendar","size":24,"node":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+16:["$","$L36",null,{"ref":"$undefined","icon":{"name":"clock","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+17:["$","$L36",null,{"ref":"$undefined","icon":{"name":"external-link","size":24,"node":[["path",{"d":"M15 3h6v6","key":"1q9fwt"}],["path",{"d":"M10 14 21 3","key":"gplh6r"}],["path",{"d":"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6","key":"a6xqqp"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+18:["$","$L36",null,{"ref":"$undefined","icon":{"name":"menu","size":24,"node":[["path",{"d":"M4 5h16","key":"1tepv9"}],["path",{"d":"M4 12h16","key":"1lakjw"}],["path",{"d":"M4 19h16","key":"1djgab"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+19:["$","$L36",null,{"ref":"$undefined","icon":{"name":"ellipsis","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"1","key":"41hilf"}],["circle",{"cx":"19","cy":"12","r":"1","key":"1wjl8i"}],["circle",{"cx":"5","cy":"12","r":"1","key":"1pcz8c"}]],"aliases":["more-horizontal"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1a:["$","$L36",null,{"ref":"$undefined","icon":{"name":"search","size":24,"node":[["path",{"d":"m21 21-4.34-4.34","key":"14j7rj"}],["circle",{"cx":"11","cy":"11","r":"8","key":"4ej97u"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1b:["$","$L36",null,{"ref":"$undefined","icon":{"name":"upload","size":24,"node":[["path",{"d":"M12 3v12","key":"1x0j5s"}],["path",{"d":"m17 8-5-5-5 5","key":"7q97r8"}],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","key":"ih7n3h"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1c:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up","size":24,"node":[["path",{"d":"m5 12 7-7 7 7","key":"hav0vg"}],["path",{"d":"M12 19V5","key":"x0mq9r"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1d:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-down","size":24,"node":[["path",{"d":"M12 5v14","key":"s699le"}],["path",{"d":"m19 12-7 7-7-7","key":"1idqje"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1e:["$","$L36",null,{"ref":"$undefined","icon":{"name":"arrow-up-down","size":24,"node":[["path",{"d":"m21 16-4 4-4-4","key":"f6ql7i"}],["path",{"d":"M17 20V4","key":"1ejh1v"}],["path",{"d":"m3 8 4-4 4 4","key":"11wl7u"}],["path",{"d":"M7 4v16","key":"1glfcx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+1f:["$","$L36",null,{"ref":"$undefined","icon":{"name":"funnel","size":24,"node":[["path",{"d":"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z","key":"sc7q7i"}]],"aliases":["filter"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+20:["$","$L36",null,{"ref":"$undefined","icon":{"name":"eye-off","size":24,"node":[["path",{"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49","key":"sschsj"}],["path",{"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242","key":"151rxh"}],["path",{"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143","key":"13bj9a"}],["path",{"d":"m2 2 20 20","key":"1ooewy"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+21:["$","$L36",null,{"ref":"$undefined","icon":{"name":"columns-2","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}],["path",{"d":"M12 3v18","key":"108xh3"}]],"aliases":["columns"]},"className":"$undefined","size":"1em","aria-hidden":true}]
+22:["$","$L36",null,{"ref":"$undefined","icon":{"name":"copy","size":24,"node":[["rect",{"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2","key":"17jyea"}],["path",{"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2","key":"zix9uf"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+23:["$","$L36",null,{"ref":"$undefined","icon":{"name":"check-check","size":24,"node":[["path",{"d":"M18 6 7 17l-5-5","key":"116fxf"}],["path",{"d":"m22 10-7.5 7.5L13 16","key":"ke71qq"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+24:["$","$L36",null,{"ref":"$undefined","icon":{"name":"wrench","size":24,"node":[["path",{"d":"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z","key":"1ngwbx"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+25:["$","$L36",null,{"ref":"$undefined","icon":{"name":"square","size":24,"node":[["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","key":"afitv7"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+26:["$","$L36",null,{"ref":"$undefined","icon":{"name":"mic","size":24,"node":[["path",{"d":"M12 19v3","key":"npa21l"}],["path",{"d":"M19 10v2a7 7 0 0 1-14 0v-2","key":"1vc78b"}],["rect",{"x":"9","y":"2","width":"6","height":"13","rx":"3","key":"s6n7sd"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+27:["$","$L36",null,{"ref":"$undefined","icon":{"name":"grip-vertical","size":24,"node":[["circle",{"cx":"9","cy":"12","r":"1","key":"1vctgf"}],["circle",{"cx":"9","cy":"5","r":"1","key":"hp0tcf"}],["circle",{"cx":"9","cy":"19","r":"1","key":"fkjjf6"}],["circle",{"cx":"15","cy":"12","r":"1","key":"1tmaij"}],["circle",{"cx":"15","cy":"5","r":"1","key":"19l28e"}],["circle",{"cx":"15","cy":"19","r":"1","key":"f4zoj3"}]]},"className":"$undefined","size":"1em","aria-hidden":true}]
+28:["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]
+2a:["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+2d:["$","$1","c",{"children":["$L37",[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true,"nonce":"$undefined"}],["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true,"nonce":"$undefined"}]],["$","$L38",null,{"children":["$","$33",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]]}]
+3a:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+3b:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+3c:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+3d:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+3e:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+3f:I[77340,["$2","$6","$7","$8","$3a","$3b","$3c","$3d","$3e"],"Viewer"]
+2b:C
+40:T257c,"use client";
+
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { BadgeCheck, Check } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+// A card plays these when it comes into view; children take turns.
+const card = { off: {}, on: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } } };
+const rise = { off: { opacity: 0, y: 14 }, on: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 380, damping: 30 } } };
+const pop = { off: { opacity: 0, scale: 0.5 }, on: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 420, damping: 20 } } };
+const tick = { off: { scale: 0, rotate: -90 }, on: { scale: 1, rotate: 0, transition: { type: "spring" as const, stiffness: 480, damping: 22 } } };
+const zoom = { off: { scale: 1.25 }, on: { scale: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const } } };
+
+export type Plan = {
+  id: string;
+  name: string;
+  price: string;
+  was?: string;
+  period?: string;
+  note?: string;
+  perks: string[];
+  /** Cover picture across the top of the card. */
+  image?: string;
+  /** Short figures shown side by side, such as limits. */
+  specs?: { label: string; value: string }[];
+  cta: string;
+  /** Shows the seal on the member while this plan is in view. */
+  seal?: boolean;
+};
+
+export type PlanPassProps = {
+  /** Order from smallest to biggest: the ring around the member fills with each one. */
+  plans: Plan[];
+  member: { name: string; avatar?: string };
+  onSelect?: (planId: string) => void;
+  title?: string;
+  description?: string;
+  footnote?: string;
+  className?: string;
+};
+
+export function PlanPass({ plans, member, onSelect, title, description, footnote, className }: PlanPassProps) {
+  const track = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const last = Math.max(plans.length - 1, 1);
+
+  // Everything follows the swipe itself, so it moves under the finger rather than after it.
+  const { scrollXProgress } = useScroll({ container: track });
+  useMotionValueEvent(scrollXProgress, "change", (p) => setActive(Math.round(p * last)));
+  const ring = useTransform(scrollXProgress, [0, 1], [1 / plans.length, 1]);
+  const thumb = useTransform(scrollXProgress, (p) => `${p * (plans.length - 1) * 100}%`);
+
+  const goTo = (i: number) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: (i / last) * (el.scrollWidth - el.clientWidth), behavior: reduce ? "auto" : "smooth" });
+  };
+
+  const plan = plans[active];
+
+  return (
+    <div className={cn("w-full max-w-md text-foreground", className)}>
+      {title && <h2 className="text-balance px-6 text-center text-3xl font-bold tracking-tight">{title}</h2>}
+      {description && <p className="mt-2 text-balance px-6 text-center text-sm text-muted-foreground">{description}</p>}
+      <div className={cn("flex flex-col items-center", (title || description) && "mt-6")}>
+        <div className="relative h-28 w-28">
+          <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 -rotate-90">
+            <circle cx="50" cy="50" r="46" fill="none" strokeWidth="5" className="stroke-muted" />
+            <motion.circle cx="50" cy="50" r="46" fill="none" strokeWidth="5" strokeLinecap="round" className="stroke-primary" style={{ pathLength: ring }} />
+          </svg>
+          <motion.span
+            key={active}
+            initial={reduce ? false : { scale: 0.88 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 400, damping: 18 }}
+            className="absolute inset-2.5 flex items-center justify-center overflow-hidden rounded-full bg-muted text-3xl font-semibold">
+            {member.avatar ? <img src={member.avatar} alt="" className="h-full w-full object-cover" /> : member.name.charAt(0)}
+          </motion.span>
+          <AnimatePresence initial={false}>
+            {plan?.seal && (
+              <motion.span
+                aria-hidden
+                className="absolute bottom-0 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-background"
+                initial={reduce ? { opacity: 0 } : { scale: 2.2, rotate: -40, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { scale: 0, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 420, damping: 22 }}
+              >
+                <BadgeCheck className="h-6 w-6" />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+        <p className="mt-3 text-lg font-semibold tracking-tight">{member.name}</p>
+        <p aria-live="polite" className="text-sm text-muted-foreground">
+          {plan?.name} pass
+        </p>
+      </div>
+
+      <div role="group" aria-label="Choose a plan" className="relative mx-6 mt-5 flex rounded-full bg-muted p-1">
+        <span aria-hidden className="pointer-events-none absolute inset-1">
+          <motion.span className="block h-full rounded-full bg-background shadow-sm" style={{ width: `${100 / plans.length}%`, x: thumb }} />
+        </span>
+        {plans.map((p, i) => (
+          <button
+            key={p.id}
+            type="button"
+            aria-pressed={i === active}
+            onClick={() => goTo(i)}
+            className={cn(
+              "relative flex-1 rounded-full py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+              i === active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+
+      <div ref={track} className="mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[7%] py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {plans.map((p, i) => (
+          <motion.section
+            key={p.id}
+            variants={card}
+            // reduced motion: stay in the finished state, never replay
+            initial={reduce ? false : "off"}
+            animate={reduce || i === active ? "on" : "off"}
+            aria-label={p.name}
+            onFocus={() => i !== active && goTo(i)}
+            className={cn("flex w-full shrink-0 snap-center flex-col rounded-3xl border border-border bg-card text-card-foreground transition-opacity", i !== active && "opacity-50")}
+          >
+            {p.image && (
+              <div className="h-32 overflow-hidden rounded-t-[calc(1.5rem-1px)]">
+                <motion.img variants={zoom} src={p.image} alt="" className="h-full w-full object-cover" />
+              </div>
+            )}
+            <div className="p-6 pb-4">
+              <h3 className="text-sm font-medium text-muted-foreground">{p.name}</h3>
+              <motion.p variants={rise} className="mt-1 flex items-baseline gap-2 tabular-nums">
+                <span className="text-4xl font-bold tracking-tight">{p.price}</span>
+                {p.period && <span className="text-sm text-muted-foreground">{p.period}</span>}
+                {p.was && <s className="text-sm text-muted-foreground">{p.was}</s>}
+              </motion.p>
+              {p.note && <p className="mt-1 text-sm text-muted-foreground">{p.note}</p>}
+            </div>
+
+            {/* ticket tear line */}
+            <div aria-hidden className="relative -mx-px flex items-center">
+              <span className="h-5 w-2.5 rounded-r-full border border-l-0 border-border bg-background" />
+              <span className="mx-2 flex-1 border-t-2 border-dashed border-border" />
+              <span className="h-5 w-2.5 rounded-l-full border border-r-0 border-border bg-background" />
+            </div>
+
+            {p.specs && (
+              <dl className="mx-6 mt-4 grid auto-cols-fr grid-flow-col divide-x divide-border rounded-2xl bg-muted py-3 text-center">
+                {p.specs.map((s) => (
+                  <motion.div key={s.label} variants={pop} className="flex flex-col-reverse px-2">
+                    <dt className="text-xs text-muted-foreground">{s.label}</dt>
+                    <dd className="text-lg font-semibold tabular-nums">{s.value}</dd>
+                  </motion.div>
+                ))}
+              </dl>
+            )}
+
+            <ul className="flex-1 space-y-3 p-6 pt-4">
+              {p.perks.map((perk) => (
+                <motion.li key={perk} variants={rise} className="flex gap-3 text-sm">
+                  <motion.span aria-hidden variants={tick} className="mt-0.5 shrink-0">
+                    <Check className="h-4 w-4 text-primary" />
+                  </motion.span>
+                  {perk}
+                </motion.li>
+              ))}
+            </ul>
+
+            <div className="px-6 pb-6">
+              <motion.button
+                type="button"
+                whileHover={reduce ? undefined : { scale: 1.02 }}
+                whileTap={reduce ? undefined : { scale: 0.97 }}
+                onClick={() => onSelect?.(p.id)}
+                className="w-full rounded-full bg-primary py-3 text-sm font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              >
+                {p.cta}
+              </motion.button>
+            </div>
+          </motion.section>
+        ))}
+      </div>
+      {footnote && <p className="mt-4 px-6 text-center text-xs text-muted-foreground">{footnote}</p>}
+    </div>
+  );
+}
+41:T1349,"use client";
+
+import { PlanPass, type Plan } from "./component";
+
+// Drawn here so the demo needs no image files. Swap in real photos.
+const art = (viewBox: string, shapes: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">${shapes}</svg>`)}`;
+
+const portrait = art("0 0 100 100", '<rect width="100" height="100" fill="#f6c9a8"/><path d="M16 100c2-24 16-34 34-34s32 10 34 34z" fill="#2f5d62"/><path d="M24 70c-8-30 2-54 26-54s34 24 26 54c-8 4-14 2-18-2H42c-4 4-10 6-18 2z" fill="#2b1d1a"/><rect x="43" y="56" width="14" height="16" rx="7" fill="#b9775a"/><circle cx="50" cy="44" r="18" fill="#c98a68"/><path d="M31 40c4-18 34-22 39 2-14 0-24-5-28-12-2 5-6 9-11 10z" fill="#2b1d1a"/><g fill="#2b1d1a"><circle cx="43" cy="46" r="2"/><circle cx="57" cy="46" r="2"/></g><path d="M44 54q6 5 12 0" fill="none" stroke="#2b1d1a" stroke-width="2" stroke-linecap="round"/>');
+
+const coffee = art("0 0 400 140", '<rect width="400" height="140" fill="#fbe8c8"/><circle cx="320" cy="40" r="26" fill="#f4a259"/><rect y="104" width="400" height="36" fill="#d98e5b"/><path d="M90 62h56v24a28 24 0 0 1-56 0z" fill="#2f5d62"/><path d="M146 68c20 0 18 26-4 26" fill="none" stroke="#2f5d62" stroke-width="7"/><path d="M108 52q-8-12 2-22M126 52q-8-12 2-22" fill="none" stroke="#a9714b" stroke-width="4" stroke-linecap="round"/><rect x="200" y="84" width="70" height="20" rx="4" fill="#fff"/><path d="M212 92h46M212 98h28" stroke="#c9b8a0" stroke-width="3"/>');
+
+const evening = art("0 0 400 140", '<rect width="400" height="140" fill="#cfe3f5"/><path d="M0 24q100 40 200 8t200 6" fill="none" stroke="#5b7a99" stroke-width="2"/><g fill="#f4a259"><circle cx="50" cy="42" r="6"/><circle cx="120" cy="46" r="6"/><circle cx="195" cy="38" r="6"/><circle cx="275" cy="30" r="6"/><circle cx="350" cy="38" r="6"/></g><rect x="60" y="104" width="280" height="10" rx="5" fill="#2f5d62"/><g fill="#e76f51"><circle cx="110" cy="76" r="14"/><path d="M90 104c0-26 40-26 40 0z"/></g><g fill="#2a9d8f"><circle cx="200" cy="72" r="14"/><path d="M180 104c0-28 40-28 40 0z"/></g><g fill="#6d597a"><circle cx="290" cy="76" r="14"/><path d="M270 104c0-26 40-26 40 0z"/></g>');
+
+const dinner = art("0 0 400 140", '<rect width="400" height="140" fill="#e9dcf5"/><ellipse cx="200" cy="112" rx="170" ry="34" fill="#fff"/><g fill="none" stroke="#6d597a" stroke-width="4"><circle cx="100" cy="108" r="18"/><circle cx="300" cy="108" r="18"/></g><path d="M188 104V70h24v34z" fill="#e76f51"/><path d="M200 70V52" stroke="#2b1d1a" stroke-width="2"/><path d="M200 30q14 18 0 24q-14-6 0-24z" fill="#f4a259"/><g fill="#2f5d62"><path d="M140 66h24q0 22-12 22t-12-22zM150 88h4v18h-4z"/><path d="M236 66h24q0 22-12 22t-12-22zM246 88h4v18h-4z"/></g>');
+
+const plans: Plan[] = [
+  {
+    id: "guest",
+    name: "Guest",
+    price: "$0",
+    period: "forever",
+    note: "Look around before you commit.",
+    image: coffee,
+    specs: [{ label: "intros / month", value: "3" }, { label: "board posts", value: "1" }, { label: "event discount", value: "0%" }],
+    perks: ["Public meetups and open talks", "Read every post on the member board", "A basic profile in the directory", "Monthly newsletter with new faces", "Recordings of the free sessions"],
+    cta: "Stay a guest",
+  },
+  {
+    id: "member",
+    name: "Member",
+    price: "$8",
+    period: "a month",
+    was: "$12",
+    note: "Billed yearly. Cancel anytime.",
+    image: evening,
+    specs: [{ label: "intros / month", value: "20" }, { label: "board posts", value: "8" }, { label: "event discount", value: "15%" }],
+    perks: ["Everything in Guest", "Members-only evenings, every other week", "Seal on your profile", "Listed above guests in search", "Private group chat for members", "Full library of talks and playbooks"],
+    cta: "Become a member",
+    seal: true,
+  },
+  {
+    id: "patron",
+    name: "Patron",
+    price: "$24",
+    period: "a month",
+    note: "For people who host and back others.",
+    image: dinner,
+    specs: [{ label: "intros / month", value: "\u221e" }, { label: "board posts", value: "\u221e" }, { label: "event discount", value: "30%" }],
+    perks: ["Everything in Member", "Host your own events on the calendar", "First seat at every founders' dinner", "Top of the directory", "A yearly one-to-one with the organisers", "Bring a guest to any evening"],
+    cta: "Become a patron",
+    seal: true,
+  },
+];
+
+export default function Demo() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+      <PlanPass
+        title="Pick your pass"
+        description="One room for founders, makers and the people who back them. Swipe to see what each pass opens."
+        footnote="Prices include tax. Discounts apply to ticketed events. Change or cancel your pass whenever you like."
+        plans={plans}
+        member={{ name: "Priya Raman", avatar: portrait }}
+      />
+    </div>
+  );
+}
+37:["$","$L3f",null,{"slug":"plan-pass","name":"Plan Pass","theme":"light","component":"$40","demo":"$41","assets":[]}]
+30:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+42:I[27201,["$2"],"IconMark"]
+34:[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L42","3",{}]]
+39:null

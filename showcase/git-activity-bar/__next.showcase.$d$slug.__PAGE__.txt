@@ -1,0 +1,366 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T2a0e,"use client";
+
+import * as React from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+export type ActivityVariant = "threads" | "aurora" | "ascii";
+
+export interface ActivityDay {
+  /** ISO date, e.g. "2026-12-15". */
+  date: string;
+  count: number;
+}
+
+export interface GitActivityBarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Oldest first. */
+  days: ActivityDay[];
+  label: string;
+  /** Small line under the label while no day is picked. */
+  detail?: string;
+  variant?: ActivityVariant;
+  /** Animation speed of the texture. */
+  speed?: number;
+}
+
+const COLOR: Record<ActivityVariant, string> = { threads: "#60a5fa", aurora: "#5eead4", ascii: "#7dffb0" };
+const TINT: Record<ActivityVariant, string> = { threads: "#070b18", aurora: "#06110f", ascii: "#07110c" };
+/** Height reserved for the text; the activity never rises above it. */
+const HEADER = 68;
+
+/** Stable 0..1 noise, so textures don't flicker between frames. */
+function hash(i: number, j: number) {
+  let n = Math.imul(i, 374761393) + Math.imul(j, 668265263);
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+
+interface Scene {
+  c: CanvasRenderingContext2D;
+  w: number;
+  h: number;
+  /** Bar height in pixels per day. */
+  bars: number[];
+  t: number;
+  /** Opacity per day: everything but the picked day dims. */
+  alpha: (i: number) => number;
+}
+
+const DRAW: Record<ActivityVariant, (s: Scene) => void> = {
+  // A bundle of hairlines per day, each ending in a bright tip.
+  threads({ c, w, h, bars, t, alpha }) {
+    const col = w / bars.length;
+    bars.forEach((bar, i) => {
+      c.globalAlpha = alpha(i);
+      for (let x = i * col + 0.5; x < (i + 1) * col - 1; x += 2.5) {
+        const k = Math.round(x);
+        const len = Math.max(2, bar * (0.82 + hash(k, 3) * 0.18) + Math.sin(t * 2 + k * 0.4) * 2);
+        const g = c.createLinearGradient(0, h, 0, h - len);
+        g.addColorStop(0, "rgba(30,58,138,0.35)");
+        g.addColorStop(0.8, COLOR.threads);
+        g.addColorStop(1, "#e0f2fe");
+        c.fillStyle = g;
+        c.fillRect(x, h - len, 1, len);
+      }
+    });
+  },
+  // One curtain of light whose skyline follows the activity.
+  aurora({ c, w, h, bars, t, alpha }) {
+    const col = w / bars.length;
+    const skyline = () => {
+      c.beginPath();
+      c.moveTo(0, h - bars[0]);
+      bars.forEach((bar, i) => {
+        const next = bars[i + 1] ?? bar;
+        c.quadraticCurveTo((i + 0.5) * col, h - bar, (i + 1) * col, h - (bar + next) / 2);
+      });
+    };
+    skyline();
+    c.lineTo(w, h);
+    c.lineTo(0, h);
+    c.closePath();
+    c.save();
+    c.clip();
+    const base = c.createLinearGradient(0, h, 0, HEADER);
+    base.addColorStop(0, "#04261f");
+    base.addColorStop(1, "#0f766e");
+    c.fillStyle = base;
+    c.fillRect(0, 0, w, h);
+    c.globalCompositeOperation = "lighter";
+    ["#34d399", "#22d3ee", "#a78bfa"].forEach((color, k) => {
+      c.beginPath();
+      for (let x = -10; x <= w + 10; x += 6) {
+        c.lineTo(x, h - (h - HEADER) * (0.2 + k * 0.25) + Math.sin(x * 0.014 + t * 0.7 + k * 2) * 12);
+      }
+      c.strokeStyle = color;
+      for (const [lw, al] of [[30, 0.08], [14, 0.14], [3, 0.3]]) {
+        c.lineWidth = lw;
+        c.globalAlpha = al;
+        c.stroke();
+      }
+    });
+    c.restore();
+    skyline();
+    c.strokeStyle = "#ccfbf1";
+    c.lineWidth = 1.5;
+    c.globalAlpha = 0.85;
+    c.stroke();
+    const picked = bars.findIndex((_, i) => alpha(i) === 1);
+    // A single lit dot marks the picked day; the curtain stays whole.
+    if (picked >= 0 && alpha(picked === 0 ? 1 : 0) < 1) {
+      c.globalAlpha = 1;
+      c.fillStyle = "#fff";
+      c.beginPath();
+      c.arc((picked + 0.5) * col, h - bars[picked], 3, 0, Math.PI * 2);
+      c.fill();
+    }
+  },
+  // Columns of characters, denser towards the top, flickering like a terminal.
+  ascii({ c, w, h, bars, t, alpha }) {
+    const chars = ".:-=+*#%";
+    const col = w / bars.length;
+    const tick = Math.floor(t * 8);
+    c.font = "700 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+    c.textBaseline = "bottom";
+    c.fillStyle = COLOR.ascii;
+    for (let x = 0; x < w; x += 6) {
+      const i = Math.min(bars.length - 1, Math.floor((x + 3) / col));
+      // A quiet day is a faint dot, not a dense glyph.
+      if (bars[i] <= 2) {
+        c.globalAlpha = alpha(i) * 0.4;
+        c.fillText(".", x, h - 2);
+        continue;
+      }
+      const rows = Math.max(1, Math.round(bars[i] / 8));
+      for (let r = 0; r < rows; r++) {
+        // Short columns stay light: only tall ones reach the dense glyphs.
+        const d = (r + 1) / Math.max(rows, 4) +(hash(x, r + tick) - 0.5) * 0.3;
+        c.globalAlpha = alpha(i) * (0.35 + 0.65 * ((r + 1) / rows));
+        c.fillText(chars[Math.max(0, Math.min(chars.length - 1, Math.round(d * (chars.length - 1))))], x, h - r * 8);
+      }
+    }
+  },
+};
+
+const dayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+
+/** A commit history as a living texture. Scrub it with the pointer or arrow keys to read a day. */
+export function GitActivityBar({
+  days,
+  label,
+  detail,
+  variant = "threads",
+  speed = 1,
+  className,
+  onKeyDown,
+  ...props
+}: GitActivityBarProps) {
+  const reduce = useReducedMotion();
+  const root = React.useRef<HTMLDivElement>(null);
+  const canvas = React.useRef<HTMLCanvasElement>(null);
+  const born = React.useRef(0);
+  const inView = useInView(root);
+  const [picked, setPicked] = React.useState<number | null>(null);
+  const day = picked === null ? undefined : days[picked];
+  const total = days.reduce((sum, d) => sum + d.count, 0);
+  const shown = day ? day.count : total;
+  const text = day
+    ? `${dayFormat.format(new Date(day.date))}: ${day.count} ${day.count === 1 ? "commit" : "commits"}`
+    : `${total} commits in ${days.length} days`;
+
+  React.useEffect(() => {
+    const cv = canvas.current;
+    if (!cv || !inView || !days.length) return;
+    const c = cv.getContext("2d")!;
+    const max = Math.max(1, ...days.map((d) => d.count));
+    born.current ||= performance.now();
+    let raf = 0;
+    const frame = (now: number) => {
+      const w = cv.clientWidth;
+      const h = cv.clientHeight;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+      }
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      const age = (now - born.current) / 1000;
+      // Days rise one after another, oldest first.
+      const bars = days.map((d, i) => {
+        const k = reduce ? 1 : Math.min(1, Math.max(0, (age - (i / days.length) * 0.8) / 0.4));
+        return Math.max(2, (d.count / max) * (h - HEADER) * (1 - (1 - k) ** 3));
+      });
+      c.save();
+      DRAW[variant]({
+        c,
+        w,
+        h,
+        bars,
+        t: reduce ? 0 : age * speed,
+        alpha: (i) => (picked === null || i === picked ? 1 : 0.35),
+      });
+      c.restore();
+      if (!reduce) raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    const ro = new ResizeObserver(() => {
+      if (reduce) raf = requestAnimationFrame(frame);
+    });
+    ro.observe(cv);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [days, variant, speed, picked, inView, reduce]);
+
+  const pickAt = (e: React.PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const i = Math.floor(((e.clientX - box.left) / box.width) * days.length);
+    setPicked(Math.min(days.length - 1, Math.max(0, i)));
+  };
+
+  return (
+    <div
+      ref={root}
+      role="slider"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={1}
+      aria-valuemax={days.length}
+      aria-valuenow={(picked ?? days.length - 1) + 1}
+      aria-valuetext={text}
+      onPointerMove={pickAt}
+      onPointerDown={pickAt}
+      onPointerLeave={() => setPicked(null)}
+      onBlur={() => setPicked(null)}
+      onKeyDown={(e) => {
+        const last = days.length - 1;
+        const from = picked ?? last;
+        const to = { ArrowLeft: from - 1, ArrowRight: from + 1, Home: 0, End: last }[e.key];
+        if (to !== undefined) {
+          e.preventDefault();
+          setPicked(Math.min(last, Math.max(0, to)));
+        } else if (e.key === "Escape") setPicked(null);
+        onKeyDown?.(e);
+      }}
+      style={{ backgroundColor: TINT[variant] }}
+      className={cn(
+        // Always a dark surface: the textures are light accents and need it in both themes.
+        "relative isolate h-36 w-full cursor-crosshair touch-pan-y select-none overflow-hidden rounded-2xl border border-white/10 text-white shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        className,
+      )}
+      {...props}
+    >
+      <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full" />
+      <div aria-hidden className="flex items-start justify-between gap-4 px-5 pt-4">
+        <div className="min-w-0">
+          <p className="truncate text-xs font-bold uppercase tracking-[0.16em]">{label}</p>
+          <p className="mt-1 h-4 truncate text-[11px] font-medium text-white/80">
+            {day ? dayFormat.format(new Date(day.date)) : (detail ?? `Last ${days.length} days`)}
+          </p>
+        </div>
+        <p className="flex items-baseline text-4xl font-extrabold leading-none tracking-tight tabular-nums">
+          <RollingNumber value={shown} reduce={!!reduce} />
+          <span className="ml-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: COLOR[variant] }}>
+            {shown === 1 ? "commit" : "commits"}
+          </span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function RollingNumber({ value, reduce }: { value: number; reduce: boolean }) {
+  return (
+    <span className="flex">
+      {String(value)
+        .split("")
+        .map((d, i, all) => (
+          // Keyed by place value so the ones column stays put when the number gains a digit.
+          <span key={all.length - i} className="inline-block h-[1.1em] w-[0.62em] overflow-hidden text-center leading-[1.1em]">
+            <span
+              className={cn("flex flex-col", !reduce && "transition-transform duration-300 ease-out")}
+              style={{ transform: `translateY(-${Number(d) * 10}%)` }}
+            >
+              {"0123456789".split("").map((n) => (
+                <span key={n}>{n}</span>
+              ))}
+            </span>
+          </span>
+        ))}
+    </span>
+  );
+}
+15:T4be,"use client";
+
+import { GitActivityBar, type ActivityDay, type ActivityVariant } from "./component";
+
+/** Sample history with quiet weekends. Deterministic, so server and client render the same. */
+function history(seed: number): ActivityDay[] {
+  return Array.from({ length: 60 }, (_, i) => {
+    const date = new Date(Date.UTC(2026, 9, 17 + i));
+    const noise = Math.abs(Math.sin((i + 1) * seed) * 43758.5453) % 1;
+    const weekend = date.getUTCDay() % 6 === 0;
+    const count = Math.round(noise ** 1.6 * (weekend ? 3 : 14) * (0.5 + i / 100));
+    return { date: date.toISOString().slice(0, 10), count };
+  });
+}
+
+const REPOS: { variant: ActivityVariant; label: string; days: ActivityDay[] }[] = [
+  { variant: "threads", label: "atom-web", days: history(12.9) },
+  { variant: "aurora", label: "design-system", days: history(4.7) },
+  { variant: "ascii", label: "cli-tools", days: history(78.2) },
+];
+
+export default function Demo() {
+  return (
+    <div className="flex min-h-screen items-center justify-center p-8">
+      <div className="flex w-full max-w-xl flex-col gap-5">
+        {REPOS.map((repo) => (
+          <GitActivityBar key={repo.label} {...repo} />
+        ))}
+      </div>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"git-activity-bar","name":"Git Activity Bar","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"git-activity-bar","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"

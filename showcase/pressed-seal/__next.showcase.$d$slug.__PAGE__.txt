@@ -1,0 +1,182 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1c:"ViewportBoundary"
+1d:I[97367,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$4"],"$1e"]
+20:"$Sreact.suspense"
+21:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T1390,"use client";
+
+import * as React from "react";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type AnimationPlaybackControls,
+} from "motion/react";
+import { cn } from "@/lib/utils";
+
+export interface PressedSealProps {
+  onConfirm: () => void;
+  label?: string;
+  sealedLabel?: string;
+  /** How long the press must be held, in ms. */
+  holdMs?: number;
+  /** Wax colour. */
+  color?: string;
+  disabled?: boolean;
+  className?: string;
+}
+
+/** Hold to melt a wax seal. Letting go early pulls the wax back, so a stray tap never confirms. */
+export function PressedSeal({
+  onConfirm,
+  label = "Hold to approve",
+  sealedLabel = "Approved",
+  holdMs = 900,
+  color = "#b3262c",
+  disabled,
+  className,
+}: PressedSealProps) {
+  const reduce = useReducedMotion();
+  const id = "seal" + React.useId().replace(/\W/g, "");
+  const p = useMotionValue(0);
+  const scale = useTransform(p, [0, 1], [0.17, 1]);
+  const shown = useTransform(p, (v) => (v > 0 ? 1 : 0));
+  const [active, setActive] = React.useState(false);
+  const [sealed, setSealed] = React.useState(false);
+  const held = React.useRef(false);
+  const run = React.useRef<AnimationPlaybackControls | null>(null);
+  const confirm = React.useRef(onConfirm);
+  React.useEffect(() => {
+    confirm.current = onConfirm;
+  }, [onConfirm]);
+  React.useEffect(() => () => run.current?.stop(), []);
+
+  function start() {
+    if (sealed || disabled || held.current) return;
+    held.current = true;
+    setActive(true);
+    run.current?.stop();
+    run.current = animate(p, 1, {
+      duration: (holdMs * (1 - p.get())) / 1000,
+      ease: "linear",
+      onComplete: () => {
+        held.current = false;
+        setActive(false);
+        setSealed(true);
+        confirm.current();
+      },
+    });
+  }
+  function stop() {
+    if (!held.current) return;
+    held.current = false;
+    setActive(false);
+    run.current?.stop();
+    run.current = animate(p, 0, { type: "spring", stiffness: 260, damping: 30 });
+  }
+  const isKey = (e: React.KeyboardEvent) => e.key === " " || e.key === "Enter";
+
+  return (
+    <div className={cn("inline-flex flex-col items-center gap-3", className)}>
+      <button
+        type="button"
+        disabled={disabled || sealed}
+        aria-label={sealed ? sealedLabel : `${label} (press and hold)`}
+        className="size-[120px] cursor-pointer touch-none select-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background disabled:cursor-default"
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          start();
+        }}
+        onPointerUp={stop}
+        onPointerCancel={stop}
+        onLostPointerCapture={stop}
+        onBlur={stop}
+        onKeyDown={(e) => {
+          if (isKey(e) && !e.repeat) {
+            e.preventDefault();
+            start();
+          }
+        }}
+        onKeyUp={(e) => isKey(e) && stop()}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        <svg viewBox="-60 -60 120 120" className="block size-full overflow-visible" aria-hidden>
+          <defs>
+            <filter id={id} x="-30%" y="-30%" width="160%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="9" />
+            </filter>
+            <radialGradient id={id + "g"} cx="0.38" cy="0.32" r="0.8">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.38" />
+              <stop offset="0.55" stopColor="#fff" stopOpacity="0" />
+              <stop offset="1" stopColor="#000" stopOpacity="0.35" />
+            </radialGradient>
+          </defs>
+          <circle r="52" strokeWidth="1.5" strokeDasharray="3 5" className="fill-none stroke-foreground/25" />
+          <g filter={`url(#${id})`}>
+            <motion.circle r="48" fill={color} style={{ scale, opacity: shown }} />
+            <motion.circle r="48" fill={`url(#${id}g)`} style={{ scale, opacity: shown }} />
+          </g>
+          {sealed && (
+            <motion.g
+              fill="none"
+              stroke="#fff"
+              strokeOpacity="0.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              initial={reduce ? false : { scale: 1.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 420, damping: 22 }}
+            >
+              <circle r="30" strokeWidth="2" strokeOpacity="0.35" />
+              <path d="M-14 1 L-4 11 L15 -10" strokeWidth="5" />
+            </motion.g>
+          )}
+        </svg>
+      </button>
+      <span aria-hidden className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        {sealed ? sealedLabel : active ? "Keep holding…" : label}
+      </span>
+      <span role="status" className="sr-only">
+        {sealed ? sealedLabel : ""}
+      </span>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"pressed-seal","name":"Pressed Seal","theme":"dark","component":"$14","demo":"import { PressedSeal } from \"./component\";\n\nexport default function Demo() {\n  return (\n    <div className=\"flex min-h-screen items-center justify-center p-8\">\n      <div className=\"flex w-full max-w-sm flex-col items-center gap-6 rounded-2xl border border-border bg-card p-8 text-center\">\n        <div>\n          <p className=\"text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground\">Monthly report</p>\n          <h1 className=\"mt-1 text-2xl font-semibold tracking-tighter text-foreground\">November 2026</h1>\n          <p className=\"mt-2 text-sm text-muted-foreground\">\n            Traffic is up 18% and 42 new enquiries came in. Press and hold to approve and send it to your team.\n          </p>\n        </div>\n        <PressedSeal onConfirm={() => {}} />\n      </div>\n    </div>\n  );\n}\n","assets":[]}],["$L15","$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"pressed-seal","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+24:I[97367,["$4"],"OutletBoundary"]
+15:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+16:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+17:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+18:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+19:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+23:true
+9:300
+25:null
+9:C
+7:"$undefined"
+22:"$undefined"
+1b:"$undefined"

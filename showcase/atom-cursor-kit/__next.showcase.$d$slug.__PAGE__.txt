@@ -1,0 +1,450 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1c:"ViewportBoundary"
+1d:I[97367,["$4"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$4"],"$1e"]
+20:"$Sreact.suspense"
+21:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T6bee,"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+
+export type CursorSpec = {
+  id: string;
+  name: string;
+  note: string;
+  color: string;
+  /** SVG markup drawn in a 64x64 box; the pointer tip sits at `tip`. */
+  svg: string;
+  tip: [number, number];
+  css?: string;
+  /** Spring pull and damping per 60th of a second. */
+  spring: [number, number];
+  /** Rotate to face travel. The angle is also exposed to the art as --a. */
+  turn?: "whole" | "part";
+  /** Degrees of swing per pixel of sideways speed. */
+  lean?: number;
+  /** How much speed stretches the shape. */
+  stretch?: number;
+  /** Tapered ribbon behind the pointer. */
+  tail?: { length: number; width: number; core?: string; alpha?: number };
+  /** Particles shed while moving (every `gap` px) or resting (every `idle` ms). Shapes are centred on 0,0. */
+  emit?: { shape: string; gap?: number; idle?: number; life: number; drift: [number, number]; jitter: number; grow: number; spin?: number };
+  burst?: { shape: string; count: number; reach: number; life: number; fall: number };
+  /** 64x64 mark left on the page by a click. */
+  mark?: string;
+};
+
+const dot = (x: number, y: number, r: number, extra = "") => `<circle cx="${x}" cy="${y}" r="${r}" ${extra}/>`;
+const glow = (id: string, a: string, b: string) => `<radialGradient id="${id}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>`;
+const shade = (id: string, a: string, b: string) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const spark = `<path d="M-6 0 6 0M0-6 0 6" stroke="#ffb020" stroke-width="2" stroke-linecap="round"/>`;
+const bubble = dot(0, 0, 4.5, 'fill="#fdf2f8" fill-opacity=".5" stroke="#db2777" stroke-width="1"') + dot(-1.5, -1.5, 1.2, 'fill="#fff"');
+const scrap = `<path d="M-4-3 5-1 1 5z" fill="#fff" stroke="#64748b" stroke-width="1"/>`;
+
+export const CURSORS: CursorSpec[] = [
+  {
+    id: "comet", name: "Comet", note: "A burning tail that sheds sparks", color: "#f4511e", tip: [32, 32], spring: [0.16, 0.66], stretch: 1,
+    svg: `<defs>${glow("h", "#ffd27a", "#f4511e")}${shade("c", "#fff3d6", "#ff6a2b")}</defs>${dot(32, 32, 24, 'class="g" fill="url(#h)"')}${dot(32, 32, 9, 'fill="url(#c)"')}${dot(29, 29, 3, 'fill="#fff"')}`,
+    css: `.g{transform-origin:32px 32px;animation:g .5s ease-in-out infinite alternate}@keyframes g{to{transform:scale(1.25);opacity:.6}}`,
+    tail: { length: 26, width: 9, core: "#ffd166" },
+    emit: { shape: spark, gap: 34, life: 620, drift: [0, 26], jitter: 22, grow: 0.2, spin: 140 },
+    burst: { shape: spark, count: 14, reach: 70, life: 700, fall: 30 },
+  },
+  {
+    id: "plane", name: "Paper plane", note: "Banks into every turn", color: "#2563eb", tip: [54, 32], spring: [0.075, 0.76], turn: "whole", stretch: 0.25,
+    svg: `<defs>${shade("w", "#ffffff", "#bfd3ff")}</defs><g class="f"><path d="M54 32 8 12l14 20z" fill="url(#w)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M54 32 8 52l14-20z" fill="#9db9fb" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M54 32H22l-6 9z" fill="#dbe6ff"/></g>`,
+    css: `.f{transform-origin:32px 32px;animation:f 1.4s ease-in-out infinite alternate}@keyframes f{from{transform:scaleY(.82)}to{transform:scaleY(1.06)}}`,
+    emit: { shape: `<path d="M-5 0H5" stroke="#2563eb" stroke-width="2" stroke-linecap="round" opacity=".55"/>`, gap: 16, life: 700, drift: [0, 0], jitter: 1, grow: 0.3 },
+    burst: { shape: scrap, count: 12, reach: 60, life: 900, fall: 60 },
+  },
+  {
+    id: "fireflies", name: "Fireflies", note: "A small glowing swarm", color: "#b7791f", tip: [32, 32], spring: [0.05, 0.84],
+    svg: `<defs>${glow("y", "#fde047", "#facc15")}</defs>${dot(32, 32, 2.5, 'fill="currentColor"')}` +
+      [["a", 50, 30, 1], ["b", 30, 10, 0.75], ["c", 14, 36, 0.9], ["d", 36, 52, 0.6]].map(([c, x, y, k]) => `<g class="o ${c}"><g class="p">${dot(+x, +y, 10 * +k, 'fill="url(#y)"')}${dot(+x, +y, 2.6 * +k, 'fill="#ca8a04"')}</g></g>`).join(""),
+    css: `.o{transform-origin:32px 32px;animation:s 2.6s linear infinite}.b{animation-duration:1.8s;animation-direction:reverse}.c{animation-duration:3.3s}.d{animation-duration:2.1s;animation-direction:reverse}.p{animation:p .9s ease-in-out infinite alternate}.b .p{animation-delay:-.4s}.c .p{animation-delay:-.7s}@keyframes s{to{transform:rotate(360deg)}}@keyframes p{to{opacity:.35}}`,
+    emit: { shape: dot(0, 0, 3, 'fill="#facc15"') + dot(0, 0, 7, 'fill="#fde047" opacity=".25"'), gap: 46, idle: 420, life: 1500, drift: [0, -34], jitter: 26, grow: 0.1 },
+    burst: { shape: dot(0, 0, 3.5, 'fill="#eab308"') + dot(0, 0, 9, 'fill="#fde047" opacity=".3"'), count: 16, reach: 90, life: 1300, fall: -40 },
+  },
+  {
+    id: "jelly", name: "Jellyfish", note: "Pulses along, blowing bubbles", color: "#be185d", tip: [32, 20], spring: [0.035, 0.87], lean: 2.4, stretch: 0.5,
+    svg: `<defs>${shade("b", "#fce7f3", "#f472b6")}</defs><g fill="none" stroke="currentColor" stroke-linecap="round"><path class="t a" d="M22 32q-7 9 0 17t-2 14" stroke-width="1.6"/><path class="t b" d="M28 33q6 10-1 18t3 12" stroke-width="2.4" opacity=".7"/><path class="t c" d="M36 33q-6 10 1 18t-3 12" stroke-width="2.4" opacity=".7"/><path class="t d" d="M42 32q7 9 0 17t2 14" stroke-width="1.6"/></g><g class="h"><path d="M14 32C14 6 50 6 50 32q-4.500-5-9 0-4.500-5-9 0-4.500-5-9 0-4.500-5-9 0z" fill="url(#b)" stroke="currentColor" stroke-width="1.6"/><path d="M21 22q4-9 14-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`,
+    css: `.t{transform-origin:32px 32px;animation:w 1.5s ease-in-out infinite alternate}.b{animation-delay:-.4s}.c{animation-delay:-.8s}.d{animation-delay:-1.2s}.h{transform-origin:32px 26px;animation:p .75s ease-in-out infinite alternate}@keyframes w{from{transform:skewX(-11deg) scaleY(1.04)}to{transform:skewX(11deg) scaleY(.84)}}@keyframes p{from{transform:scale(.94,1.06)}to{transform:scale(1.1,.88)}}`,
+    emit: { shape: bubble, gap: 40, idle: 700, life: 1600, drift: [0, -55], jitter: 20, grow: 1.4 },
+    burst: { shape: bubble, count: 14, reach: 66, life: 1100, fall: -50 },
+  },
+  {
+    id: "pen", name: "Ink pen", note: "Flowing ink that splats on click", color: "#1e2a78", tip: [10, 54], spring: [0.3, 0.45], lean: 1.2,
+    svg: `<defs>${shade("n", "#fdfdfd", "#9aa3b8")}${shade("o", "#3b4cc0", "#141b52")}</defs><path d="M10 54 18 34l14 14z" fill="url(#n)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 54 22 42" stroke="currentColor" stroke-width="1.4"/>${dot(23, 41, 2.4, 'fill="currentColor"')}<path d="M18 34 40 8q6-4 12 2t2 12L32 48z" fill="url(#o)"/><path d="M24 33 43 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".45"/><path d="M19 33 33 47" stroke="#d4a53a" stroke-width="4"/>`,
+    tail: { length: 55, width: 3.2, alpha: 0.9 },
+    burst: { shape: dot(0, 0, 3, 'fill="#1e2a78"'), count: 9, reach: 38, life: 500, fall: 16 },
+    mark: `<path fill="currentColor" opacity=".85" d="M32 20c7 0 8 6 14 8s2 10-3 11-4 9-11 6-13 1-12-7-4-8 2-12 4-6 10-6z"/>`,
+  },
+  {
+    id: "stamp", name: "Rubber stamp", note: "Swings, slams and prints", color: "#b91c1c", tip: [32, 58], spring: [0.14, 0.68], lean: 2.8,
+    svg: `<defs>${shade("k", "#f7c98b", "#a4642a")}${shade("r", "#ef4444", "#8f1414")}</defs><ellipse cx="32" cy="59" rx="22" ry="3" fill="#000" opacity=".12"/>${dot(32, 13, 11, 'fill="url(#k)"')}<path d="M26 21h12l3 17H23z" fill="url(#k)"/><rect x="10" y="37" width="44" height="12" rx="3" fill="url(#r)"/><rect x="13" y="49" width="38" height="6" fill="#3f0d0d"/>${dot(28, 9, 3, 'fill="#fff" opacity=".55"')}`,
+    burst: { shape: dot(0, 0, 3.5, 'fill="#b9a58c" opacity=".7"'), count: 12, reach: 46, life: 520, fall: -6 },
+    mark: `<g transform="rotate(-9 32 32)" fill="none" stroke="currentColor"><rect x="1" y="19" width="62" height="26" rx="3" stroke-width="3"/><rect x="5" y="23" width="54" height="18" rx="1" stroke-width="1"/><text x="32" y="37" text-anchor="middle" style="font:800 13px ui-monospace,monospace" fill="currentColor" stroke="none">SEEN</text></g>`,
+  },
+  {
+    id: "scissors", name: "Scissors", note: "Snips, leaving offcuts", color: "#0f766e", tip: [58, 32], spring: [0.13, 0.66], turn: "whole",
+    svg: `<defs>${shade("m", "#f8fafc", "#8b98a9")}</defs><g class="u"><path d="M60 31 30 28l-4 8z" fill="url(#m)" stroke="#475569"/><path d="M32 33 20 41" stroke="currentColor" stroke-width="5"/>${dot(14, 45, 8, 'fill="none" stroke="currentColor" stroke-width="5"')}</g><g class="d"><path d="M60 33 30 36l-4-8z" fill="url(#m)" stroke="#475569"/><path d="M32 31 20 23" stroke="currentColor" stroke-width="5"/>${dot(14, 19, 8, 'fill="none" stroke="currentColor" stroke-width="5"')}</g>${dot(32, 32, 2.6, 'fill="#334155"')}`,
+    css: `.u,.d{transform-origin:32px 32px;animation:n .42s cubic-bezier(.6,0,.3,1) infinite alternate}.d{animation-name:m}@keyframes n{from{transform:rotate(13deg)}to{transform:rotate(-1deg)}}@keyframes m{from{transform:rotate(-13deg)}to{transform:rotate(1deg)}}`,
+    emit: { shape: scrap, gap: 30, life: 1100, drift: [0, 46], jitter: 14, grow: 0.7, spin: 220 },
+    burst: { shape: scrap, count: 14, reach: 56, life: 950, fall: 70 },
+  },
+  {
+    id: "snail", name: "Snail", note: "Slow, bobbing, leaves a shine", color: "#4d7c0f", tip: [56, 30], spring: [0.006, 0.9],
+    svg: `<defs>${shade("s", "#fde9a8", "#c2710c")}${shade("g", "#bef264", "#4d7c0f")}</defs><g class="b"><path d="M6 52q4-8 16-8h22q4-2 6-14l7 1q1 20-10 24-20 4-41-3z" fill="url(#g)"/>${dot(27, 33, 17, 'fill="url(#s)" stroke="#92500a" stroke-width="1.5"')}<path d="M27 33a4 4 0 1 1 5 5 9 9 0 1 1-9-12 13 13 0 0 1 17 8" fill="none" stroke="#92500a" stroke-width="2.2" stroke-linecap="round"/><g class="e" stroke="#4d7c0f" stroke-width="2.4" stroke-linecap="round"><path d="M51 31l-2-13M56 31l5-12"/></g>${dot(49, 17, 3, 'fill="#14210a"')}${dot(61, 18, 3, 'fill="#14210a"')}</g>`,
+    css: `.b{transform-origin:30px 52px;animation:b 1.1s ease-in-out infinite alternate}.e{transform-origin:53px 31px;animation:e 1.7s ease-in-out infinite alternate}@keyframes b{to{transform:scale(1.05,.95)}}@keyframes e{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}`,
+    tail: { length: 70, width: 6, core: "#ecfccb", alpha: 0.35 },
+    burst: { shape: `<path d="M0-6Q6-2 0 6Q-6-2 0-6z" fill="#65a30d"/>`, count: 8, reach: 44, life: 900, fall: 40 },
+  },
+  {
+    id: "match", name: "Matchstick", note: "Live flame, rising smoke", color: "#ea580c", tip: [32, 26], spring: [0.17, 0.64], lean: 1.8,
+    svg: `<defs>${glow("l", "#ffb347", "#ff7a18")}${shade("w", "#e7c08a", "#8a5a24")}</defs>${dot(32, 20, 24, 'class="l" fill="url(#l)"')}<path d="M32 30v32" stroke="url(#w)" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="30" rx="4" ry="5" fill="#451a03"/><path class="f a" d="M32 0c11 13 13 19 8 25a10 10 0 0 1-16 0c-4-9 6-13 8-25z" fill="#f97316"/><path class="f b" d="M32 9c7 9 9 13 5 18a6 6 0 0 1-10 0c-3-6 4-9 5-18z" fill="#fbbf24"/><path class="f c" d="M32 18c4 5 4 8 2 10a3 3 0 0 1-5 0c-1-3 2-5 3-10z" fill="#fff7d6"/>`,
+    css: `.f{transform-origin:32px 29px;animation:k .21s ease-in-out infinite alternate}.b{animation-duration:.16s}.c{animation-duration:.13s}.l{transform-origin:32px 20px;animation:g .3s ease-in-out infinite alternate}@keyframes k{from{transform:skewX(-6deg) scale(1.03,.94)}to{transform:skewX(7deg) scale(.92,1.12)}}@keyframes g{to{opacity:.55;transform:scale(1.12)}}`,
+    emit: { shape: dot(0, 0, 5, 'fill="#8b8f98" opacity=".22"'), gap: 22, idle: 180, life: 1500, drift: [6, -70], jitter: 12, grow: 3.2 },
+    burst: { shape: spark, count: 18, reach: 62, life: 600, fall: 50 },
+  },
+  {
+    id: "needle", name: "Compass", note: "A needle that swings and settles", color: "#1f2937", tip: [32, 32], spring: [0.12, 0.7], turn: "part", lean: 0.6,
+    svg: `<defs>${shade("b", "#fdf0c4", "#a9761f")}${shade("f", "#ffffff", "#e5e7eb")}</defs>${dot(32, 7, 4, 'fill="none" stroke="#a9761f" stroke-width="2.5"')}${dot(32, 34, 26, 'fill="url(#b)"')}${dot(32, 34, 21, 'fill="url(#f)"')}<path d="M32 15v4M32 49v4M13 34h4M47 34h4" stroke="currentColor" stroke-width="2"/><g class="n"><path d="M50 34 32 29v10z" fill="#dc2626"/><path d="M14 34l18-5v10z" fill="currentColor"/></g>${dot(32, 34, 3, 'fill="#d6a53c"')}<path d="M17 26q7-13 21-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`,
+    css: `.n{transform-origin:32px 34px;transform:rotate(var(--a,0deg))}`,
+    burst: { shape: dot(0, 0, 3, 'fill="#a9761f"'), count: 12, reach: 52, life: 650, fall: 0 },
+  },
+];
+
+/**
+ * The whole cursor. Self-contained on purpose: "Copy code" ships this function's own source,
+ * so it must not read anything outside its arguments.
+ */
+export function mountCursor(host: HTMLElement, spec: CursorSpec) {
+  const NS = "http://www.w3.org/2000/svg";
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const layer = document.createElement("div");
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.cssText = "position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:50;color:" + spec.color;
+  const root = layer.attachShadow({ mode: "open" });
+  const trail = document.createElementNS(NS, "svg");
+  trail.style.cssText = "position:absolute;inset:0;width:100%;height:100%;overflow:visible";
+  const head = document.createElement("div");
+  head.style.cssText = "position:absolute;left:0;top:0;width:64px;height:64px;opacity:0;transition:opacity .2s;filter:drop-shadow(0 4px 5px rgba(0,0,0,.18));transform-origin:" + spec.tip[0] + "px " + spec.tip[1] + "px";
+  head.innerHTML = '<svg width="64" height="64" viewBox="0 0 64 64" overflow="visible">' + spec.svg + "</svg>";
+  const halo = document.createElement("span");
+  halo.style.cssText = "position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;opacity:0;transition:opacity .25s";
+  const style = document.createElement("style");
+  style.textContent = (spec.css || "") + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
+  root.append(style, trail, halo, head);
+  host.append(layer);
+
+  const ribbons = spec.tail
+    ? [spec.color, spec.tail.core].filter(Boolean).map((fill) => {
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("fill", fill as string);
+        path.setAttribute("opacity", String(spec.tail!.alpha ?? 0.75));
+        trail.append(path);
+        return path;
+      })
+    : [];
+
+  // A short-lived shape that flies from (px,py) by (dx,dy), then removes itself.
+  let live = 0;
+  const fling = (shape: string, px: number, py: number, dx: number, dy: number, life: number, grow: number, spin: number, fall: number) => {
+    if (still || live > 90) return;
+    live++;
+    const bit = document.createElement("span");
+    bit.style.cssText = "position:absolute;left:-10px;top:-10px;width:20px;height:20px";
+    bit.innerHTML = '<svg width="20" height="20" viewBox="-10 -10 20 20" overflow="visible">' + shape + "</svg>";
+    root.insertBefore(bit, head);
+    const to = (k: number, drop: number) => "translate(" + (px + dx * k) + "px," + (py + dy * k + fall * drop) + "px) rotate(" + spin * k + "deg) scale(" + (1 + (grow - 1) * k) + ")";
+    bit.animate(
+      [{ transform: to(0, 0), opacity: 1 }, { transform: to(0.7, 0.3), opacity: 0.85, offset: 0.55 }, { transform: to(1, 1), opacity: 0 }],
+      { duration: life, easing: "cubic-bezier(.2,.6,.4,1)" },
+    ).onfinish = () => { bit.remove(); live--; };
+  };
+  const shed = () => {
+    const e = spec.emit!;
+    const j = () => (Math.random() - 0.5) * e.jitter;
+    fling(e.shape, x + j() * 0.5, y + j() * 0.5, e.drift[0] + j(), e.drift[1] + j(), e.life * (0.7 + Math.random() * 0.6), e.grow, (e.spin || 0) * (Math.random() - 0.5) * 2, 0);
+  };
+
+  let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, angle = 0, swing = 0, swingV = 0, size = 1;
+  let travelled = 0, rested = 0, seen = false, down = false, over = false, frame = 0, last = 0, spare = 0;
+  let points: [number, number][] = [];
+
+  const step = () => {
+    const ox = x, oy = y;
+    if (still) { x = tx; y = ty; vx = vy = 0; }
+    else {
+      vx = (vx + (tx - x) * spec.spring[0]) * spec.spring[1];
+      vy = (vy + (ty - y) * spec.spring[0]) * spec.spring[1];
+      x += vx;
+      y += vy;
+    }
+    const speed = Math.hypot(x - ox, y - oy);
+    if (spec.turn && speed > 0.6) {
+      const want = (Math.atan2(y - oy, x - ox) * 180) / Math.PI;
+      angle += ((((want - angle) % 360) + 540) % 360 - 180) * 0.16;
+    }
+    // swing is its own loose spring, so it overshoots and settles
+    swingV = (swingV + (Math.max(-38, Math.min(38, (x - ox) * (spec.lean || 0))) - swing) * 0.09) * 0.82;
+    swing += swingV;
+    size += ((down ? 0.74 : over ? 1.3 : 1) - size) * 0.22;
+
+    if (spec.tail && !still) {
+      points.push([x, y]);
+      points = points.slice(-spec.tail.length);
+    }
+    if (spec.emit && seen) {
+      travelled += speed;
+      rested = speed < 0.4 ? rested + 1000 / 60 : 0;
+      if (spec.emit.gap && travelled > spec.emit.gap) { travelled = 0; shed(); }
+      if (spec.emit.idle && rested > spec.emit.idle) { rested = 0; shed(); }
+    }
+  };
+
+  const draw = () => {
+    const speed = Math.hypot(vx, vy);
+    const s = still ? 0 : Math.min(speed / 60, 0.45) * (spec.stretch || 0);
+    const heading = speed > 0.5 ? Math.atan2(vy, vx) : 0;
+    const turn = spec.turn === "whole" ? angle : 0;
+    head.style.setProperty("--a", angle + "deg");
+    head.style.transform =
+      "translate(" + (x - spec.tip[0]) + "px," + (y - spec.tip[1]) + "px)" +
+      " rotate(" + heading + "rad) scale(" + (1 + s) + "," + (1 - s * 0.6) + ") rotate(" + -heading + "rad)" +
+      " rotate(" + (turn + (still ? 0 : swing)) + "deg) scale(" + size + ")";
+    halo.style.transform = "translate(" + (x - 26) + "px," + (y - 26) + "px) scale(" + (over ? 1 : 0.4) + ")";
+    halo.style.opacity = over && seen ? "0.5" : "0";
+
+    ribbons.forEach((path, n) => {
+      const wide = spec.tail!.width * (n ? 0.45 : 1);
+      const left: string[] = [], right: string[] = [];
+      points.forEach((p, i) => {
+        const q = points[Math.min(i + 1, points.length - 1)], o = points[Math.max(i - 1, 0)];
+        const len = Math.hypot(q[0] - o[0], q[1] - o[1]) || 1;
+        const half = wide * (i / points.length) ** 1.3;
+        const nx = (-(q[1] - o[1]) / len) * half, ny = ((q[0] - o[0]) / len) * half;
+        left.push((p[0] + nx).toFixed(1) + " " + (p[1] + ny).toFixed(1));
+        right.unshift((p[0] - nx).toFixed(1) + " " + (p[1] - ny).toFixed(1));
+      });
+      path.setAttribute("d", points.length > 2 ? "M" + left.concat(right).join("L") + "Z" : "");
+    });
+  };
+
+  // fixed 60Hz physics, so 120Hz screens do not run twice as fast
+  const tick = (now: number) => {
+    spare = Math.min(spare + now - (last || now), 100);
+    last = now;
+    while (spare >= 1000 / 60) { step(); spare -= 1000 / 60; }
+    draw();
+    frame = requestAnimationFrame(tick);
+  };
+
+  const at = (e: PointerEvent) => {
+    const box = host.getBoundingClientRect();
+    tx = e.clientX - box.left;
+    ty = e.clientY - box.top;
+    over = !!(e.target as Element).closest("button,a,input,[data-hover]");
+    if (!seen) { x = tx; y = ty; seen = true; }
+    head.style.opacity = "1";
+  };
+  const press = (e: PointerEvent) => {
+    at(e);
+    down = true;
+    const b = spec.burst;
+    if (b) for (let i = 0; i < b.count; i++) {
+      const a = (i / b.count) * Math.PI * 2 + Math.random() * 0.5, r = b.reach * (0.55 + Math.random() * 0.6);
+      fling(b.shape, tx, ty, Math.cos(a) * r, Math.sin(a) * r, b.life * (0.7 + Math.random() * 0.5), 0.4, Math.random() * 360, b.fall);
+    }
+    if (still) return;
+    const ring = document.createElement("span");
+    ring.style.cssText = "position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;left:" + (tx - 22) + "px;top:" + (ty - 22) + "px";
+    root.insertBefore(ring, head);
+    ring.animate([{ transform: "scale(.2)", opacity: 0.8 }, { transform: "scale(1.9)", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.2,.7,.2,1)" }).onfinish = () => ring.remove();
+    if (!spec.mark) return;
+    const mark = document.createElement("span");
+    mark.style.cssText = "position:absolute;width:64px;height:64px;left:" + (tx - 32) + "px;top:" + (ty - 32) + "px";
+    mark.innerHTML = '<svg width="64" height="64" viewBox="0 0 64 64" overflow="visible">' + spec.mark + "</svg>";
+    root.insertBefore(mark, trail);
+    const lean = (Math.random() - 0.5) * 24;
+    mark.animate(
+      [{ transform: "rotate(" + lean + "deg) scale(1.5)", opacity: 0 }, { transform: "rotate(" + lean + "deg) scale(1)", opacity: 1, offset: 0.06 }, { transform: "rotate(" + lean + "deg) scale(1)", opacity: 1, offset: 0.75 }, { transform: "rotate(" + lean + "deg) scale(1)", opacity: 0 }],
+      { duration: 2600 },
+    ).onfinish = () => mark.remove();
+  };
+  const release = () => { down = false; };
+  const leave = () => { head.style.opacity = "0"; seen = false; over = false; points = []; };
+
+  const hide = document.createElement("style");
+  host.setAttribute("data-cursor-host", "");
+  hide.textContent = "@media (pointer:fine){[data-cursor-host],[data-cursor-host] *{cursor:none!important}}";
+  host.append(hide);
+  host.addEventListener("pointermove", at);
+  host.addEventListener("pointerdown", press);
+  host.addEventListener("pointerleave", leave);
+  window.addEventListener("pointerup", release);
+  frame = requestAnimationFrame(tick);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    host.removeEventListener("pointermove", at);
+    host.removeEventListener("pointerdown", press);
+    host.removeEventListener("pointerleave", leave);
+    window.removeEventListener("pointerup", release);
+    host.removeAttribute("data-cursor-host");
+    hide.remove();
+    layer.remove();
+  };
+}
+
+/** A one-file React component for one cursor. */
+// shortcut: copies mountCursor.toString(), so a production build copies minified code; keep the source as a string if this ships outside dev.
+export function cursorCode(spec: CursorSpec) {
+  const name = spec.name.replace(/(^|\s)\w/g, (m) => m.trim().toUpperCase()).replace(/\s/g, "") + "Cursor";
+  return `// @ts-nocheck
+"use client";
+
+import { useEffect, useRef } from "react";
+
+const SPEC = ${JSON.stringify(spec, null, 2)};
+
+${mountCursor.toString()}
+
+export function ${name}({ children, className, color = SPEC.color }) {
+  const ref = useRef(null);
+  useEffect(() => ${mountCursor.name}(ref.current, { ...SPEC, color }), [color]);
+  return (
+    <div ref={ref} className={className} style={{ position: "relative" }}>
+      {children}
+    </div>
+  );
+}
+`;
+}
+
+function Icon({ spec }: { spec: CursorSpec }) {
+  // Shadow root keeps each cursor's keyframes and class names from colliding.
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const host = ref.current!;
+    const root = host.shadowRoot ?? host.attachShadow({ mode: "open" });
+    root.innerHTML = `<style>${spec.css ?? ""}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><svg width="34" height="34" viewBox="0 0 64 64">${spec.svg}</svg>`;
+  }, [spec]);
+  return <span ref={ref} aria-hidden style={{ color: spec.color }} className="block size-[34px] shrink-0" />;
+}
+
+export type AtomCursorKitProps = {
+  cursors?: CursorSpec[];
+  title?: string;
+  className?: string;
+};
+
+export function AtomCursorKit({ cursors = CURSORS, title = "Cursor kit", className }: AtomCursorKitProps) {
+  const [picked, setPicked] = useState(cursors[0].id);
+  const [status, setStatus] = useState("");
+  const [presses, setPresses] = useState(0);
+  const stage = useRef<HTMLDivElement>(null);
+  const spec = cursors.find((c) => c.id === picked) ?? cursors[0];
+
+  useEffect(() => mountCursor(stage.current!, spec), [spec]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(cursorCode(spec));
+      setStatus(`${spec.name} code copied`);
+    } catch {
+      setStatus("Copy was blocked by the browser");
+    }
+  };
+
+  return (
+    <div className={cn("flex h-[100svh] min-h-[560px] w-full flex-col-reverse bg-white text-[#111827] md:flex-row", className)}>
+      <aside className="shrink-0 border-t border-black/10 md:w-72 md:overflow-y-auto md:border-r md:border-t-0">
+        <h2 className="hidden px-5 pb-3 pt-6 text-lg font-semibold tracking-tight md:block">{title}</h2>
+        <div role="radiogroup" aria-label={title} className="flex gap-1 overflow-x-auto p-2 md:flex-col md:overflow-visible">
+          {cursors.map((c) => (
+            <button
+              key={c.id}
+              role="radio"
+              aria-checked={c.id === picked}
+              onClick={() => { setPicked(c.id); setStatus(""); }}
+              className={cn(
+                "flex shrink-0 flex-col items-center gap-1 rounded-xl px-3 py-2 text-center transition-colors focus-visible:outline-2 focus-visible:outline-[#1c4ed8] md:flex-row md:gap-4 md:text-left",
+                c.id === picked ? "bg-[#111827]/[0.07]" : "hover:bg-[#111827]/[0.03]",
+              )}
+            >
+              <Icon spec={c} />
+              <span>
+                <span className="block whitespace-nowrap text-xs font-medium md:text-sm">{c.name}</span>
+                <span className="hidden text-xs text-[#111827]/60 md:block">{c.note}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </aside>
+
+      <div className="flex min-h-0 flex-1 flex-col">
+        <header className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">{spec.name}</h1>
+            <p aria-live="polite" className="text-sm text-[#111827]/60">{status || spec.note}</p>
+          </div>
+          <button onClick={copy} className="shrink-0 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-medium text-white transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1c4ed8]">
+            Copy code
+          </button>
+        </header>
+        <div ref={stage} className="relative mx-3 mb-3 flex flex-1 select-none flex-col items-center justify-center gap-10 overflow-hidden rounded-2xl bg-[#f6f5f1] bg-[radial-gradient(#11182722_1px,transparent_1px)] bg-[size:22px_22px] px-6 text-center [touch-action:none] sm:mx-5 sm:mb-5">
+          <p className="max-w-md text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl">Move around. Click anything.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button onClick={() => setPresses((n) => n + 1)} className="rounded-full border border-black/15 bg-white px-6 py-3 text-sm font-medium transition-transform hover:-translate-y-0.5">
+              Pressed {presses} times
+            </button>
+            <span className="rounded-full border border-dashed border-black/25 px-6 py-3 text-sm">Draw a circle round me</span>
+          </div>
+          <div className="grid w-full max-w-lg grid-cols-3 gap-3">
+            {["Hover", "Click", "Rest"].map((word) => (
+              <div key={word} data-hover={word === "Rest" ? undefined : ""} className="rounded-2xl border border-black/10 bg-white py-7 text-sm font-medium transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(17,24,39,.1)]">
+                {word}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"atom-cursor-kit","name":"Atom Cursor Kit","theme":"light","component":"$14","demo":"import { AtomCursorKit } from \"./component\";\n\nexport default function Demo() {\n  return <AtomCursorKit />;\n}\n","assets":[]}],["$L15","$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"atom-cursor-kit","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+24:I[97367,["$4"],"OutletBoundary"]
+15:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+16:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+17:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+18:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+19:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+23:true
+9:300
+25:null
+9:C
+7:"$undefined"
+22:"$undefined"
+1b:"$undefined"

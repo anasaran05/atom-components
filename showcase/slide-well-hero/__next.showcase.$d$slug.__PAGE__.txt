@@ -1,0 +1,500 @@
+3:"$Sreact.fragment"
+4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
+c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
+d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
+e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
+f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
+10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
+11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
+12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
+13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
+1d:"ViewportBoundary"
+1e:I[97367,["$4"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$4"],"$1f"]
+21:"$Sreact.suspense"
+22:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+14:T4666,"use client";
+
+import * as React from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion, useSpring } from "motion/react";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type WellSlide = { src: string; title: string; caption?: string };
+
+export interface SlideWellHeroProps extends React.ComponentProps<"section"> {
+  slides: WellSlide[];
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  /** Idle spin, in degrees per second. */
+  speed?: number;
+  /** How far the paper ripples, in px. 0 keeps it still. */
+  wave?: number;
+  /** How far the well leans toward the pointer, in degrees. */
+  tilt?: number;
+  /** Colour of the light the figure stands in. */
+  glow?: string;
+  /** What stands in the light. Defaults to a small figure. */
+  figure?: React.ReactNode;
+}
+
+// Rings from the rim down to the floor: radius (share of the well), depth, panels, how much of the ring they fill.
+const RINGS = [
+  { r: 1, z: 140, count: 5, fill: 0.56, lean: 58 },
+  { r: 0.8, z: -140, count: 6, fill: 0.56, lean: 62 },
+  { r: 0.62, z: -380, count: 7, fill: 0.54, lean: 68 },
+  { r: 0.47, z: -560, count: 8, fill: 0.5, lean: 74 },
+];
+const STRIPS = 10; // vertical strips per panel: enough for the paper to bend smoothly
+const FLOOR_Z = -660;
+
+export function SlideWellHero({
+  slides,
+  eyebrow,
+  title,
+  description,
+  primaryCta,
+  secondaryCta,
+  speed = 4,
+  wave = 7,
+  tilt = 5,
+  glow = "oklch(0.7 0.13 245)",
+  figure,
+  className,
+  ...props
+}: SlideWellHeroProps) {
+  const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLElement>(null);
+  const ringRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const inView = useInView(ref);
+  const [well, setWell] = React.useState(560);
+  const [picked, setPicked] = React.useState(0);
+  const held = React.useRef(false); // a panel is hovered or focused: let it stand still
+  const drag = React.useRef<{ angle: number; t: number; moved: number } | null>(null);
+  const spin = React.useRef({ angle: 0, boost: 0 });
+  const rx = useSpring(0, { stiffness: 120, damping: 24 });
+  const ry = useSpring(0, { stiffness: 120, damping: 24 });
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      setWell(Math.max(320, Math.min(640, Math.max(width, height) * 0.42)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Spin: neighbouring rings turn opposite ways, inner ones a little faster.
+  React.useEffect(() => {
+    const paint = () =>
+      ringRefs.current.forEach((ring, i) => {
+        if (ring) ring.style.transform = `rotateZ(${spin.current.angle * (i % 2 ? -1 : 1) * (1 + i * 0.15)}deg)`;
+      });
+    paint();
+    if (reduce || !inView) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const s = spin.current;
+      if (!drag.current) {
+        s.angle += ((held.current ? 0 : speed) + s.boost) * dt;
+        s.boost *= Math.exp(-dt * 1.6);
+      }
+      paint();
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [reduce, inView, speed]);
+
+  // Ripple: each strip breathes along its own normal, a little later than its neighbour, so a wave runs across the paper.
+  React.useEffect(() => {
+    const root = ref.current;
+    if (!root || reduce || !wave) return;
+    const anims = [...root.querySelectorAll<HTMLElement>("[data-wave]")].map((el) =>
+      el.animate([{ transform: `translateZ(${-wave}px)` }, { transform: `translateZ(${wave}px)` }], {
+        duration: 2600,
+        delay: -Number(el.dataset.wave),
+        direction: "alternate",
+        easing: "ease-in-out",
+        iterations: Infinity,
+      }),
+    );
+    if (!inView) anims.forEach((a) => a.pause());
+    return () => anims.forEach((a) => a.cancel());
+  }, [reduce, wave, inView, well, slides.length]);
+
+  const pointerAngle = (e: React.PointerEvent) => {
+    const r = ref.current!.getBoundingClientRect();
+    return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI;
+  };
+  const onDown = (e: React.PointerEvent) => {
+    if (reduce || e.button !== 0) return;
+    drag.current = { angle: pointerAngle(e), t: performance.now(), moved: 0 };
+  };
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (!reduce) {
+      ry.set(((e.clientX - r.left) / r.width - 0.5) * tilt * 2);
+      rx.set(-((e.clientY - r.top) / r.height - 0.5) * tilt * 2);
+    }
+    const d = drag.current;
+    if (!d) return;
+    const a = pointerAngle(e);
+    const delta = ((a - d.angle + 540) % 360) - 180;
+    if (d.moved === 0 && Math.abs(delta) > 1.5) e.currentTarget.setPointerCapture(e.pointerId);
+    const now = performance.now();
+    spin.current.angle += delta;
+    spin.current.boost = Math.max(-240, Math.min(240, (delta / Math.max(8, now - d.t)) * 1000));
+    d.moved += Math.abs(delta);
+    d.angle = a;
+    d.t = now;
+  };
+  const onUp = () => {
+    // A drag that went far enough is not a click on the panel under it.
+    if (drag.current && drag.current.moved < 3) drag.current = null;
+    else setTimeout(() => (drag.current = null));
+  };
+
+  const current = slides[picked];
+  let panelNo = 0;
+
+  return (
+    <section
+      ref={ref}
+      className={cn(
+        "relative isolate min-h-[44rem] w-full cursor-grab touch-pan-y select-none overflow-hidden bg-background text-foreground active:cursor-grabbing",
+        className,
+      )}
+      style={{ perspective: 900 }}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
+      onPointerLeave={() => {
+        rx.set(0);
+        ry.set(0);
+      }}
+      {...props}
+    >
+      <motion.div
+        className="absolute left-1/2 top-1/2 h-0 w-0"
+        style={{ transformStyle: "preserve-3d", rotateX: rx, rotateY: ry }}
+      >
+        {/* The floor: a pool of light, the picked photo faintly in it, and someone standing there */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute"
+          style={{ width: 0, height: 0, transform: `translateZ(${FLOOR_Z}px)`, transformStyle: "preserve-3d" }}
+        >
+          <div
+            className="absolute rounded-full"
+            style={{
+              width: well * 1.3,
+              height: well * 1.3,
+              left: -well * 0.65,
+              top: -well * 0.65,
+              background: `radial-gradient(closest-side, color-mix(in oklab, ${glow} 75%, white) 0%, color-mix(in oklab, ${glow} 45%, transparent) 38%, transparent 100%)`,
+            }}
+          />
+          <div
+            className="absolute overflow-hidden rounded-full mix-blend-overlay"
+            style={{
+              width: well,
+              height: well,
+              left: -well / 2,
+              top: -well / 2,
+              maskImage: "radial-gradient(closest-side, black 20%, transparent)",
+            }}
+          >
+            <AnimatePresence initial={false}>
+              <motion.img
+                key={current?.src}
+                src={current?.src}
+                alt=""
+                draggable={false}
+                className="absolute inset-0 h-full w-full object-cover"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.55 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8 }}
+              />
+            </AnimatePresence>
+          </div>
+          <div className="absolute -translate-x-1/2 -translate-y-[78%]" style={{ width: well * 0.13 }}>
+            {figure ?? <Figure glow={glow} />}
+          </div>
+        </div>
+
+        {RINGS.map((ring, ri) => {
+          const r = well * ring.r;
+          const slot = 360 / ring.count;
+          return (
+            <div
+              key={ri}
+              ref={(el) => {
+                ringRefs.current[ri] = el;
+              }}
+              className="absolute left-0 top-0"
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              {Array.from({ length: ring.count }, (_, ci) => {
+                const p = panelNo++;
+                const si = (p * 5) % slides.length;
+                const slide = slides[si];
+                const focusable = p < slides.length;
+                // Each panel a little different in size and height, so the rings read as loose sheets, not a wall.
+                const size = 0.86 + ((p * 7) % 5) * 0.06;
+                const w = ((2 * Math.PI * r) / ring.count) * ring.fill * size;
+                const h = w * 0.62;
+                const z = ring.z + (((p * 3) % 5) - 2) * 22;
+                const sw = w / STRIPS;
+                const step = (sw / r) * (180 / Math.PI);
+                const a0 = (ci + (ri % 2) * 0.5) * slot - ((STRIPS - 1) / 2) * step;
+                return (
+                  <button
+                    key={ci}
+                    type="button"
+                    tabIndex={focusable ? 0 : -1}
+                    aria-hidden={focusable ? undefined : true}
+                    aria-label={focusable ? `Show ${slide.title}` : undefined}
+                    aria-pressed={focusable ? si === picked : undefined}
+                    onClick={() => !drag.current && setPicked(si)}
+                    onPointerEnter={() => (held.current = true)}
+                    onPointerLeave={() => (held.current = false)}
+                    onFocus={() => (held.current = true)}
+                    onBlur={() => (held.current = false)}
+                    className="group absolute left-0 top-0 block h-0 w-0 cursor-pointer outline-none"
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    {Array.from({ length: STRIPS }, (_, k) => {
+                      const shade = (i: number) => 0.04 + (Math.abs(i - STRIPS / 2) / (STRIPS / 2)) ** 2 * 0.32;
+                      return (
+                        <span
+                          key={k}
+                          className="absolute block"
+                          style={{
+                            width: sw + 8, // overlap neighbours so the bend shows no seams
+                            height: h,
+                            left: -sw / 2 - 4,
+                            top: -h,
+                            transformOrigin: "50% 100%",
+                            transformStyle: "preserve-3d",
+                            // Stand the strip on its ring, lean it out like a funnel, face the middle.
+                            transform: `translateZ(${z}px) rotateZ(${a0 + k * step}deg) translateY(${-r}px) rotateX(${-ring.lean}deg)`,
+                          }}
+                        >
+                          <span
+                            className="absolute inset-0 block transition-transform duration-500 ease-out group-hover:[transform:translateZ(34px)] group-focus-visible:[transform:translateZ(34px)]"
+                            style={{ transformStyle: "preserve-3d" }}
+                          >
+                            <span
+                              data-wave={k * 110 + p * 410}
+                              className={cn(
+                                "absolute inset-0 block",
+                                k === 0 && "rounded-l-[3px]",
+                                k === STRIPS - 1 && "rounded-r-[3px]",
+                              )}
+                              style={{
+                                backgroundImage: `url(${slide.src})`,
+                                backgroundSize: `${w}px ${h}px`,
+                                backgroundPosition: `${4 - k * sw}px 0`,
+                                backgroundRepeat: "no-repeat",
+                              }}
+                            >
+                              {/* The bend catches less light toward its edges */}
+                              <span
+                                className="absolute inset-0 block"
+                                style={{ background: `linear-gradient(90deg, rgb(0 0 0 / ${shade(k)}), rgb(0 0 0 / ${shade(k + 1)}))` }}
+                              />
+                              {/* Deeper rings sink into the dark until you reach for them */}
+                              <span
+                                className="absolute inset-0 block bg-background transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0"
+                                style={{ opacity: ri * 0.14 }}
+                              />
+                              <span className="absolute inset-0 hidden bg-white/15 group-focus-visible:block" />
+                            </span>
+                          </span>
+                        </span>
+                      );
+                    })}
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })}
+      </motion.div>
+
+      {/* Keep the corner with the copy calm */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(70% 60% at 0% 0%, var(--background) 25%, color-mix(in oklab, var(--background) 60%, transparent) 55%, transparent 80%)",
+        }}
+      />
+
+      <div className="pointer-events-none absolute left-0 top-0 z-10 max-w-md p-6 pt-8 md:p-12">
+        <div className="pointer-events-auto">
+          {eyebrow && (
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">{eyebrow}</p>
+          )}
+          <h1 className="text-balance text-3xl font-semibold tracking-tight md:text-5xl md:leading-[1.04]">{title}</h1>
+          {description && <p className="mt-4 text-pretty text-sm text-muted-foreground md:text-base">{description}</p>}
+          {(primaryCta || secondaryCta) && (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {primaryCta && (
+                <a
+                  href={primaryCta.href}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {primaryCta.label}
+                  <ArrowRight className="size-4" aria-hidden />
+                </a>
+              )}
+              {secondaryCta && (
+                <a
+                  href={secondaryCta.href}
+                  className="inline-flex items-center rounded-full border border-border bg-background/60 px-5 py-2.5 text-sm font-medium backdrop-blur transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {secondaryCta.label}
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* What the light is showing (space reserved, so no shift) */}
+      <div className="pointer-events-none absolute bottom-6 left-1/2 z-10 h-14 w-80 -translate-x-1/2 text-center" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={picked}
+            initial={{ opacity: 0, y: reduce ? 0 : 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+            transition={{ duration: 0.25 }}
+            className="rounded-2xl bg-background/75 px-4 py-1.5 backdrop-blur"
+          >
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+              In the light · <span className="tabular-nums">{String(picked + 1).padStart(2, "0")}</span>
+            </p>
+            <p className="mt-1 text-sm font-medium">{current?.caption ?? current?.title}</p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
+/** A person in a long coat seen from high above, lit from the floor. */
+function Figure({ glow }: { glow: string }) {
+  return (
+    <svg viewBox="0 0 60 150" className="block h-auto w-full overflow-visible">
+      <defs>
+        <linearGradient id="swh-rim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor={glow} stopOpacity="0.55" />
+          <stop offset="0.35" stopColor="#0c0e13" stopOpacity="0" />
+        </linearGradient>
+        <filter id="swh-soft">
+          <feGaussianBlur stdDeviation="3" />
+        </filter>
+      </defs>
+      {/* Long shadow thrown away from the light */}
+      <path d="M22 138 Q30 150 34 190 L46 190 Q42 150 40 138 Z" fill="#05070b" opacity="0.45" filter="url(#swh-soft)" />
+      <ellipse cx="31" cy="139" rx="14" ry="4" fill="#05070b" opacity="0.6" filter="url(#swh-soft)" />
+      <g fill="#0c0e13">
+        {/* legs */}
+        <path d="M24 108 L23 138 L28 139 L30 110 Z" />
+        <path d="M32 110 L34 139 L39 138 L37 108 Z" />
+        {/* coat */}
+        <path d="M18 38 Q30 30 42 38 L46 82 Q47 104 40 114 L20 114 Q13 104 14 82 Z" />
+        {/* arms */}
+        <path d="M17 40 Q11 62 13 92 L17 93 Q17 66 21 46 Z" />
+        <path d="M43 40 Q49 62 47 92 L43 93 Q43 66 39 46 Z" />
+        {/* head and collar */}
+        <ellipse cx="30" cy="24" rx="8.5" ry="10" />
+        <path d="M24 33 Q30 39 36 33 L37 38 Q30 42 23 38 Z" />
+      </g>
+      {/* Rim light from the floor on one side */}
+      <g fill="url(#swh-rim)">
+        <path d="M18 38 Q30 30 42 38 L46 82 Q47 104 40 114 L20 114 Q13 104 14 82 Z" />
+        <ellipse cx="30" cy="24" rx="8.5" ry="10" />
+        <path d="M17 40 Q11 62 13 92 L17 93 Q17 66 21 46 Z" />
+      </g>
+    </svg>
+  );
+}
+15:T84d,import { SlideWellHero } from "./component";
+
+// Photos from Unsplash (free to use under the Unsplash License).
+const photos: [string, string, string][] = [
+  ["photo-1476514525535-07fb3b4ae5f1", "Lago di Braies", "Lago di Braies, Dolomites · Roll 14"],
+  ["photo-1501785888041-af3ef285b470", "Boats at dawn", "Three boats at first light · Roll 3"],
+  ["photo-1526392060635-9d6019884377", "Machu Picchu", "Machu Picchu in the cloud · Roll 22"],
+  ["photo-1469474968028-56623f02e42e", "Sun rays", "Sun breaking over the ridge · Roll 9"],
+  ["photo-1494783367193-149034c05e8f", "Open road", "The road toward the mountains · Roll 17"],
+  ["photo-1459213599465-03ab6a4d5931", "Snow valley", "Valley below the snow line · Roll 30"],
+  ["photo-1433838552652-f9a46b332c40", "Balloons", "Balloons over Cappadocia · Roll 6"],
+  ["photo-1768409234914-96f61529b7e2", "Cabin road", "A cabin at the bend in the road · Roll 11"],
+  ["photo-1779437651162-f1e4d269dd63", "Karst river", "Karst peaks and the river village · Roll 25"],
+  ["photo-1677853561400-fe80b546d75c", "Shoreline", "Alone on the shoreline · Roll 2"],
+  ["photo-1787948258021-8789a360b584", "Valley path", "Gravel path through the green valley · Roll 19"],
+  ["photo-1789888697101-995df6e36e64", "Pine pass", "Winding pass through the pines · Roll 28"],
+  ["photo-1712330138676-60e86456c218", "Summit view", "Looking back from the summit · Roll 31"],
+  ["photo-1673313649330-705bfae0a0ee", "Green lake", "The lake under the green hills · Roll 8"],
+];
+
+const slides = photos.map(([id, title, caption]) => ({
+  src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=720&q=70`,
+  title,
+  caption,
+}));
+
+export default function Demo() {
+  return (
+    <SlideWellHero
+      className="min-h-screen"
+      eyebrow="Film archive"
+      title="Every roll you've shot, in one place."
+      description="Scan your slides once. Spin through forty years of trips, then step into the one you want."
+      primaryCta={{ label: "Start your archive", href: "#" }}
+      secondaryCta={{ label: "How scanning works", href: "#" }}
+      slides={slides}
+    />
+  );
+}
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"slide-well-hero","name":"Slide Well Hero","theme":"dark","component":"$14","demo":"$15","assets":[]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"slide-well-hero","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"jFH1fQ9kNqd-UNBAnMtyE"}
+25:I[97367,["$4"],"OutletBoundary"]
+16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
+17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
+18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
+19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
+1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+24:true
+9:300
+26:null
+9:C
+7:"$undefined"
+23:"$undefined"
+1c:"$undefined"
