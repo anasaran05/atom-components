@@ -2,160 +2,31 @@
 4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
-c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
-d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
-e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
-f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
-10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
-11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
-12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
-13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
-1d:"ViewportBoundary"
-1e:I[97367,["$4"],"$1d"]
-1f:"MetadataBoundary"
-20:I[97367,["$4"],"$1f"]
-21:"$Sreact.suspense"
-22:I[27201,["$4"],"IconMark"]
+b:"/atom-components/_next/static/chunks/3guqm8cp9ysir.js"
+c:"/atom-components/_next/static/chunks/2fh53_shipjn7.js"
+d:"/atom-components/_next/static/chunks/03ifhhw28ad9o.js"
+e:"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js"
+f:"/atom-components/_next/static/chunks/2ty-s_s03-13o.js"
+10:"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js"
+11:I[77340,["$4","$b","$c","$d","$e","$f","$10"],"Viewer"]
+12:I[97367,["$4"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$4"],"$18"]
+1a:I[27201,["$4"],"IconMark"]
 8:X
 8:C
 9:X
-14:T12bf,"use client";
-
-import { useId, useRef, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { cn } from "@/lib/utils";
-
-export type FooterColumn = { title: string; links: { label: string; href?: string }[] };
-
-export type AtomMeadowFooterProps = {
-  brand: string;
-  /** The word cut out of the colour band, so the painting shows through it. */
-  word: string;
-  line: string;
-  columns: FooterColumn[];
-  legal: string;
-  /** The far layer. */
-  landscape: string;
-  /** The near layer: a cut-out with a transparent background. */
-  figure: string;
-  accent?: string;
-  className?: string;
-};
-
-/** A painted parallax footer: far valley, a band with the word cut through it, and a figure up close. */
-export function AtomMeadowFooter({ brand, word, line, columns, legal, landscape, figure, accent = "#e8552b", className }: AtomMeadowFooterProps) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const mask = useId();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 45, damping: 22 });
-  const spring = { stiffness: 40, damping: 18 };
-  const px = useSpring(useMotionValue(0), spring); // pointer, -0.5..0.5
-  const py = useSpring(useMotionValue(0), spring);
-
-  // each layer travels its own distance with the scroll and leans by its own amount with the pointer
-  const useLayer = (from: number, lean: number, m: MotionValue<number> = p) => ({
-    y: useTransform([m, py], ([s, my]: number[]) => (reduce ? 0 : (1 - s) * from + my * lean)),
-    x: useTransform(px, (mx) => (reduce ? 0 : mx * lean)),
-  });
-  const far = useLayer(-160, -18);
-  const mid = useLayer(120, -6);
-  const near = useLayer(340, 34);
-
-  function lean(e: PointerEvent<HTMLDivElement>) {
-    const b = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - b.left) / b.width - 0.5);
-    py.set((e.clientY - b.top) / b.height - 0.5);
-  }
-
-  return (
-    <footer ref={ref} className={cn("relative flex min-h-svh flex-col overflow-hidden bg-[#1c140c] text-white", className)}>
-      <div onPointerMove={lean} onPointerLeave={() => (px.set(0), py.set(0))} className="relative min-h-[88svh] flex-1 overflow-hidden">
-        <motion.img src={landscape} alt="" style={far} className="absolute -inset-[6%] h-[112%] w-[112%] max-w-none object-cover" />
-
-        <motion.svg role="img" aria-label={word} style={mid} viewBox="0 0 1000 340" className="absolute -left-[3%] -top-2 w-[106%] overflow-visible">
-          <mask id={mask}>
-            <rect width="1000" height="340" fill="white" />
-            <text x="45" y="305" textLength="910" lengthAdjust="spacingAndGlyphs" fill="black" style={{ font: "900 385px Impact, 'Haettenschweiler', 'Arial Narrow', sans-serif" }}>{word}</text>
-          </mask>
-          <rect width="1000" height="340" fill={accent} mask={`url(#${mask})`} />
-          {/* keeps the top edge solid while the band is still travelling */}
-          <rect y="-400" width="1000" height="401" fill={accent} />
-        </motion.svg>
-
-        <motion.div aria-hidden style={near} className="pointer-events-none absolute -bottom-6 left-[-4%] w-[min(88%,980px)] max-sm:w-[130%]">
-          <img src={figure} alt="" className="block w-full [mask-image:linear-gradient(to_right,black_78%,transparent)]" />
-        </motion.div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(transparent,#1c140c)]" />
-        <p className="pointer-events-none absolute right-6 top-1/2 max-w-[14rem] text-right text-sm font-bold uppercase leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,.8)] sm:right-12 sm:text-lg">{line}</p>
-      </div>
-
-      <div className="relative flex flex-col justify-between gap-10 px-6 py-10 sm:px-12 md:flex-row">
-        <div>
-          <p className="text-2xl font-black uppercase tracking-tight">{brand}</p>
-          <p className="mt-2 text-xs text-white/70">{legal}</p>
-        </div>
-        <div className="grid grid-cols-3 gap-6 text-sm sm:gap-16">
-          {columns.map((c) => (
-            <nav key={c.title} aria-label={c.title}>
-              <h2 className="text-xs font-bold uppercase" style={{ color: accent }}>{c.title}</h2>
-              <ul className="mt-3 space-y-2">
-                {c.links.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href ?? "#"} className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{l.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-      </div>
-    </footer>
-  );
-}
-15:T457,"use client";
-
-import { AtomMeadowFooter } from "./component";
-
-export default function Demo() {
-  return (
-    <div>
-      <div className="flex min-h-[70svh] flex-col items-center justify-end gap-3 bg-[#1c140c] text-white pb-10 text-xs uppercase tracking-[0.3em]">
-        Scroll
-        <span aria-hidden className="h-12 w-px animate-pulse bg-current motion-reduce:animate-none" />
-      </div>
-      <AtomMeadowFooter
-        brand="Atom SE Trails"
-        word="ONWARD"
-        line="Walk as far as you like. Rest as long as you need."
-        landscape="/atom-components/library-file/atom-meadow-footer/valley.webp"
-        figure="/atom-components/library-file/atom-meadow-footer/traveller.webp"
-        columns={[
-          { title: "Routes", links: [{ label: "Day walks" }, { label: "Long trails" }, { label: "Maps" }] },
-          { title: "Plan", links: [{ label: "Huts" }, { label: "Packing" }, { label: "Weather" }] },
-          { title: "Join", links: [{ label: "Guides" }, { label: "Journal" }, { label: "Contact" }] },
-        ]}
-        legal="© 2026 Atom SE Trails"
-      />
-    </div>
-  );
-}
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"atom-meadow-footer","name":"Atom Meadow Footer","theme":"dark","component":"$14","demo":"$15","assets":["traveller.webp","valley.webp"]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L11",null,{"slug":"atom-meadow-footer","name":"Atom Meadow Footer","theme":"dark"}],[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js","async":true}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/2ty-s_s03-13o.js","async":true}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"atom-meadow-footer","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"HibqmYVH7iF6ceK1QHbfp"}
-25:I[97367,["$4"],"OutletBoundary"]
-16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
-17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
-18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
-19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
-1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
-1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
-24:true
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Designs: templates and components"}],["$","meta","1",{"name":"description","content":"Website templates and animated React components by Atom SE. Preview them live, then buy."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"iVO1CJSpuK47nu4zJ2i00"}
+14:null
+1c:true
 9:300
-26:null
 9:C
 7:"$undefined"
-23:"$undefined"
-1c:"$undefined"
+1b:"$undefined"
+15:"$undefined"

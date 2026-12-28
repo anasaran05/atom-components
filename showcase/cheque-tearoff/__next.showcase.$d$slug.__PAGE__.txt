@@ -2,158 +2,31 @@
 4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
-c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
-d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
-e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
-f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
-10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
-11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
-12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
-13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
-1c:"ViewportBoundary"
-1d:I[97367,["$4"],"$1c"]
-1e:"MetadataBoundary"
-1f:I[97367,["$4"],"$1e"]
-20:"$Sreact.suspense"
-21:I[27201,["$4"],"IconMark"]
+b:"/atom-components/_next/static/chunks/3guqm8cp9ysir.js"
+c:"/atom-components/_next/static/chunks/2fh53_shipjn7.js"
+d:"/atom-components/_next/static/chunks/03ifhhw28ad9o.js"
+e:"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js"
+f:"/atom-components/_next/static/chunks/2ty-s_s03-13o.js"
+10:"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js"
+11:I[77340,["$4","$b","$c","$d","$e","$f","$10"],"Viewer"]
+12:I[97367,["$4"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$4"],"$18"]
+1a:I[27201,["$4"],"IconMark"]
 8:X
 8:C
 9:X
-14:T14a3,"use client";
-
-import * as React from "react";
-import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
-import { cn } from "@/lib/utils";
-
-export interface ChequeTearoffProps {
-  payee: string;
-  amount: number;
-  currency?: string;
-  memo?: string;
-  date?: string;
-  /** Fires once, the moment the stub is torn off. */
-  onTear: () => void;
-  className?: string;
-}
-
-const rows = Array.from({ length: 13 }, (_, i) => i);
-// Jagged edges that appear once the stub starts to lift: the cheque loses paper, the stub keeps it.
-const mainClip = `polygon(0 0,${rows.map((i) => `${i % 2 ? "calc(100% - 4px)" : "100%"} ${(i * 100) / 12}%`).join(",")},0 100%)`;
-const stubClip = `polygon(${rows.map((i) => `${i % 2 ? "0" : "4px"} ${(i * 100) / 12}%`).join(",")},100% 100%,100% 0)`;
-
-const spring = { type: "spring", stiffness: 260, damping: 22 } as const;
-
-/** A paper cheque. Drag the perforated stub away to pay; a short pull springs back. */
-export function ChequeTearoff({ payee, amount, currency = "INR", memo, date, onTear, className }: ChequeTearoffProps) {
-  const reduce = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotate = useMotionValue(0);
-  const opacity = useMotionValue(1);
-  const [pulled, setPulled] = React.useState(false);
-  const [torn, setTorn] = React.useState(false);
-  const [gone, setGone] = React.useState(false);
-  const fired = React.useRef(false);
-  const money = new Intl.NumberFormat("en-IN", { style: "currency", currency }).format(amount);
-
-  // The stub peels up around its bottom-left corner as it is pulled right.
-  useMotionValueEvent(x, "change", (v) => {
-    if (fired.current) return;
-    rotate.set(-Math.min(26, v * 0.14));
-    y.set(-v * 0.08);
-    setPulled(v > 2);
-  });
-
-  function tear() {
-    if (fired.current) return;
-    fired.current = true;
-    setTorn(true);
-    onTear();
-    if (reduce) return setGone(true);
-    const fall = { duration: 0.7, ease: [0.5, 0, 1, 1] } as const;
-    animate(x, x.get() + 560, fall);
-    animate(y, y.get() + 380, fall);
-    animate(rotate, rotate.get() - 70, { duration: 0.7 });
-    animate(opacity, 0, { duration: 0.7, onComplete: () => setGone(true) });
-  }
-
-  return (
-    <div className={cn("relative flex w-full max-w-[540px] text-[#1b2433] drop-shadow-[0_8px_10px_rgb(0_0_0/0.3)]", className)}>
-      <div
-        className="relative min-h-[170px] flex-1 rounded-l-md bg-[#f3eedf] px-5 py-4 font-serif"
-        style={torn ? { clipPath: mainClip } : undefined}
-      >
-        <div className="flex justify-between gap-3 text-[0.7rem] uppercase tracking-[0.14em] text-[#5b6575]">
-          <span>Atom SE · Cheque</span>
-          <span>{date}</span>
-        </div>
-        <span className="mt-3.5 block border-b border-[#9aa3b2] pb-0.5 text-lg italic">Pay to {payee}</span>
-        {memo && <span className="mt-3.5 block border-b border-[#9aa3b2] pb-0.5 text-sm italic">{memo}</span>}
-        <span className="absolute bottom-4 right-5 border-[1.5px] border-[#1b2433] px-3 py-1 font-mono text-lg font-bold tabular-nums">
-          {money}
-        </span>
-        {torn && (
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute right-[8%] top-1/2 -mt-6 rounded-md border-[3px] border-emerald-700 px-4 py-0.5 font-sans text-3xl font-extrabold tracking-[0.2em] text-emerald-700"
-            initial={reduce ? { rotate: -9 } : { rotate: -9, scale: 2.2, opacity: 0 }}
-            animate={{ rotate: -9, scale: 1, opacity: 0.9 }}
-            transition={{ type: "spring", stiffness: 420, damping: 18 }}
-          >
-            PAID
-          </motion.span>
-        )}
-      </div>
-      {!gone && (
-        <motion.div
-          role="button"
-          tabIndex={0}
-          aria-label={`Tear off the stub to pay ${money} to ${payee}`}
-          drag={torn ? false : "x"}
-          dragConstraints={{ left: 0, right: 400 }}
-          dragElastic={0.1}
-          dragMomentum={false}
-          style={{ x, y, rotate, opacity, clipPath: pulled ? stubClip : undefined }}
-          onDragEnd={(_, info) => (info.offset.x > 90 || info.velocity.x > 900 ? tear() : animate(x, 0, spring))}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              tear();
-            }
-          }}
-          className={cn(
-            "relative w-[30%] min-w-28 origin-bottom-left cursor-grab touch-none select-none rounded-r-md border-l-2 border-dotted border-[#8a93a3] bg-[#ebe5d2] px-3.5 py-4 text-[0.72rem] font-semibold uppercase leading-snug tracking-[0.1em] text-[#4a5363] outline-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            pulled && "border-l-transparent",
-          )}
-        >
-          Stub
-          <b className="mt-2 block font-mono text-base tracking-normal text-[#1b2433] tabular-nums">{money}</b>
-          <span className="block">{payee}</span>
-          <span className="mt-3.5 block text-emerald-700">Pull to pay →</span>
-        </motion.div>
-      )}
-      <span role="status" className="sr-only">
-        {torn ? `Paid ${money} to ${payee}` : ""}
-      </span>
-    </div>
-  );
-}
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"cheque-tearoff","name":"Cheque Tear-off","theme":"dark","component":"$14","demo":"\"use client\";\n\nimport * as React from \"react\";\nimport { ChequeTearoff } from \"./component\";\n\nexport default function Demo() {\n  const [paid, setPaid] = React.useState(false);\n  return (\n    <div className=\"flex min-h-screen flex-col items-center justify-center gap-6 p-8 text-center\">\n      <div>\n        <h1 className=\"text-3xl font-semibold tracking-tighter text-foreground\">Invoice INV-014</h1>\n        <p className=\"mt-2 max-w-sm text-muted-foreground\">\n          Tear the stub away to start payment. A short pull springs back.\n        </p>\n      </div>\n      <ChequeTearoff\n        payee=\"Atom SE\"\n        amount={12500}\n        memo=\"Website care plan, December\"\n        date=\"1 Dec 2026\"\n        onTear={() => setPaid(true)}\n      />\n      <p className=\"h-5 text-sm text-muted-foreground\" aria-hidden>\n        {paid ? \"Payment started\" : \"\"}\n      </p>\n    </div>\n  );\n}\n","assets":[]}],["$L15","$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L11",null,{"slug":"cheque-tearoff","name":"Cheque Tear-off","theme":"dark"}],[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js","async":true}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/2ty-s_s03-13o.js","async":true}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"cheque-tearoff","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"HibqmYVH7iF6ceK1QHbfp"}
-24:I[97367,["$4"],"OutletBoundary"]
-15:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
-16:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
-17:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
-18:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
-19:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
-1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
-23:true
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Designs: templates and components"}],["$","meta","1",{"name":"description","content":"Website templates and animated React components by Atom SE. Preview them live, then buy."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"iVO1CJSpuK47nu4zJ2i00"}
+14:null
+1c:true
 9:300
-25:null
 9:C
 7:"$undefined"
-22:"$undefined"
 1b:"$undefined"
+15:"$undefined"

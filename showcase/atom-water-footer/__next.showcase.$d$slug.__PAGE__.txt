@@ -2,207 +2,31 @@
 4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
-c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
-d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
-e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
-f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
-10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
-11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
-12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
-13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
-1d:"ViewportBoundary"
-1e:I[97367,["$4"],"$1d"]
-1f:"MetadataBoundary"
-20:I[97367,["$4"],"$1f"]
-21:"$Sreact.suspense"
-22:I[27201,["$4"],"IconMark"]
+b:"/atom-components/_next/static/chunks/3guqm8cp9ysir.js"
+c:"/atom-components/_next/static/chunks/2fh53_shipjn7.js"
+d:"/atom-components/_next/static/chunks/03ifhhw28ad9o.js"
+e:"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js"
+f:"/atom-components/_next/static/chunks/2ty-s_s03-13o.js"
+10:"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js"
+11:I[77340,["$4","$b","$c","$d","$e","$f","$10"],"Viewer"]
+12:I[97367,["$4"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$4"],"$18"]
+1a:I[27201,["$4"],"IconMark"]
 8:X
 8:C
 9:X
-14:T175c,"use client";
-
-import { useRef, useState, type PointerEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { cn } from "@/lib/utils";
-
-export type FooterColumn = { title: string; links: { label: string; href?: string }[] };
-
-export type AtomWaterFooterProps = {
-  brand: string;
-  /** The giant word that rises from behind the water. Four or five letters read best. */
-  word: string;
-  note: string;
-  columns: FooterColumn[];
-  legal: string;
-  boat: string;
-  water: string;
-  className?: string;
-};
-
-const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")`;
-
-/** A parallax poster footer: the word rises out of the lake, a boat drifts in and follows the pointer. */
-export function AtomWaterFooter({ brand, word, note, columns, legal, boat, water, className }: AtomWaterFooterProps) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 45, damping: 22 });
-  const wordY = useTransform(p, [0.2, 1], reduce ? ["0%", "0%"] : ["100%", "0%"]);
-  const waterY = useTransform(p, [0, 1], reduce ? ["0%", "0%"] : ["-18%", "0%"]);
-  const boatX = useTransform(p, [0.2, 1], reduce ? ["0%", "0%"] : ["55%", "0%"]);
-  const push = useSpring(useMotionValue(0), { stiffness: 20, damping: 14 });
-  const [rings, setRings] = useState<{ id: number; x: number; y: number }[]>([]);
-
-  const where = (e: PointerEvent<HTMLDivElement>) => {
-    const b = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - b.left, y: e.clientY - b.top, w: b.width };
-  };
-
-  return (
-    <footer ref={ref} className={cn("relative flex min-h-svh flex-col overflow-hidden bg-[#efe3cf] text-[#b4441c]", className)}>
-      <div className="relative z-20 grid gap-8 px-6 pt-12 sm:px-12 lg:grid-cols-[1.4fr_1fr]">
-        <div>
-          <p className="border-2 border-current px-5 py-3 text-2xl font-black uppercase tracking-tight sm:text-3xl">{brand}</p>
-          <p className="mt-4 max-w-md font-mono text-xs uppercase leading-relaxed">{note}</p>
-        </div>
-        <div className="grid grid-cols-3 gap-6 font-mono text-xs uppercase">
-          {columns.map((c) => (
-            <nav key={c.title} aria-label={c.title}>
-              <h2 className="border-b border-current pb-2 font-bold">{c.title}</h2>
-              <ul className="mt-3 space-y-2">
-                {c.links.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href ?? "#"} className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">{l.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-      </div>
-
-      {/* the word is clipped at its own bottom edge, which is the horizon */}
-      <div className="mt-auto overflow-hidden px-6 pt-10 sm:px-12">
-        <motion.svg role="img" aria-label={word} viewBox="0 0 1000 330" preserveAspectRatio="none" style={{ y: wordY }} className="block h-[clamp(130px,min(30vw,34svh),440px)] w-full fill-[#ee6c3b]">
-          <text x="0" y="328" textLength="1000" lengthAdjust="spacingAndGlyphs" style={{ font: "900 450px Impact, 'Haettenschweiler', 'Arial Narrow', sans-serif" }}>{word}</text>
-        </motion.svg>
-      </div>
-
-      <div
-        onPointerMove={(e) => {
-          if (reduce) return;
-          const at = where(e);
-          push.set((at.x / at.w - 0.5) * 90);
-        }}
-        onPointerLeave={() => push.set(0)}
-        onPointerDown={(e) => {
-          if (reduce) return;
-          const at = where(e);
-          setRings((r) => [...r.slice(-3), { id: e.timeStamp, x: at.x, y: at.y }]);
-        }}
-        className="relative h-[clamp(300px,44svh,560px)] overflow-hidden"
-      >
-        <motion.img src={water} alt="" style={{ y: waterY }} className="absolute inset-x-0 -top-px h-[125%] w-full object-cover" />
-        {rings.map((r) => (
-          <span key={r.id} aria-hidden className="pointer-events-none absolute" style={{ left: r.x, top: r.y }}>
-            <motion.span
-              className="absolute -left-32 -top-8 block h-16 w-64 rounded-[50%] border border-white/80"
-              initial={{ scale: 0.05, opacity: 1 }}
-              animate={{ scale: 1.6, opacity: 0 }}
-              transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-              onAnimationComplete={() => setRings((all) => all.filter((x) => x.id !== r.id))}
-            />
-          </span>
-        ))}
-        <motion.div aria-hidden style={{ x: boatX }} className="pointer-events-none absolute inset-x-0 top-[2%] mx-auto w-[min(78%,720px)]">
-          <motion.div style={{ x: push }}>
-            <motion.div animate={reduce ? undefined : { y: [0, 7, 0], rotate: [-0.7, 0.7, -0.7] }} transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}>
-              <img src={boat} alt="" className="relative z-10 block w-full" />
-              {/* reflection: the same picture flipped up under the hull and faded out */}
-              <img src={boat} alt="" className="-mt-[22%] block w-full -scale-y-100 opacity-35 blur-[2px] [mask-image:linear-gradient(to_top,black_20%,transparent_65%)]" />
-            </motion.div>
-          </motion.div>
-        </motion.div>
-        <p className="pointer-events-none absolute bottom-6 left-6 font-mono text-xs uppercase text-white sm:left-12">{legal}</p>
-      </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-30 opacity-20 mix-blend-multiply" style={{ backgroundImage: GRAIN }} />
-    </footer>
-  );
-}
-15:Tb80,"use client";
-
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { AtomWaterFooter } from "./component";
-
-function Dawn() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const move = (to: number) => [0, reduce ? 0 : to];
-  const sun = useTransform(scrollYProgress, [0, 1], move(260));
-  const far = useTransform(scrollYProgress, [0, 1], move(110));
-  const near = useTransform(scrollYProgress, [0, 1], move(40));
-  const line = useTransform(scrollYProgress, [0, 0.7], reduce ? ["78%", "78%"] : ["28%", "78%"]);
-  return (
-    <div ref={ref} aria-hidden className="relative h-[100svh] min-h-[520px] overflow-hidden bg-gradient-to-b from-[#9fbcbc] via-[#e9d3b0] to-[#efe3cf]">
-      <motion.div style={{ y: sun }} className="absolute left-[58%] top-[22%] aspect-square w-[min(26vw,26svh)] rounded-full bg-[#e8622c]" />
-      {[
-        { y: far, fill: "#7f9e9a", d: "M0 200V120q90-60 180-20t200-40q120-50 220 20t240-10q100-30 160 10v120z" },
-        { y: near, fill: "#3f6663", d: "M0 200v-60q70-30 150-5t170-20q110-20 200 25t260-15q120-30 220 15v60z" },
-      ].map((h) => (
-        <motion.svg key={h.fill} style={{ y: h.y }} viewBox="0 0 1000 200" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[16%] h-[24%] w-full">
-          <path d={h.d} fill={h.fill} />
-        </motion.svg>
-      ))}
-      <div className="absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-[#3f6663] via-[#cfc7b0] to-[#efe3cf]" />
-      <motion.span style={{ height: line }} className="absolute left-[30%] top-0 w-px bg-[#5a2413]">
-        <span className="absolute -bottom-3 -left-1.5 size-3 rounded-full border border-[#efe3cf] bg-[#e8622c]" />
-      </motion.span>
-      <span className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-3 text-xs uppercase tracking-[0.3em] text-[#b4441c]">
-        Scroll
-        <span className="h-10 w-px animate-pulse bg-current motion-reduce:animate-none" />
-      </span>
-    </div>
-  );
-}
-
-export default function Demo() {
-  return (
-    <div>
-      <Dawn />
-      <AtomWaterFooter
-        brand="Atom SE Lakehouse"
-        word="AWAY"
-        note="The only deadline out here is the tug on the line. Tap the water while you decide."
-        boat="/atom-components/library-file/atom-water-footer/boat.webp"
-        water="/atom-components/library-file/atom-water-footer/water.webp"
-        columns={[
-          { title: "Stay", links: [{ label: "Cabins" }, { label: "Boats" }, { label: "Rates" }] },
-          { title: "Visit", links: [{ label: "Getting here" }, { label: "Seasons" }, { label: "Food" }] },
-          { title: "Talk", links: [{ label: "Book" }, { label: "Letters" }, { label: "Contact" }] },
-        ]}
-        legal="© 2026 Atom SE Lakehouse"
-      />
-    </div>
-  );
-}
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"atom-water-footer","name":"Atom Water Footer","theme":"light","component":"$14","demo":"$15","assets":["boat.webp","water.webp"]}],["$L16","$L17","$L18","$L19","$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$9"}}]]
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L11",null,{"slug":"atom-water-footer","name":"Atom Water Footer","theme":"light"}],[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js","async":true}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/2ty-s_s03-13o.js","async":true}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"atom-water-footer","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@23","v":null,"s":"$9"}},"u":"$@24","b":"HibqmYVH7iF6ceK1QHbfp"}
-25:I[97367,["$4"],"OutletBoundary"]
-16:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
-17:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
-18:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
-19:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
-1a:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
-1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
-24:true
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Designs: templates and components"}],["$","meta","1",{"name":"description","content":"Website templates and animated React components by Atom SE. Preview them live, then buy."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"iVO1CJSpuK47nu4zJ2i00"}
+14:null
+1c:true
 9:300
-26:null
 9:C
 7:"$undefined"
-23:"$undefined"
-1c:"$undefined"
+1b:"$undefined"
+15:"$undefined"

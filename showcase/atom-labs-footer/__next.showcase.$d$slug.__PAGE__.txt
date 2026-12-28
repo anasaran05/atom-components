@@ -2,172 +2,31 @@
 4:"/atom-components/_next/static/chunks/3kd0gwfm-w7nu.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/atom-components/_next/static/chunks/2ow1-2pjraibc.js"
-c:"/atom-components/_next/static/chunks/35snl_o4rmee2.js"
-d:"/atom-components/_next/static/chunks/0m78hedm_iv3z.js"
-e:"/atom-components/_next/static/chunks/135bqmahk6iqu.js"
-f:"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js"
-10:"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js"
-11:"/atom-components/_next/static/chunks/3z9bvps5x00ts.js"
-12:"/atom-components/_next/static/chunks/1omxdx9jno_9z.js"
-13:I[77340,["$4","$b","$c","$d","$e","$f","$10","$11","$12"],"Viewer"]
-1c:"ViewportBoundary"
-1d:I[97367,["$4"],"$1c"]
-1e:"MetadataBoundary"
-1f:I[97367,["$4"],"$1e"]
-20:"$Sreact.suspense"
-21:I[27201,["$4"],"IconMark"]
+b:"/atom-components/_next/static/chunks/3guqm8cp9ysir.js"
+c:"/atom-components/_next/static/chunks/2fh53_shipjn7.js"
+d:"/atom-components/_next/static/chunks/03ifhhw28ad9o.js"
+e:"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js"
+f:"/atom-components/_next/static/chunks/2ty-s_s03-13o.js"
+10:"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js"
+11:I[77340,["$4","$b","$c","$d","$e","$f","$10"],"Viewer"]
+12:I[97367,["$4"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$4"],"$18"]
+1a:I[27201,["$4"],"IconMark"]
 8:X
 8:C
 9:X
-14:T15f8,"use client";
-
-import { useEffect, useRef } from "react";
-import { useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { cn } from "@/lib/utils";
-
-export type FooterColumn = { title: string; links: { label: string; href?: string }[] };
-
-export type AtomLabsFooterProps = {
-  brand: string;
-  /** The word the dots gather into. */
-  word: string;
-  headline: string;
-  email: string;
-  columns: FooterColumn[];
-  legal: string;
-  className?: string;
-};
-
-type Dot = { hx: number; hy: number; sx: number; sy: number; late: number; dx: number; dy: number };
-
-/** A cobalt footer: loose dots gather into the wordmark as you scroll, and part around the pointer. */
-export function AtomLabsFooter({ brand, word, headline, email, columns, legal, className }: AtomLabsFooterProps) {
-  const ref = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const reduce = useReducedMotion();
-  const near = useInView(ref, { margin: "200px" });
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 40, damping: 20 });
-
-  useEffect(() => {
-    const el = canvas.current;
-    const g = el?.getContext("2d");
-    if (!el || !g || !near) return;
-    let dots: Dot[] = [];
-    let frame = 0;
-    let r = 2;
-    const mouse = { x: -1e4, y: -1e4 };
-
-    function build() {
-      const { width: w, height: h } = el!.getBoundingClientRect();
-      if (!w || !h) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      el!.width = w * dpr;
-      el!.height = h * dpr;
-      // draw the word once offscreen, then keep a dot for every grid cell the letters cover
-      const off = document.createElement("canvas");
-      off.width = Math.round(w);
-      off.height = Math.round(h);
-      const o = off.getContext("2d", { willReadFrequently: true })!;
-      o.font = `900 ${h * 1.3}px 'Helvetica Neue', Arial, sans-serif`;
-      o.translate(0, h - 2);
-      o.scale(w / o.measureText(word).width, 1);
-      o.fillText(word, 0, 0);
-      const data = o.getImageData(0, 0, off.width, off.height).data;
-      const step = Math.max(5, w / 170);
-      r = step * 0.36;
-      dots = [];
-      for (let y = step / 2; y < h; y += step)
-        for (let x = step / 2; x < w; x += step)
-          if (data[(Math.floor(y) * off.width + Math.floor(x)) * 4 + 3] > 128)
-            dots.push({ hx: x, hy: y, sx: Math.random() * w, sy: -Math.random() * h * 2, late: Math.random() * 0.35, dx: 0, dy: 0 });
-      g!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw() {
-      const { width: w, height: h } = el!.getBoundingClientRect();
-      const t = reduce ? 1 : p.get();
-      g!.clearRect(0, 0, w, h);
-      g!.fillStyle = "#e9edff";
-      g!.beginPath();
-      for (const d of dots) {
-        const k = Math.min(1, Math.max(0, (t - d.late) / 0.6));
-        const e = 1 - Math.pow(1 - k, 3);
-        const x = d.sx + (d.hx - d.sx) * e;
-        const y = d.sy + (d.hy - d.sy) * e;
-        const far = Math.hypot(x - mouse.x, y - mouse.y) || 1;
-        const push = !reduce && far < 110 ? (110 - far) * 0.55 : 0;
-        d.dx += (((x - mouse.x) / far) * push - d.dx) * 0.08;
-        d.dy += (((y - mouse.y) / far) * push - d.dy) * 0.08;
-        g!.moveTo(x + d.dx + r, y + d.dy);
-        g!.arc(x + d.dx, y + d.dy, r, 0, Math.PI * 2);
-      }
-      g!.fill();
-      frame = requestAnimationFrame(draw);
-    }
-
-    const host = ref.current!;
-    const move = (e: PointerEvent) => {
-      const b = el.getBoundingClientRect();
-      mouse.x = e.clientX - b.left;
-      mouse.y = e.clientY - b.top;
-    };
-    const out = () => (mouse.x = mouse.y = -1e4);
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerleave", out);
-    const size = new ResizeObserver(build);
-    size.observe(el);
-    build();
-    draw();
-    return () => {
-      cancelAnimationFrame(frame);
-      size.disconnect();
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerleave", out);
-    };
-  }, [word, near, reduce, p]);
-
-  return (
-    <footer ref={ref} className={cn("relative flex min-h-svh flex-col overflow-hidden bg-[#0b1a6e] text-white", className)}>
-      <div className="flex flex-col items-center gap-8 px-6 pt-24 text-center">
-        <h2 className="max-w-3xl text-4xl font-light leading-[1.1] tracking-tight text-balance sm:text-6xl">{headline}</h2>
-        <a href={`mailto:${email}`} className="rounded-full border border-white/40 px-7 py-3 text-sm transition-colors duration-500 hover:bg-white hover:text-[#0b1a6e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{email}</a>
-      </div>
-      <div className="mx-auto mt-20 grid w-full max-w-3xl grid-cols-3 gap-6 px-6 text-center text-sm">
-        {columns.map((c) => (
-          <nav key={c.title} aria-label={c.title}>
-            <h3 className="text-xs uppercase tracking-[0.2em] text-white/60">{c.title}</h3>
-            <ul className="mt-4 space-y-2.5">
-              {c.links.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href ?? "#"} className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
-      </div>
-      <canvas ref={canvas} role="img" aria-label={brand} className="mt-auto h-[clamp(120px,26vw,380px)] w-full px-4 pt-10 sm:px-10" />
-      <p className="px-6 py-6 text-center text-xs text-white/70">{legal}</p>
-    </footer>
-  );
-}
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L13",null,{"slug":"atom-labs-footer","name":"Atom Labs Footer","theme":"dark","component":"$14","demo":"\"use client\";\n\nimport { AtomLabsFooter } from \"./component\";\n\nexport default function Demo() {\n  return (\n    <div>\n      <div className=\"flex min-h-[70svh] flex-col items-center justify-end gap-3 bg-[#0b1a6e] text-white pb-10 text-xs uppercase tracking-[0.3em]\">\n        Scroll\n        <span aria-hidden className=\"h-12 w-px animate-pulse bg-current motion-reduce:animate-none\" />\n      </div>\n      <AtomLabsFooter\n        brand=\"Atom SE Labs\"\n        word=\"ATOM\"\n        headline=\"We build instruments that bring faint things into focus.\"\n        email=\"lab@example.com\"\n        columns={[\n          { title: \"Research\", links: [{ label: \"Papers\" }, { label: \"Datasets\" }, { label: \"Open tools\" }] },\n          { title: \"Platform\", links: [{ label: \"Docs\" }, { label: \"Status\" }, { label: \"Changelog\" }] },\n          { title: \"Lab\", links: [{ label: \"People\" }, { label: \"Open roles\" }, { label: \"Visit\" }] },\n        ]}\n        legal=\"© 2026 Atom SE Labs.\"\n      />\n    </div>\n  );\n}\n","assets":[]}],["$L15","$L16","$L17","$L18","$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$9"}}]]
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L11",null,{"slug":"atom-labs-footer","name":"Atom Labs Footer","theme":"dark"}],[["$","script","script-0",{"src":"/atom-components/_next/static/chunks/0ujpuc8kl49bh.js","async":true}],["$","script","script-1",{"src":"/atom-components/_next/static/chunks/2ty-s_s03-13o.js","async":true}],["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2-4w8tj2vy5df.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"atom-labs-footer","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":"showcase","h":32,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Components"}],["$","meta","1",{"name":"description","content":"Animated React components by Atom SE. Preview full screen, copy the prompt, paste it into your AI."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$9"}},"u":"$@23","b":"HibqmYVH7iF6ceK1QHbfp"}
-24:I[97367,["$4"],"OutletBoundary"]
-15:["$","script","script-0",{"src":"/atom-components/_next/static/chunks/135bqmahk6iqu.js","async":true}]
-16:["$","script","script-1",{"src":"/atom-components/_next/static/chunks/24ee_ozs4dtvq.js","async":true}]
-17:["$","script","script-2",{"src":"/atom-components/_next/static/chunks/2mm7i1fvfpllt.js","async":true}]
-18:["$","script","script-3",{"src":"/atom-components/_next/static/chunks/3z9bvps5x00ts.js","async":true}]
-19:["$","script","script-4",{"src":"/atom-components/_next/static/chunks/1omxdx9jno_9z.js","async":true}]
-1a:["$","$L24",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
-23:true
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Atom Designs: templates and components"}],["$","meta","1",{"name":"description","content":"Website templates and animated React components by Atom SE. Preview them live, then buy."}],["$","link","2",{"rel":"icon","href":"/atom-components/icon.svg?icon.3f1halfflct4n.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"u":"$@1c","b":"iVO1CJSpuK47nu4zJ2i00"}
+14:null
+1c:true
 9:300
-25:null
 9:C
 7:"$undefined"
-22:"$undefined"
 1b:"$undefined"
+15:"$undefined"
