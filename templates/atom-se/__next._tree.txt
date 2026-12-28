@@ -1,0 +1,4 @@
+:HL["/atom-components/templates/atom-se/_next/static/chunks/0kgezcfpywvjs.css","style"]
+:HL["/atom-components/templates/atom-se/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"K_lf0YZ_lZZ8cpS9A5mqf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
